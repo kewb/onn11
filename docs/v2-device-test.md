@@ -1,0 +1,152 @@
+# V2 device test plan (hand-built vbmeta)
+
+Status 2026-12-07: **plan only. Nothing in this document has been run on the tablet.**
+Every device step needs the owner's approval, given separately for D0, Stage 0 and
+Stage 1. All host artefacts below are built and checked.
+
+## Goal and shape
+
+Boot the ColorOS 17 port on the **V2 vendor side** (vendor, odm and vendor_dlkm built in
+the Lineage tree; see the [device README](../device/onn/onn11TabletPro/README.md)), with a
+`vbmeta_b` signed by **our own key**. The test is split so each risk is met alone:
+
+| Stage | Writes | What it isolates |
+|---|---|---|
+| D0 | nothing (read-only) | confirms the tablet is in the recorded state; captures a baseline |
+| 0 | `vbmeta_b` only | the verified-boot key change, with the known-good 049 vendor |
+| 1 | `super` + `vbmeta_b` (+ one Magisk module directory moved) | the V2 vendor side |
+
+`boot_b` (K1), `init_boot_b` (Magisk diag), `dtbo_b`, `vendor_boot_b` and
+`vbmeta_system_b` are **not written** in any stage.
+
+## Current tablet state (from the records, confirmed in D0)
+
+| Partition | Content | Source |
+|---|---|---|
+| `boot_b` | K1 kernel, SPL 2026-09-05 | `docs/k1-boot-test.md` |
+| `init_boot_b` | `out/init-boot-diag/init_boot_b-diag.img` (Magisk 30.7) | `HANDOVER-2026-12-06.md` |
+| `vendor_boot_b` | `out/vendor-boot-cos17/vendor_boot_b.img` (049 + EROFS/`my_*` fstab) | `cos17-super-build.md` |
+| `vbmeta_b` | stock 102 vbmeta, **onn. key** `2597c218…`, **Flags 3**, rollback index 0, SPL props 2024-11-05 | backup `onn11-raw-20261205T200758Z/partitions/vbmeta_b.img` (`15810d49…`); not written since |
+| `vbmeta_system_b` | onn. key `cdbb7717…` (relocated in the 10 GiB GPT) | `out/restore-current/vbmeta_system_b.img` |
+| `super` | `out/cos17-vndk/super.sparse.img`, then `system_dlkm_b` overwritten in place with K1 `system_dlkm_k1.img` (`b286d503…`) | `cos17-super-build.md`, `k1-boot-test.md` |
+| Magisk module | `onn11_cos_port`, including `system/vendor/...` overlays (049-derived VINTF manifest, blanked OMX/CAS rc) | `HANDOVER-2026-12-06.md` |
+
+KeyMint runs at boot SPL 2026-09-05 and vendor SPL 2025-05-05. The vbmeta props say
+2024-11-05, so on this tablet KeyMint does **not** take its SPLs from the vbmeta props:
+boot from the boot image's own footer, vendor from `ro.vendor.build.security_patch`.
+Both are unchanged by this test (the V2 vendor declares 2025-05-05, `v2-check-spl.py` PASS).
+
+## The one owner decision: the verified-boot key
+
+Today the bootloader hands KeyMint a root of trust that names **onn.'s vbmeta key**.
+Stage 0 replaces it with our dev key. KeyMint may bind keys to the verified-boot key;
+if this implementation does, every existing keystore key becomes unusable after Stage 0:
+the lock-screen credential (synthetic password), app keys, and possibly the file-based
+encryption of user 0. Recovery from that is a userdata format. This cannot be settled on
+the host; Stage 0 exists to learn it while everything else is known-good.
+
+Before Stage 0 the owner backs up anything on the tablet they want to keep.
+
+If Stage 0 shows the key change breaks KeyMint, stop and restore the onn.-signed `vbmeta_b`.
+Stage 1 can still run with the **original** `vbmeta_b`: with Flags 3 its stale vendor
+descriptors are not checked, exactly as today. The own-key vbmeta then moves to release
+hardening, where a userdata format is planned anyway.
+
+## Host artefacts (built 2026-12-07)
+
+| File | sha256 | Built by |
+|---|---|---|
+| `out/v2-test/vbmeta_b-stage0.img` | `4c730c9e…` | `scripts/v2-make-vbmeta.py --base <backup vbmeta_b>`: all 30 descriptors identical to the tablet's, dev key `e664786c…`, Flags 3 |
+| `out/v2-test/vbmeta_b-stage1.img` | `41beb618…` | as stage 0, plus `--keep-base-props --replace vendor/odm/vendor_dlkm=<V2 images>`: only those three hashtree descriptors differ |
+| `out/v2-test/super-v2.sparse.img` | `599bbaf1…` (raw `cfe71572…`) | `scripts/v2-build-test-super.sh v2`: the running system side (hash-checked against `out/cos17-vndk/report.json`), V2 vendor/odm/vendor_dlkm, K1 system_dlkm |
+| `out/v2-test/super-rollback.sparse.img` | `19d33f5a…` (raw `eb66af43…`) | `scripts/v2-build-test-super.sh rollback`: today's tablet state in one image (049 vendor side, K1 system_dlkm) |
+
+Both supers: all 15 partitions verified byte-for-byte by `scripts/lpmeta.py` and all 6
+metadata copies checked; each sparse image expands (`simg2img`) to exactly its raw image.
+
+Each vbmeta pins the SPL props it carries (`--expect`): boot, init_boot and vendor
+2024-11-05, the same as the tablet's. Host checks on the V2 side, all passing:
+
+- `scripts/v2-diff-vendor-boot.py`: the V2 `vendor_boot` has **0 differences** from the
+  running `vendor_boot_b` (header, cmdline, bootconfig, 8 DTBs, every ramdisk file
+  including the patched fstab, `modules.load`/`.recovery`/`.blocklist`, every `.ko`). It is
+  therefore not flashed.
+- vendor_dlkm `modules.load`, `modules.blocklist`, `modules.softdep` identical to 049.
+- `scripts/v2-check-spl.py`: boot 2026-09-05 and vendor 2025-05-05, exactly at the floors.
+- `scripts/v2-check-sepolicy.py`: version 202504 mapped by ColorOS 17; no unexpected
+  permissive domain; 0 missing hwservice/service/property contexts.
+- Blob closure and VINTF gates (`scripts/v2-regen.sh`): 0 errors.
+
+## D0: read-only checks and baseline (needs approval; writes nothing)
+
+Over ADB with root (`su`). Every command only reads.
+
+1. Partition hashes, compared with the host files:
+   - `vbmeta_b` (whole partition) = `15810d49…` (the backup);
+   - `vendor_boot_b`, first `stat -c %s out/vendor-boot-cos17/vendor_boot_b.img` bytes =
+     that file's hash;
+   - logical `_b` partitions under `/dev/block/mapper/` = the hashes in
+     `out/cos17-vndk/report.json`, except `system_dlkm_b`, whose first 356,352 bytes =
+     `b286d503…`.
+2. `getprop` of `ro.boot.verifiedbootstate`, `ro.boot.vbmeta.digest`,
+   `ro.boot.vbmeta.device_state`, `ro.boot.vbmeta.avb_version`,
+   `ro.vendor.build.security_patch`, `ro.build.version.security_patch`.
+3. Baseline for Stage 1 comparison: `service list`, `lshal -i`, `getenforce`,
+   `logcat -b all -d` (avc count and list), `dmesg`, `dumpsys battery`, `dumpsys wifi`
+   (state only), `dumpsys media.audio_flinger` (devices only). Saved under
+   `reports/v2-test/d0/`, with hardware identifiers redacted before anything is shared.
+
+Any hash that does not match stops the plan: the tablet is not in the recorded state.
+
+## Stage 0: own-key vbmeta, 049 vendor (needs approval; one write)
+
+1. `adb reboot bootloader`; `fastboot getvar current-slot` = `b`, `fastboot getvar unlocked` = `yes`.
+2. `fastboot flash vbmeta_b out/v2-test/vbmeta_b-stage0.img` (no `--disable-verity`
+   flags: the image already carries Flags 3).
+3. `fastboot reboot`.
+
+Checks (owner and ADB):
+- boots to the lock screen; `ro.boot.vbmeta.digest` changed, other D0 props as before;
+- **unlock with the PIN/pattern after the reboot** (the credential binding);
+- an app that uses keystore still works; no keystore2 / KeyMint errors in logcat;
+- KeyMint still at boot SPL 2026-09-05.
+
+Rollback: `fastboot flash vbmeta_b <backup>/partitions/vbmeta_b.img` (the onn.-signed original).
+
+## Stage 1: V2 vendor side (needs approval; three writes)
+
+1. Move the module's vendor overlays aside (they would replace V2's VINTF manifest and
+   rc files with 049 copies):
+   `su -c 'mv /data/adb/modules/onn11_cos_port/system/vendor /data/adb/modules/onn11_cos_port/vendor.049-disabled'`.
+   The compat jar, `system.prop` and `post-fs-data.sh` stay active.
+2. `adb reboot bootloader`; confirm slot `b` and unlocked.
+3. `fastboot flash super out/v2-test/super-v2.sparse.img` (bootloader fastboot: fastbootd
+   never appeared on this tablet).
+4. `fastboot flash vbmeta_b out/v2-test/vbmeta_b-stage1.img` (or the original `vbmeta_b`
+   if Stage 0 failed).
+5. `fastboot reboot`. No userdata or metadata format: the system side and data are unchanged.
+
+Checks, each against the D0 baseline:
+- boots; `getenforce` = Enforcing; `ro.vendor.build.fingerprint` is the V2 build;
+- avc denials: list every new one (the device policy work list);
+- `service list` / `lshal -i`: every 049 HAL still registered, the source-built ones
+  (health, memtrack, boot 1.2, clearkey drm, wpa_supplicant) from V2 binaries;
+- KeyMint: PIN unlock after reboot, keystore app, `check_keymaster` ran once
+  (`init.svc.check_keymaster` = stopped, no avc);
+- hardware: display/GPU, touch, rotation sensors, Wi-Fi, Bluetooth, audio playback and
+  mic, camera, charging and battery level, USB, GNSS, suspend/resume, power-button latency.
+
+Rollback, in order of preference:
+1. `fastboot flash super out/v2-test/super-rollback.sparse.img`, then the Stage 0 or
+   original `vbmeta_b`, then move `vendor.049-disabled` back.
+2. Last resort, the proven images: `fastboot flash super out/cos17-vndk/super.sparse.img`
+   (049 `system_dlkm`; boots with Google's zram modules, as in the K1 test) and rewrite
+   `system_dlkm_b` with `I:\WSL\k1-test\dlkm-write.sh`.
+
+## Not covered here (release hardening)
+
+- Flags 0 (verity and verification on) needs a `vbmeta_system` that describes the
+  ColorOS system, system_ext, product and `my_*` hashtrees, signed with our key; the
+  current chain uses onn.'s `vbmeta_system` key and GSI `avb_keys`.
+- The real (non-dev) key, SPL exactly 2026-09-05 in the boot footer, a `user` build
+  (drops the userdebug test policy and diag), and `onn11_compat` in system_ext (Phase C).

@@ -8,7 +8,8 @@ blob needs the same label and the same domain rules it had on 049. Checks:
   version     the built vendor/etc/selinux/plat_sepolicy_vers.txt has a mapping cil in every
               system-side partition (--system-root: system, system_ext, product). 049
               declares 33.0; the A16 tree builds 202504, which ColorOS 17 maps.
-  permissive  no typepermissive in the built vendor cil (SELinux stays enforcing)
+  permissive  no typepermissive in the built vendor cil (SELinux stays enforcing), except
+              the known userdebug test domains (KNOWN_TEST_PERMISSIVE)
   types       types declared by 049's vendor cil and not by the built one
   labels      for every file shipped in both trees: the 049 label vs the V2 label
   contexts    hwservice/service/property names 049 labels that V2 does not (or labels
@@ -20,7 +21,8 @@ Matching follows libselinux label_file: exact specs (no regex metacharacters) wi
 regex specs; among regex specs the last match in file order wins; a file-type field other
 than '--' (regular file) or none does not apply to regular files.
 
-Host-only. Exit 1 if version or permissive fails; the gaps are reported for review.
+Host-only. Exit 1 if version or permissive fails (an unexpected permissive domain); the
+gaps are reported for review.
 """
 import argparse
 import json
@@ -29,6 +31,15 @@ import sys
 from pathlib import Path
 
 META = re.compile(r'[.^$?*+|\[({\\]')
+
+# Permissive domains from Qualcomm's vendor/test policy, which SEPolicy.mk adds on userdebug
+# and eng only. None is reachable in V2: no testscripts or debugutils binary is shipped and
+# no pdt/cta/logkit/aontest app is installed. The directories also hold the diag policy 049
+# ships, so they are not filtered out (device README open item 8). Any other permissive
+# domain fails the check.
+KNOWN_TEST_PERMISSIVE = frozenset({
+    'vendor_pdt_app', 'vendor-qti-testscripts', 'aoncameraservice_app',
+    'vendor_hal_debugutils_default', 'vendor_cta_app', 'vendor_logkit_app'})
 
 
 def read_contexts(paths):
@@ -156,12 +167,14 @@ def main(argv=None):
     ok_version = all(r['mappings'].values())
     print(f"version: 049 {r['version']['049']}, v2 {r['version']['v2']}; system-side mappings "
           f"{r['mappings']}  {'OK' if ok_version else 'MISSING'}")
-    print(f"permissive domains in v2: {len(r['permissive'])} {r['permissive'][:10]}")
+    unexpected = sorted(set(r['permissive']) - KNOWN_TEST_PERMISSIVE)
+    print(f"permissive domains in v2: {len(r['permissive'])} "
+          f"({len(r['permissive']) - len(unexpected)} known userdebug test domains); unexpected: {unexpected}")
     print(f"types only in 049: {len(r['types_only_049'])}; only in v2: {len(r['types_only_v2'])}")
     print(f"labels: {len(r['labels'])} of {r['labelled_files_compared']} shared files differ")
     for kind, d in r['contexts'].items():
         print(f"{kind} contexts: {len(d['missing'])} missing in v2, {len(d['relabelled'])} relabelled")
-    return 0 if ok_version and not r['permissive'] else 1
+    return 0 if ok_version and not unexpected else 1
 
 
 if __name__ == '__main__':

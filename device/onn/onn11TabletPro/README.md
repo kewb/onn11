@@ -186,6 +186,8 @@ nothing more. The scripts are left as 049 shipped them.
 
 ## Open items (before any device test)
 
+The device test itself is planned in [docs/v2-device-test.md](../../../docs/v2-device-test.md).
+
 1. **Lineage 23.2 source sync.** **Done 2026-12-06**: `~/android/lineage`, 1171 projects,
    124 GB (shallow), with `scripts/v2-lineage-sync.sh` (log at `~/android/lineage-sync.log`).
    - The synced commits are recorded in `lineage-pinned-manifest.xml`. This tree is copied

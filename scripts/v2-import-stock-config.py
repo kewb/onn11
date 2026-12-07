@@ -18,7 +18,7 @@ proprietary-files.txt instead.
 
 import argparse
 import hashlib
-import shutil
+import importlib.util
 import sys
 from pathlib import Path
 
@@ -31,8 +31,10 @@ IMPORTS = [
     ('vendor', 'etc/init/hw/init.qti.ufs.rc', 'rootdir/etc/init.qti.ufs.rc'),
     ('vendor', 'etc/init/hw/init.target.rc', 'rootdir/etc/init.target.rc'),
     ('vendor', 'etc/ueventd.rc', 'rootdir/etc/ueventd.qcom.rc'),
-    ('vendor_ramdisk', 'first_stage_ramdisk/fstab.default', 'rootdir/etc/fstab.default'),
-    ('vendor_ramdisk', 'first_stage_ramdisk/fstab.emmc', 'rootdir/etc/fstab.emmc'),
+    # The ColorOS 17 system side is EROFS with separate my_* partitions: the same patch
+    # as the running vendor_boot_b (scripts/patch-fstab.py) is applied on import.
+    ('vendor_ramdisk', 'first_stage_ramdisk/fstab.default', 'rootdir/etc/fstab.default', 'cos17-fstab'),
+    ('vendor_ramdisk', 'first_stage_ramdisk/fstab.emmc', 'rootdir/etc/fstab.emmc', 'cos17-fstab'),
 ] + [
     ('vendor', f'bin/{n}', f'rootdir/bin/{n}') for n in (
         'init.class_main.sh', 'init.kernel.post_boot-bengal.sh', 'init.kernel.post_boot.sh',
@@ -73,6 +75,18 @@ IMPORTS = [
 MANIFEST = 'stock-config.sha256'
 
 
+def _cos17_fstab(data):
+    spec = importlib.util.spec_from_file_location('patch_fstab', Path(__file__).with_name('patch-fstab.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.patch(data.decode()).encode()
+
+
+# Named transforms applied to a source before it is written. The manifest records the
+# hash of the written content, so a tree edit is still told apart from an import.
+TRANSFORMS = {'cos17-fstab': _cos17_fstab}
+
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, 'rb') as f:
@@ -96,12 +110,15 @@ def run(roots, tree, force=False, dry_run=False, imports=IMPORTS):
     recorded = load_manifest(tree / MANIFEST)
     result = {'copied': [], 'unchanged': [], 'kept-edited': [], 'missing': []}
     new_manifest = {}
-    for key, rel, dest_rel in imports:
+    for key, rel, dest_rel, *transform in imports:
         src = Path(roots[key]) / rel
         if not src.is_file():
             result['missing'].append(f'{key}:{rel}')
             continue
-        src_hash = sha256(src)
+        content = src.read_bytes()
+        if transform:
+            content = TRANSFORMS[transform[0]](content)
+        src_hash = hashlib.sha256(content).hexdigest()
         dest = tree / dest_rel
         if dest.exists():
             dest_hash = sha256(dest)
@@ -116,7 +133,7 @@ def run(roots, tree, force=False, dry_run=False, imports=IMPORTS):
                 continue
         if not dry_run:
             dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(src, dest)
+            dest.write_bytes(content)
         result['copied'].append(dest_rel)
         new_manifest[dest_rel] = src_hash
     if result['missing']:

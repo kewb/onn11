@@ -49,6 +49,19 @@ class ImportTest(unittest.TestCase):
         r, _ = imp.run(self.roots, self.tree, imports=IMPORTS)
         self.assertEqual(r['copied'], ['configs/b.xml'])
 
+    def test_cos17_fstab_transform(self):
+        (self.vendor / 'fstab').write_text(''.join(
+            f'{n:<10} /{n:<10} ext4 ro wait,slotselect,logical,first_stage_mount\n'
+            for n in ('system', 'system_ext', 'product', 'vendor')))
+        imports = [('vendor', 'fstab', 'rootdir/etc/fstab.default', 'cos17-fstab')]
+        r, ok = imp.run(self.roots, self.tree, imports=imports)
+        self.assertTrue(ok)
+        text = (self.tree / 'rootdir/etc/fstab.default').read_text()
+        self.assertEqual(sum(' erofs ' in l for l in text.splitlines()), 3 + 8)
+        self.assertIn('my_stock', text)
+        r, _ = imp.run(self.roots, self.tree, imports=imports)  # transformed content is "unchanged"
+        self.assertEqual(r['unchanged'], ['rootdir/etc/fstab.default'])
+
     def test_missing_source_fails_without_manifest(self):
         r, ok = imp.run(self.roots, self.tree, imports=IMPORTS + [('vendor', 'etc/none', 'x')])
         self.assertFalse(ok)

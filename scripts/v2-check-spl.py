@@ -13,7 +13,7 @@ loses the lock-screen credential binding and all app keystore keys. Checks:
                              property fails: the header alone cannot show the day.
 A value above a floor passes with a warning: KeyMint ratchets up, so it becomes the new floor.
   --vendor-avb-img IMG       AVB property com.android.build.vendor.security_patch
-                             (vendor_boot or vbmeta)
+                             (the vendor.img footer, or the top-level vbmeta; not vendor_boot)
   --vendor-prop build.prop   ro.vendor.build.security_patch
 
 avbtool is taken from $AVBTOOL, else from PATH.
