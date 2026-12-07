@@ -1,6 +1,6 @@
 # V2 device test plan (hand-built vbmeta)
 
-Status 2026-12-07: **plan only. Nothing in this document has been run on the tablet.**
+Status 2026-12-07: **D0 run and passed (read-only); Stage 0 and Stage 1 not run.**
 Every device step needs the owner's approval, given separately for D0, Stage 0 and
 Stage 1. All host artefacts below are built and checked.
 
@@ -19,7 +19,7 @@ the Lineage tree; see the [device README](../device/onn/onn11TabletPro/README.md
 `boot_b` (K1), `init_boot_b` (Magisk diag), `dtbo_b`, `vendor_boot_b` and
 `vbmeta_system_b` are **not written** in any stage.
 
-## Current tablet state (from the records, confirmed in D0)
+## Current tablet state (from the records, confirmed by D0 on 2026-12-07)
 
 | Partition | Content | Source |
 |---|---|---|
@@ -33,8 +33,11 @@ the Lineage tree; see the [device README](../device/onn/onn11TabletPro/README.md
 
 KeyMint runs at boot SPL 2026-09-05 and vendor SPL 2025-05-05. The vbmeta props say
 2024-11-05, so on this tablet KeyMint does **not** take its SPLs from the vbmeta props:
-boot from the boot image's own footer, vendor from `ro.vendor.build.security_patch`.
-Both are unchanged by this test (the V2 vendor declares 2025-05-05, `v2-check-spl.py` PASS).
+boot from the boot image's own footer, vendor from the vendor side (`/vendor/build.prop`
+says 2025-05-05). At runtime the property `ro.vendor.build.security_patch` reads
+2026-11-01, because ColorOS's `/my_manifest/build.prop` sets it after vendor (D0). Neither
+source changes in this test: the V2 vendor declares 2025-05-05 (`v2-check-spl.py` PASS) and
+`my_manifest` is not rebuilt.
 
 ## The one owner decision: the verified-boot key
 
@@ -103,6 +106,32 @@ Over ADB with root (`su`). Every command only reads.
 
 Any hash that does not match stops the plan: the tablet is not in the recorded state.
 
+### D0 results (2026-12-07)
+
+**PASS: all 21 hashes match.** The baseline is kept locally in `reports/v2-test/d0/`
+(gitignored: `dmesg` and `logcat` carry hardware identifiers).
+
+- Physical: `vbmeta_b` `15810d49…`, `vbmeta_system_b` `6934e98f…`, and the image-sized
+  prefixes of `vendor_boot_b` `d2cf0020…`, `boot_b` `f064560c…`, `init_boot_b` `d989edb7…`,
+  `dtbo_b` `50bda79b…`.
+- Logical: all 15 `_b` partitions equal `out/cos17-vndk/report.json`, except `system_dlkm_b`,
+  which is the K1 image `b286d503…`. The partition is exactly 356,352 bytes, so the whole
+  partition hashes the same as the prefix. Current sizes: `odm_b` 1,380,352 and
+  `vendor_dlkm_b` 57,917,440, both smaller than the V2 images, so Stage 1 flashes the whole
+  super.
+- Props: `ro.boot.verifiedbootstate` = orange; `ro.boot.avb_version` = 1.2; slot `_b`;
+  `ro.vndk.version` = 33 (049 vendor); `ro.build.version.security_patch` and
+  `ro.vendor.build.security_patch` both 2026-11-01 (see above).
+- **ABL passes no `androidboot.vbmeta.*`:** `ro.boot.vbmeta.digest`, `.device_state`,
+  `.avb_version` and `.hash_alg` are empty, and `/proc/bootconfig` and `/proc/cmdline`
+  have no vbmeta entries. The Stage 0 and Stage 1 checks below therefore read the
+  partition back instead of using the digest prop.
+- `ro.vendor.build.fingerprint` is the donor's OnePlus fingerprint (from the ColorOS
+  `my_*` props, not from vendor), so it cannot identify the vendor build either.
+- Baseline: SELinux Enforcing; `service list` 376 lines; `lshal -i` 267 lines; 378 `avc:`
+  lines in `logcat -b all` and 168 in `dmesg`; Wi-Fi off at capture time; USB powered;
+  one Magisk module (`onn11_cos_port`).
+
 ## Stage 0: own-key vbmeta, 049 vendor (needs approval; one write)
 
 1. `adb reboot bootloader`; `fastboot getvar current-slot` = `b`, `fastboot getvar unlocked` = `yes`.
@@ -111,7 +140,9 @@ Any hash that does not match stops the plan: the tablet is not in the recorded s
 3. `fastboot reboot`.
 
 Checks (owner and ADB):
-- boots to the lock screen; `ro.boot.vbmeta.digest` changed, other D0 props as before;
+- boots to the lock screen; `ro.boot.verifiedbootstate` still orange, other D0 props as before;
+- `su -c 'sha256sum < /dev/block/by-name/vbmeta_b'` = `4c730c9e…` (ABL exposes no vbmeta
+  digest, so read the partition back);
 - **unlock with the PIN/pattern after the reboot** (the credential binding);
 - an app that uses keystore still works; no keystore2 / KeyMint errors in logcat;
 - KeyMint still at boot SPL 2026-09-05.
@@ -146,7 +177,9 @@ device (the odm `precompiled_sepolicy` hashes do not match the ColorOS system), 
 minutes** before treating it as a failed boot and starting the rollback.
 
 Checks, each against the D0 baseline:
-- boots; `getenforce` = Enforcing; `ro.vendor.build.fingerprint` is the V2 build;
+- boots; `getenforce` = Enforcing; `ro.vndk.version` empty (VNDK-less V2 vendor; 049 = 33);
+  `/vendor/build.prop` is the V2 one (the runtime `ro.vendor.build.fingerprint` shows the
+  donor's, see D0); `vbmeta_b` reads back as `41beb618…` (or the original `15810d49…`);
 - avc denials: list every new one (the device policy work list);
 - the Magisk log shows the module's `sepolicy.rule` applied cleanly on top of V2's policy;
 - `service list` / `lshal -i`: every 049 HAL still registered, the source-built ones
