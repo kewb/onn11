@@ -1,0 +1,8 @@
+# onn. 049 vendor properties (049 vendor_property_contexts / vendor_sepolicy.cil).
+vendor_restricted_prop(vendor_check_keymaster_prop)
+vendor_restricted_prop(vendor_dts_audio_prop)
+
+set_prop(vendor_init, vendor_check_keymaster_prop)
+set_prop(vendor_init, vendor_dts_audio_prop)
+get_prop(hal_audio_default, vendor_dts_audio_prop)
+get_prop(mediacodec, vendor_dts_audio_prop)

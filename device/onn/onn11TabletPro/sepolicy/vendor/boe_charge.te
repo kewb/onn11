@@ -1,0 +1,4 @@
+# onn. 049 BOE charger/battery sysfs nodes (genfs_contexts), read by the health HAL.
+type sysfs_boe_charge, sysfs_type, fs_type;
+
+allow hal_health_default sysfs_boe_charge:file r_file_perms;

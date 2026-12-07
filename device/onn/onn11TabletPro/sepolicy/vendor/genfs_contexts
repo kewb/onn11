@@ -1,0 +1,6 @@
+# onn. 049 genfs labels not in device/qcom/sepolicy_vndr/sm6225.
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-0/0-000b/power_supply/usb/temp_ambient_alert_min u:object_r:sysfs_boe_charge:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-0/0-000b/power_supply/sgm41543d-charger/type u:object_r:sysfs_boe_charge:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-0/0-0064/power_supply/battery/current_now u:object_r:sysfs_boe_charge:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a84000.i2c/i2c-0/0-0064/power_supply/battery/voltage_now u:object_r:sysfs_boe_charge:s0
+genfscon sysfs /devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a88000.i2c/i2c-1/1-004e/tcpc/type_c_port0/caps_info u:object_r:sysfs_boe_charge:s0

@@ -205,15 +205,21 @@ nothing more. The scripts are left as 049 shipped them.
    - The `-kernel-platform` group filter is harmless but saves nothing: lineage-23.2's
      `default.xml` does not include the `snippets/kernel-*.xml` files.
    - Source-built modules: **done 2026-12-07**, 103 of 104 built; `libvibrator` became a
-     keep blob (see Building in the Lineage tree). A full image build (`m`) has not been
-     run yet: it needs the owner's AVB key (`ONN11_AVB_KEY`).
+     keep blob (see Building in the Lineage tree).
+   - Vendor-only images: **built 2026-12-07** with the dev AVB key
+     (`scripts/v2-image-build.sh`: vendor, odm, vendor_dlkm, vendor_boot). No `m droid`
+     and no top-level vbmeta: the system side is the ColorOS 17 port. Fixes needed on the
+     way: sepolicy version 202504 (below), `config.fs` from 049 (vendor AIDs and file caps;
+     the built `fs_config_files` is byte-identical to 049's), and `rkp-V2-ndk` added to
+     `keymint-service-qti` and `libqtikeymint` (`needed-fixups.tsv`: IRPC V2 came from
+     VNDK v33 `keymint-V2-ndk` and is in the `rkp` package in A16).
 2. **Telephony on device.** The trim is done (see Telephony). On device, confirm that `cnd`
    and izat log no fatal errors when the radio services are absent.
 3. **Display namespace at source sync.** **Resolved 2026-12-07** (see Display): the
    sm6225 root namespace is linked but not exported (`QCOM_SOONG_NAMESPACE :=`), and the
-   three source display libraries that Lineage exports are skipped. Still open: memtrack,
-   `vendor.qti.hardware.memtrack-service` is a source package in `device.mk`; check after
-   the first full build which tree provides it.
+   three source display libraries that Lineage exports are skipped. Memtrack: the vendor
+   build installs `vendor.qti.hardware.memtrack-service` from
+   `hardware/qcom-caf/common/memtrack`, with its `memtrack_qti.xml` fragment.
 4. **Wi-Fi without the removed helpers.** The rc clean-up is done (see Dead services). On
    device, confirm that Wi-Fi comes up without the SDIO, CRDA and WiGig helpers, and that
    init logs only the expected `start` failures for `vm_bms` and `vendor.hbtp`.
@@ -227,9 +233,30 @@ nothing more. The scripts are left as 049 shipped them.
    on any value above the floor.
 7. **VINTF fragments of source-built HALs.** The declaration bug is fixed
    (`docs/vintf-audit.md` §7): a HAL is dropped only with its server, and `v2-regen.sh`
-   gates on `scripts/v2-check-vintf-servers.py`. Still open, after the first build:
-   - confirm that the source-built `boot@1.2`, clearkey `drm`, `health`, `memtrack` and
-     `wpa_supplicant` install their own VINTF fragments (the gate's 8 warnings);
-   - confirm that the ColorOS Wi-Fi stack does not need the QTI `ISupplicantVendor`.
-8. **sepolicy.** Add the device `vendor`/`private` directories, and the `onn11_compat`
-   domain for the OPLUS-compat services (proposal §5).
+   gates on `scripts/v2-check-vintf-servers.py`. The vendor build confirms the gate's
+   warnings: `boot@1.2`, clearkey `drm`, `health`, `memtrack` and `wpa_supplicant` install
+   their own fragments. Still open: confirm that the ColorOS Wi-Fi stack does not need the
+   QTI `ISupplicantVendor`.
+8. **sepolicy.** Vendor policy is built from source (`device/qcom/sepolicy_vndr/sm6225` +
+   `sepolicy/vendor`). `scripts/v2-check-sepolicy.py` compares it with 049
+   (`reports/v2/sepolicy.json`); state 2026-12-07:
+   - Version: the A16 tree fixes `BOARD_SEPOLICY_VERS` at 202504 (read-only in
+     `build/make/core/config.mk`). The ColorOS 17 system, system_ext and product ship
+     `202504` mappings, so the manifest declares 202504 (049: 33.0).
+   - Ported from 049 into `sepolicy/vendor`: the `check_keymaster` domain (started by
+     `init.qcom.rc` at boot_completed; without a domain init would refuse it), the DTS
+     codec service label, the DTS and attestation-key properties, the BOE charger sysfs
+     nodes. hwservice, service and property contexts: 0 missing, 0 relabelled.
+   - Left as is: 5 camera libraries are `same_process_hal_file` in V2 (049:
+     `vendor_file`; wider, not narrower). 7 049-only types have no binary in V2
+     (dice, `vendor_cmd_tool`, rkp extraction) or served onn's own system apps.
+   - Permissive: 6 domains, all from Qualcomm's `vendor/test` policy, which `SEPolicy.mk`
+     adds on userdebug only. Nothing V2 ships runs in them (no testscripts or debugutils
+     binary, no pdt/cta/logkit/aontest app). Filtering the test directories out is not an
+     option: the diag policy (`diag-router`, `vendor.qti.diaghal::Idiag`) that 049 ships
+     lives there too. A `user` build drops both; decide diag at release hardening.
+   - The odm `precompiled_sepolicy` is hashed against the Lineage system policy, so with
+     the ColorOS system init compiles the policy at boot (normal, slower first boot).
+   - Still open: the `onn11_compat` domain for the OPLUS-compat services (proposal §5) is
+     system_ext policy, which a vendor-only build does not produce. It stays with the
+     Magisk module until Phase C.

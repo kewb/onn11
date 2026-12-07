@@ -1,0 +1,21 @@
+# onn. 049 check_keymaster: oneshot root service started by init.qcom.rc at boot_completed;
+# checks the keymaster/attestation state and sets ro.odm.attestationkey. Rules ported from
+# 049's vendor_sepolicy.cil (shell/system_app grants for onn's own system apps left out).
+type check_keymaster, domain;
+type check_keymaster_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(check_keymaster)
+
+set_prop(check_keymaster, vendor_check_keymaster_prop)
+get_prop(check_keymaster, vendor_tee_listener_prop)
+
+allow check_keymaster self:process execmem;
+allow check_keymaster self:socket create;
+allow check_keymaster self:qipcrtr_socket create;
+allow check_keymaster tee_device:chr_file rw_file_perms;
+allow check_keymaster ion_device:chr_file r_file_perms;
+allow check_keymaster vendor_dmabuf_qseecom_heap_device:chr_file r_file_perms;
+allow check_keymaster vendor_diag_device:chr_file rw_file_perms;
+allow check_keymaster firmware_file:dir search;
+allow check_keymaster firmware_file:file r_file_perms;
+allow check_keymaster rootfs:lnk_file getattr;

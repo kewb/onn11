@@ -1,0 +1,4 @@
+# onn. 049 vendor property contexts not in device/qcom/sepolicy_vndr/sm6225.
+ro.odm.attestationkey   u:object_r:vendor_check_keymaster_prop:s0 exact string
+ro.vendor.dts.          u:object_r:vendor_dts_audio_prop:s0
+vendor.dts.audio.       u:object_r:vendor_dts_audio_prop:s0
