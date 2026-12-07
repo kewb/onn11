@@ -3,7 +3,8 @@
 Status 2026-12-07: **D0 passed. Stage 0 skipped (owner's choice). Stage 1 tried three
 times; attempt 3's log shows V2 boots to system_server and restarts in a loop (power HAL
 unlabelled, no USB gadget HAL, audio HAL crash, display_boot rc missing)**: see
-[Attempts 2 and 3](#attempts-2-and-3-2026-12-07-v2-boots-then-restarts-in-a-loop). The
+[Attempts 2 and 3](#attempts-2-and-3-2026-12-07-v2-boots-then-restarts-in-a-loop). All
+six are fixed in the build and a new super is ready; attempt 4 waits for approval. The
 tablet is back on the 049 vendor side with `init_boot_b-diag3`; userdata was wiped by the
 owner after attempt 1.
 Every device step needs the owner's approval, given separately for D0, Stage 0 and
@@ -65,8 +66,8 @@ hardening, where a userdata format is planned anyway.
 | File | sha256 | Built by |
 |---|---|---|
 | `out/v2-test/vbmeta_b-stage0.img` | `4c730c9e…` | `scripts/v2-make-vbmeta.py --base <backup vbmeta_b>`: all 30 descriptors identical to the tablet's, dev key `e664786c…`, Flags 3 |
-| `out/v2-test/vbmeta_b-stage1.img` | `41beb618…` | as stage 0, plus `--keep-base-props --replace vendor/odm/vendor_dlkm=<V2 images>`: only those three hashtree descriptors differ |
-| `out/v2-test/super-v2.sparse.img` | `599bbaf1…` (raw `cfe71572…`) | `scripts/v2-build-test-super.sh v2`: the running system side (hash-checked against `out/cos17-vndk/report.json`), V2 vendor/odm/vendor_dlkm, K1 system_dlkm |
+| `out/v2-test/vbmeta_b-stage1.img` | `22dc84f6…` (attempt-4 images; was `41beb618…`) | as stage 0, plus `--keep-base-props --replace vendor/odm/vendor_dlkm=<V2 images>`: only those three hashtree descriptors differ |
+| `out/v2-test/super-v2.sparse.img` | `3795ba8a…` (raw `8957394f…`; attempts 1–3 used `599bbaf1…`) | `scripts/v2-build-test-super.sh v2`: the running system side (hash-checked against `out/cos17-vndk/report.json`), V2 vendor/odm/vendor_dlkm, K1 system_dlkm |
 | `out/v2-test/super-rollback.sparse.img` | `19d33f5a…` (raw `eb66af43…`) | `scripts/v2-build-test-super.sh rollback`: today's tablet state in one image (049 vendor side, K1 system_dlkm) |
 
 Both supers: all 15 partitions verified byte-for-byte by `scripts/lpmeta.py` and all 6
@@ -304,9 +305,38 @@ returns on each restart. Three V2 boots in slots 1–3 (counter 4). Seen in all 
 - Also from the host audit: `init.onn11.rc` sits in `etc/init/hw/` and nothing imports it;
   both the AIDL and the HIDL thermal HALs are shipped.
 
-V2 build fixes needed before attempt 4: power HAL label, USB gadget HAL (or
-`use_gadget_hal=0`), audio service as on 049, `init.qti.display_boot.rc`, import
-`init.onn11.rc`, one thermal HAL.
+### Fixes for attempt 4 (host only)
+
+| Problem | Fix |
+|---|---|
+| `power-service-qti` unlabelled | `sepolicy/vendor/file_contexts`: `hal_power_default_exec` (sm6225 labels only `android.hardware.power-service`; its `hal_power_default.te` rules already exist) |
+| no `IUsbGadget` | `android.hardware.usb.gadget-service.qti` (AIDL, source) added; sepolicy_vndr already labels it `vendor_hal_usb_qti_exec`, a `hal_usb_gadget` server. `use_gadget_hal=1` kept, as on 049 |
+| audio @7.1 impl vs @7.0 manifest | `android.hardware.audio@7.0-impl` instead of `@7.1-impl`; the manifest stays as generated from 049 (IDevicesFactory @7.0, effect @7.0) |
+| no `init.qti.display_boot.rc` | imported from 049 (`v2-import-stock-config.py`), installed to `etc/init`; its script is labelled `qti_display_boot_exec` and `ro.board.platform=bengal`, so it sets the gralloc prop |
+| `init.onn11.rc` never loaded | installed to `etc/init` instead of `etc/init/hw` |
+| two thermal HALs | AIDL `thermal-service.qti` dropped; the 049 pair (HIDL `thermal@2.0-service.qti-v2` + `thermal-engine-v2`) stays |
+
+New host check `scripts/v2-check-service-labels.py`: every vendor/odm init service must
+have its binary in the image and a file_contexts entry more specific than the
+`vendor_file` catch-all (or a `seclabel`). It would have caught the power HAL.
+
+Rebuilt 2026-12-07 (vendor-only targets, 2 min 11 s): vendor `381f5278…`, odm `eb5a9805…`,
+vendor_dlkm `d2279c1d…`; `vendor_boot` unchanged (0 differences from the running one, not
+flashed). Checked on the built output and on the vendor image itself:
+- `init.onn11.rc`, `init.qti.display_boot.rc` and the gadget rc are in `vendor/etc/init`;
+  `etc/init/hw/init.onn11.rc` is gone; `audio@7.0-impl.so` present, `@7.1` gone; one thermal
+  HAL (binary, rc and VINTF fragment); power label in the built `vendor_file_contexts`.
+- `v2-check-service-labels.py`: 91 services, 0 unlabelled; 2 binaries absent and harmless
+  (`boringssl_self_test32`, 64-bit-only vendor; `init.qti.fm.sh`, no FM).
+- VINTF: AIDL `usb.gadget` v1 is in ColorOS's 202604 matrix, and the framework combines
+  every matrix from level 7 up (AIDL `usb` v1, also 202404 and up only, registered in
+  attempt 3). HIDL audio 7.0 and effect 7.0 are in matrix 7; HIDL thermal 2.0 is in matrix 7.
+- Regen gates 0 errors, sepolicy, vendor linking (0 unresolved), SPL floors: all pass.
+
+New artefacts: `out/v2-test/super-v2.sparse.img` `3795ba8a…` (raw `8957394f…`; 15
+partitions byte-for-byte, 6 metadata copies, sparse expands to the raw image) and
+`vbmeta_b-stage1.img` `22dc84f6…`. Attempt 4 is the same as attempt 3: diag3 `init_boot`
+stays, flash only `super`, original `vbmeta_b`.
 
 Procedure for every attempt from now on: after the rollback START, the first boot copies
 `logdump` with the root runner, resets Magisk's counter, removes `disable` and moves the

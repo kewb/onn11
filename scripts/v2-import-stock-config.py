@@ -30,6 +30,8 @@ IMPORTS = [
     ('vendor', 'etc/init/hw/init.qti.kernel.rc', 'rootdir/etc/init.qti.kernel.rc'),
     ('vendor', 'etc/init/hw/init.qti.ufs.rc', 'rootdir/etc/init.qti.ufs.rc'),
     ('vendor', 'etc/init/hw/init.target.rc', 'rootdir/etc/init.target.rc'),
+    # starts init.qti.display_boot.sh (sets vendor.gralloc.use_dma_buf_heaps on bengal)
+    ('vendor', 'etc/init/init.qti.display_boot.rc', 'rootdir/etc/init.qti.display_boot.rc'),
     ('vendor', 'etc/ueventd.rc', 'rootdir/etc/ueventd.qcom.rc'),
     # The ColorOS 17 system side is EROFS with separate my_* partitions: the same patch
     # as the running vendor_boot_b (scripts/patch-fstab.py) is applied on import.

@@ -108,5 +108,6 @@ init.qcom.sh
 init.qti.media.sh
 init.qti.chg_policy.sh
 init.qti.dcvs.sh
+init.qti.display_boot.sh
 system_dlkm_modprobe.sh
 vendor_modprobe.sh

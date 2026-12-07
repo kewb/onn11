@@ -2,3 +2,7 @@
 # does not give (found by scripts/v2-check-sepolicy.py, reports/v2/sepolicy.json).
 /vendor/bin/check_keymaster                                         u:object_r:check_keymaster_exec:s0
 /vendor/bin/hw/vendor\.hardware\.media\.c2@1\.0-dtscodec-service    u:object_r:mediacodec_exec:s0
+# Source-built QTI power AIDL HAL. sm6225 labels only android.hardware.power-service; without
+# this the binary is vendor_file, init cannot start it, IPower never registers and the
+# framework watchdog restarts system_server (V2 attempt 3, docs/v2-device-test.md).
+/vendor/bin/hw/android\.hardware\.power-service-qti                 u:object_r:hal_power_default_exec:s0

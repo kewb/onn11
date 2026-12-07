@@ -73,8 +73,11 @@ $(call soong_config_set, android_hardware_audio, run_64bit, true)
 # USB audio: the 049 audio.usb.bengal blob (the HAL loader prefers the board module). Not
 # AOSP audio.usb.default: it would also install the A16 libalsautils over the 049 copy
 # that audio.usb.bengal needs (blob-options.tsv).
+# Core impl @7.0, matching the manifest (generated from 049: IDevicesFactory @7.0) and the
+# effect HAL. The @7.1 impl registers @7.1::IDevicesFactory, which the manifest does not
+# declare, so hwservicemanager refused it and the service aborted (V2 attempt 3).
 PRODUCT_PACKAGES += \
-    android.hardware.audio@7.1-impl \
+    android.hardware.audio@7.0-impl \
     android.hardware.audio.effect@7.0-impl \
     android.hardware.audio.service \
     audio.primary.default \
@@ -132,6 +135,7 @@ PRODUCT_COPY_FILES += \
 # it is built from the Lineage display source, which matches newer blobs.
 # See blob-decisions.tsv "Display stack pinned to 049".
 PRODUCT_PACKAGES += \
+    init.qti.display_boot.rc \
     init.qti.display_boot.sh
 
 PRODUCT_COPY_FILES += \
@@ -237,16 +241,21 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.gyroscope.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.gyroscope.xml \
     frameworks/native/data/etc/android.hardware.sensor.light.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.light.xml
 
-# Thermal (onn. 049 thermal-engine blob + its config; AIDL thermal HAL from source)
+# Thermal: the onn. 049 pair, thermal-engine-v2 and the HIDL thermal@2.0-service.qti-v2
+# HAL (proprietary-files.txt), plus its config. Not the AIDL android.hardware.thermal-
+# service.qti from source as well: two IThermal servers would both poll the same zones.
 PRODUCT_PACKAGES += \
-    android.hardware.thermal-service.qti \
     libpsi.vendor
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/thermal/thermal-engine.conf:$(TARGET_COPY_OUT_VENDOR)/etc/thermal-engine.conf
 
 # USB (usb_compositions.conf: the vendor/qcom/opensource/usb/hal copy, a superset of 049's)
+# The gadget HAL is required: init.qcom.usb.rc sets vendor.usb.use_gadget_hal=1, so usbd
+# waits for IUsbGadget (049 shipped gadget@1.1-service-qti). Without it adb never comes
+# up (V2 attempt 3). Labelled vendor_hal_usb_qti_exec by sepolicy_vndr.
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.qti \
+    android.hardware.usb.gadget-service.qti \
     usb_compositions.conf
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \

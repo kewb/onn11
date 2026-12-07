@@ -47,7 +47,8 @@ IMG[system_dlkm]=$OUT/system_dlkm_k1.img
 args=()
 for name in "${!IMG[@]}"; do args+=(--image "$name=${IMG[$name]}"); done
 raw=$OUT/super-$KIND.img
-rm -f "$raw" "$OUT/super-$KIND.sparse.img"
+# the report too: plan-lp-metadata.py will not overwrite an existing --output
+rm -f "$raw" "$OUT/super-$KIND.sparse.img" "$OUT/super-$KIND.json"
 python3 scripts/plan-lp-metadata.py reports/physical-super-live-2/lpdump-all.txt reports/cos17-userspace-audit.json \
   --layout separate --size-gib 10 "${args[@]}" --build "$raw" --output "$OUT/super-$KIND.json"
 img2simg "$raw" "$OUT/super-$KIND.sparse.img"

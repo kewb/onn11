@@ -53,7 +53,16 @@ prebuilt_etc {
 prebuilt_etc {
     name: "init.onn11.rc",
     src: "etc/init.onn11.rc",
-    sub_dir: "init/hw",
+    // etc/init, not etc/init/hw: init loads /vendor/etc/init/*.rc by itself, while
+    // etc/init/hw files load only when imported, and nothing imports this one.
+    sub_dir: "init",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.qti.display_boot.rc",
+    src: "etc/init.qti.display_boot.rc",
+    sub_dir: "init",
     vendor: true,
 }
 
