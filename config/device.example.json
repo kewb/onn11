@@ -1,0 +1,10 @@
+{
+  "model": "100146660",
+  "device": "onn11TabletPro",
+  "board_platform": "bengal",
+  "soc_model": "SM6225",
+  "stock_input": "inputs/stock",
+  "donor_input": "inputs/donor",
+  "stock_vendor_fingerprint": "onn/onn11TabletPro/onn11TabletPro:14/UKQ1.231121.002/049:user/release-keys",
+  "coloros_donor_fingerprint": null
+}

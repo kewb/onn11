@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+/inputs/stock/*
+/inputs/donor/*
+!/inputs/*/.gitkeep
+/work/
+/out/
+/reports/
+/tools/
+/device/onn/onn11TabletPro-kernel/
+
+# Private keys are never committed (AVB keys live in ~/keys)
+*.pem
+
+# Build outputs of our own code (rebuild from port/compat)
+*.jar

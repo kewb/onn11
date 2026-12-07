@@ -1,0 +1,6 @@
+id=onn11_cos_port
+name=onn11 ColorOS 17 port fixes
+version=0.1
+versionCode=1
+author=onn11 port
+description=Live-iteration fixes for ColorOS 17 on onn. 11 Tablet Pro (props now; compat services later). Baked into images at milestones.

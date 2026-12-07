@@ -1,0 +1,107 @@
+# Decisions for onn.-only vendor/odm files (not present in the creek reference firmware).
+# Format: regex<TAB>keep|drop|generated<TAB>reason. First match wins. Used by scripts/vendor-blob-map.py.
+# Evidence for "no hardware": onn. 049 ships its own remove_nfc.xml / remove_tele.xml, the tablet is Wi-Fi only,
+# and no fingerprint, NFC or 60 GHz radio is listed in the live device capture.
+#
+# Never extract per-device identifiers or calibration (AGENTS.md section 1).
+wlan_mac\.bin$	drop	per-device MAC address: identifier, never extracted
+#
+# Blobs whose name is also an AOSP vendor_available module: the prebuilt (prefer: true) cannot
+# replace it (Soong: "partition is different"). Dropped only when no listed blob NEEDs it;
+# otherwise kept under a suffixed module name (blob-options.tsv).
+^vendor/lib64/libmediautils_vendor\.so$	drop	AOSP frameworks/av module of the same name; no 049 blob links it (the source-built audio HAL does)
+# Frozen HIDL/AIDL interface libraries and two trivial libraries: a source module of the same
+# name is installed at the same vendor path (vendor_available), so the 049 copy cannot ship.
+# Generated from the same frozen .hal/.aidl, the source build is interchangeable; verify the
+# interface hashes against the 049 copies after the first build (device README).
+^vendor/lib64/(vendor\.display\.config@1\.0|vendor\.display\.config@1\.1|vendor\.display\.config@1\.2|vendor\.display\.config@1\.3|vendor\.display\.config@1\.4|vendor\.display\.config@1\.5|vendor\.display\.config@1\.6|vendor\.display\.config@1\.7|vendor\.display\.config@1\.8|vendor\.display\.config@1\.9|vendor\.display\.config@1\.10|vendor\.display\.config@1\.11|vendor\.display\.config@2\.0|vendor\.qti\.hardware\.display\.allocator@1\.0|vendor\.qti\.hardware\.display\.allocator@3\.0|vendor\.qti\.hardware\.display\.allocator@4\.0|vendor\.qti\.hardware\.display\.composer@1\.0|vendor\.qti\.hardware\.display\.composer@2\.0|vendor\.qti\.hardware\.display\.composer@3\.0|vendor\.qti\.hardware\.display\.mapper@1\.0|vendor\.qti\.hardware\.display\.mapper@1\.1|vendor\.qti\.hardware\.display\.mapper@2\.0|vendor\.qti\.hardware\.display\.mapper@3\.0|vendor\.qti\.hardware\.display\.mapper@4\.0|vendor\.qti\.hardware\.display\.mapperextensions@1\.0|vendor\.qti\.hardware\.display\.mapperextensions@1\.1|vendor\.qti\.hardware\.display\.config\-V1\-ndk|vendor\.qti\.hardware\.display\.config\-V2\-ndk|vendor\.qti\.hardware\.display\.config\-V3\-ndk|vendor\.qti\.hardware\.display\.config\-V4\-ndk|vendor\.qti\.hardware\.display\.config\-V5\-ndk|vendor\.qti\.hardware\.display\.config\-V6\-ndk|com\.dsi\.ant@1\.0)\.so$	drop	frozen interface library: the source build installs it
+^vendor/lib64/(libhidltransport|libpsi)\.so$	drop	source module installs it: libhidltransport is empty, libpsi has the same three-function C API
+^vendor/lib64/(libprotobuf\-cpp\-full\-3\.9\.1|libprotobuf\-cpp\-lite\-3\.9\.1)\.so$	drop	hardware/lineage/compat builds this exact protobuf 3.9.1 ABI (-vendorcompat) and installs it here
+^vendor/lib64/(libchrome|libmemunreachable)\.so$	drop	AOSP module of the same name; no 049 blob links it
+^vendor/lib64/android\.hardware\.media\.c2@1\.0\.so$	drop	frozen AOSP HIDL interface: the source build is interchangeable, and the source-built libcodec2_hidl@1.0 installs it
+#
+# Installed by rootdir/Android.bp (sh_binary / prebuilt_etc of the same 049 file); the blob copy would collide.
+^vendor/bin/init\.(qcom\.sensors|qcom\.usb|qti\.media)\.sh$	drop	installed by rootdir/Android.bp from the imported 049 copy
+^vendor/etc/init/hw/init\.qcom\.usb\.rc$	drop	installed by rootdir/Android.bp (prebuilt_etc init.qcom.usb.rc, identical to the 049 file)
+# Source prebuilt_etc modules installed at the same path (packaged in device.mk).
+^vendor/etc/permissions/android\.hardware\.hardware_keystore\.km41\.xml$	drop	hardware/interfaces/keymaster/4.1/default module of the same file (differs only in the copyright header)
+^vendor/etc/usb_compositions\.conf$	drop	vendor/qcom/opensource/usb/hal module, a superset of the 049 file (two more diag compositions)
+#
+# Telephony trim (Wi-Fi-only tablet, TARGET_NO_TELEPHONY). Placed first so no keep rule shadows it.
+# Kept on purpose: CNE/WQE (Wi-Fi quality), libdataitems (location), noRil excluded-features xml.
+vendor\.qti\.ims\.rcsconfig@1\.[01]\.so$	keep	HIDL interface libs linked by libcne (Wi-Fi CNE), not IMS itself
+(qcril|QtiRil|libril|reference-ril|/rild|qcrilnr|qcrilNr)	drop	RIL: no modem
+vendor\.qti\.hardware\.radio\.	drop	QTI radio HIDL interfaces: no RIL to serve them
+(deviceInfoServiceModuleNr|qtiPeripheralMgr|qtiril-utils|qtiwakelock|libloc_ril_client)	drop	RIL-only helpers (libloc_ril_client is dlopened by izat, not linked)
+vendor\.qti\.(data\.mwqem|hardware\.mwqemadapter)@1\.0\.so$	keep	HIDL interface libs linked by libcne/cnd (Wi-Fi CNE)
+(/lib-rtp|[mM]wqem)	drop	IMS RTP and modem Wi-Fi-quality manager: no modem
+(/lib-ims|imsdaemon|ims_rtp|imsrtp|imscmservice|uceservice|vendor\.qti\.ims\.|lib-uce|lib-rcs|libimscamera|libimsmedia)	drop	IMS: no modem
+(IWlanService|iwlan)	drop	IWLAN (Wi-Fi calling): no modem
+(netmgr|/dsi_config|libdsi_netctrl|/adpl|dataadpl|/dataqti|^vendor/bin/qti$|qti-systemd|port-bridge|librmnetctl)	drop	mobile data path: no modem
+(dpmQmiMgr|dpmd|dpm\.api|libdpm|dpm_vndr|dpmservice)	drop	data port mapper: no modem
+(embms|libembms)	drop	eMBMS broadcast: no modem
+(ATFWD|atfwd)	drop	AT command forwarding: no modem
+#
+# Build output / symlinks
+^vendor/rfs/	generated	rfs symlinks into /mnt/vendor/persist and /data: recreate in the tree
+^vendor/odm$	generated	symlink to /odm
+^vendor/lib64/lib(EGL|GLESv2|q3dtools)_adreno\.so$	generated	symlinks into lib64/egl (SYMLINK= option on the egl blobs)
+^vendor/etc/recovery-resource\.dat$	generated	recovery-from-boot patch data
+^vendor/etc/init/vendor\.qti\.diag_userdebug\.rc$	drop	userdebug-only diag service
+#
+# Hardware the onn. tablet does not have
+(nfc|NFC|libnfc-|nqnfcinfo|nxp|mifare|_nq_|jcos_nq|libsn(100|220)u|se\.omapi|secure_element|esepowermanager|esepmconfig)	drop	no NFC / eSE hardware
+(wigig|11ad|ftm_flows)	drop	no 60 GHz WiGig radio
+^vendor/etc/qcril_database/	drop	no modem: Wi-Fi only tablet
+qti_fingerprint_interface\.xml$	drop	no fingerprint sensor
+vendor\.qti\.hardware\.soter	drop	WeChat SOTER: no fingerprint sensor. Dropped with its HAL declaration (v2-gen-vendor-config.py HAL_DROP): a HAL goes only together with its server
+^vendor/bin/ssc_(drva_test|sensor_info)$	drop	sensor test tools
+codec2\.vendor\.(base|external)-arm\.policy$	drop	32-bit seccomp policy; V2 is 64-bit only
+#
+# onn. hardware and tuning
+^vendor/lib64/camera/	keep	onn. camera sensor, EEPROM, flash and tuning modules
+(^vendor/etc/dts/|libdts|dtscodec|codec2-dts|soundfx/libdtsaudio|c2_manifest_vendor_audio_dts)	keep	onn. DTS audio tuning and codec
+^vendor/etc/sensors/config/	keep	onn. sensor registry (aw963xx SAR, icm4x6xx IMU, ltr578 light, mc3416, sip3510)
+^vendor/etc/sar-vendor-cmd\.xml$	keep	Wi-Fi SAR table
+^vendor/firmware/(novatek_ts_|ft8206_)	keep	touch panel firmware
+^vendor/firmware/aw882xx_acf\.bin$	keep	amplifier configuration
+^vendor/firmware/venus\.	keep	video codec firmware
+^vendor/firmware/wlan/qca_cld/WCNSS_qcom_cfg\.ini$	generated	049 symlink to /vendor/etc/wifi/WCNSS_qcom_cfg.ini (file from configs/wifi): install_symlink firmware_WCNSS_qcom_cfg.ini_symlink in Android.bp
+^vendor/firmware/wlanmdsp\.otaupdate$	generated	049 symlink to /data/vendor/firmware/wlanmdsp.mbn: install_symlink firmware_wlanmdsp.otaupdate_symlink in Android.bp
+^vendor/etc/gnss_antenna_info\.conf$	keep	GNSS antenna configuration
+(identity-service-qti|libqtiidentitycredential|manifest_identity_credential)	keep	QTI identity credential HAL
+^vendor/lib64/hw/audio\.usb\.bengal\.so$	keep	QTI USB audio HAL (parity with 049; revisit against source-built audio.usb)
+^vendor/etc/audio/audio_policy_configuration_gaming\.xml$	keep	onn. audio policy variant
+^vendor/etc/seccomp_policy/codec2\.vendor\.external-arm64\.policy$	keep	codec2 seccomp policy
+^vendor/etc/vintf/manifest/c2_manifest_vendor\.xml$	keep	codec2 vendor manifest
+^vendor/etc/permissions/remove_(nfc|omapi|sensor|tele)\.xml$	keep	onn. feature removals
+^vendor/etc/permissions/android\.hardware\.(sensor\.gyroscope|wifi\.aware)\.xml$	keep	features the hardware provides
+^vendor/app/CneApp/lib/arm64/libvndfwk_detect_jni\.qti_vendor\.so$	generated	049 symlink to /vendor/lib64/libvndfwk_detect_jni.qti_vendor.so: install_symlink CneApp.libvndfwk_detect_jni.qti_vendor_symlink (vendor/qcom/opensource/core-utils-vendor), REQUIRED by CneApp.apk (blob-options.tsv)
+^vendor/app/(CneApp|ConnectionSecurityService)/	keep	QTI connectivity apps
+^vendor/bin/rkp_factory_extraction_tool$	drop	AOSP factory tool (RKP CSR extraction), run by hand, no init service. The 049 prebuilt replaces the AOSP module and mixes KeyMint AIDL V2 into its V4 graph (Soong refuses)
+^vendor/bin/(check_keymaster|tloc_daemon|ssgqmigd(64)?)$	keep	QTI tools and daemons (ssgqmigd purpose unverified)
+#
+# Reference-list corrections found by scripts/v2-check-blob-closure.py.
+# ref-source + keep: onn. ships it, creek does not list it, and no Lineage source is assumed.
+^vendor/bin/hvdcp_opti$	keep	charger_monitor service executable (its rc is a blob)
+^vendor/lib64/lib(psi|videoutils|json)\.so$	keep	QTI vendor libs with no known Lineage source module
+^vendor/(bin/audioadsprpcd|etc/init/vendor\.qti\.audio-adsprpc-service\.rc)$	keep	049 audio stack (BoardConfig.mk: the sm6225 audio sources are not built)
+^vendor/lib64/(hw/android\.hardware\.boot@1\.0-impl-1\.2-qti|libboot_control_qti|librecovery_updater)\.so$	keep	049 QTI boot control implementation and its libraries; Lineage 23.2 bootctrl no longer builds the HIDL one
+^vendor/lib64/libvibrator\.so$	keep	049 soundfx/libhapticgenerator links it; the A16 libvibrator has no vendor variant (first source build: not-installed)
+^vendor/lib64/libsndcardparser\.so$	keep	049 AGM plugin blobs link it; the sm6225 AGM source builds it only as a Make module, which Soong prebuilts cannot depend on
+^vendor/lib64/com\.dsi\.ant@1\.0\.so$	keep	linked by bluetooth@1.0-service-qti even with the ANT HAL dropped
+# blob + drop: reference entries that do not fit this device.
+^vendor/etc/init/android\.hardware\.drm@1\.1-service\.wfdhdcp\.rc$	drop	WFD stack not shipped (no wfdhdcphalservice, no wifidisplaysession)
+^vendor/lib64/libesesbprovision\.so$	drop	eSE: no secure element
+#
+# Display stack pinned to 049 (ABI pairing). The 049 composer, camera and Adreno blobs share the
+# gralloc metadata layout and display interfaces with these; the Lineage sm6225 display source
+# matches creek's newer blobs instead. ref-source + keep pulls each one from 049.
+^vendor/bin/hw/vendor\.qti\.hardware\.display\.(allocator|composer)-service$	keep	display stack pinned to 049
+^vendor/etc/init/vendor\.qti\.hardware\.display\.(allocator|composer)-service\.rc$	keep	display stack pinned to 049
+^vendor/etc/vintf/manifest/(vendor\.qti\.hardware\.display\.(allocator|composer)-service|android\.hardware\.graphics\.mapper-impl-qti-display)\.xml$	keep	display stack pinned to 049
+^vendor/lib64/hw/android\.hardware\.graphics\.mapper@4\.0-impl-qti-display\.so$	keep	display stack pinned to 049
+^vendor/lib64/lib(gralloc\.qti|gralloccore|grallocutils|qdMetaData|qservice|drmutils|gpu_tonemapper)\.so$	keep	display stack pinned to 049
+^vendor/lib64/vendor\.qti\.hardware\.display\.(allocator|composer|mapper|mapperextensions)@[0-9.]+\.so$	keep	display interfaces pinned to 049
+^vendor/lib64/vendor\.qti\.hardware\.display\.config-V[0-9]+-ndk\.so$	keep	display interfaces pinned to 049
+^vendor/lib64/vendor\.display\.config@[0-9.]+\.so$	keep	display interfaces pinned to 049

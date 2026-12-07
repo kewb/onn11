@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "verified": {
+    "avbtool": {
+      "repository": "https://android.googlesource.com/platform/external/avb",
+      "commit": "386fb90492db3bd6bc484a579bcde5b43a2a0292",
+      "version": "1.2.0",
+      "sha256": "1f1fddd2764eba76dc659415406062251edcf2eb6b4e83b0f01d0224cd631281"
+    },
+    "running_gki": {
+      "repository": "https://android.googlesource.com/kernel/common",
+      "tag": "android13-5.15-2023-10_r1",
+      "commit": "39606e3309fcaf2b26047f43a26ad93521a1fa40",
+      "android_build": "10974680",
+      "certified_boot_archive": "https://dl.google.com/android/gki/gki-certified-boot-android13-5.15-2023-10_r1.zip",
+      "certified_boot_archive_sha256": "24fa79dd1cb46fe0630a60f3a4675a1fd3fbe274268b646cad1e2e137a0716c9",
+      "uncompressed_kernel_sha256": "2f0561dd93ac1974cea11719e076bbf00121b6f303b35295f9184a07cda753bb",
+      "toolchain": "Android clang 14.0.7 r450784e build 8508608",
+      "llvm_commit": "4c603efb0cca074e9238af8b4106c30add4418f6"
+    },
+    "xiaomi_topaz_reference": {
+      "repository": "https://github.com/MiCode/Xiaomi_Kernel_OpenSource",
+      "branch": "topaz-t-oss",
+      "commit": "345999da0be9cd37afdf87b15449d30b585a7091"
+    },
+    "lptools": {
+      "source": "https://android.googlesource.com (system/core fs_mgr/liblp, libsparse, libcutils/include; system/libbase; system/logging; system/extras partition_tools; external/fmtlib)",
+      "tag": "platform-tools-34.0.4",
+      "build": "scripts/build-lptools.sh (no sudo; links Ubuntu android-libbase/liblog/libsparse/libcutils 34.0.4)",
+      "tools": [
+        "lpmake",
+        "lpunpack"
+      ],
+      "validator": "scripts/lpmeta.py (independent reader; cross-checked against device lpdump on the live super dump)"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# Extra extract-utils options for single blobs, appended to their proprietary-files.txt line
+# by scripts/vendor-blob-map.py (--options). Format: exact path<TAB>options<TAB>reason.
+# DEST=<path> (ours) installs the blob under another name.
+#
+# Name clash AND install-path clash with a source module that is installed anyway (system/media
+# alsa_utils is vendor_available in the global namespace, so it gets a vendor/lib64 install
+# rule): the 049 copy is installed as libalsautils-onn049.so with its own soname, and its
+# consumer's DT_NEEDED is edited to match (needed-fixups.tsv).
+vendor/lib64/libalsautils.so	DEST=vendor/lib64/libalsautils-onn049.so;FIX_SONAME	ABI differs from the A16 source (alsa_device_profile layout, proxy_prepare/proxy_scan_rates arguments); 049 audio.usb.bengal needs the 049 copy
+#
+# Same name as a module in a namespace Lineage exports or imports for bengal (Soong "found in
+# multiple namespaces"): the 049 copy is kept under a suffixed module name; the installed file
+# name is unchanged, and extract-files.py maps the consumers' shared_libs to the suffixed
+# module (lib_fixups). The source modules must not be installed (same path): the display
+# ones are skipped by PRODUCT_SOURCE_ROOT_DIRS (device.mk), data-ipa-cfg-mgr-legacy-um is not
+# exported (USE_DEVICE_SPECIFIC_DATA_IPA_CFG_MGR, BoardConfig.mk).
+vendor/lib64/libdisplayconfig.qti.so	MODULE_SUFFIX=-onn049	049 display stack; also in vendor/qcom/opensource/display (BoardConfigQcom.mk adds it for QSSI platforms)
+vendor/lib64/libipanat.so	MODULE_SUFFIX=-onn049	049 IPA blobs; also in vendor/qcom/opensource/data-ipa-cfg-mgr-legacy-um
+vendor/lib64/libgralloc.qti.so	MODULE_SUFFIX=-onn049	049 display stack (gralloc metadata layout); also in vendor/qcom/opensource/display
+vendor/bin/audioadsprpcd	MODULE_SUFFIX=-onn049	049 audio stack; hardware/qcom-caf/sm6225/audio/primary-hal/adsprpcd (Android.bp, not behind TARGET_USES_QCOM_MM_AUDIO) defines the same name
+vendor/lib64/libsndcardparser.so	MODULE_SUFFIX=-onn049	049 AGM stack; the sm6225 AGM Android.mk also defines a libsndcardparser module
+vendor/lib64/libvibrator.so	MODULE_SUFFIX=-onn049	049 copy for soundfx/libhapticgenerator; frameworks/native libvibrator is a system-only module of the same name (no install-path clash)
+vendor/lib64/libqdMetaData.so	MODULE_SUFFIX=-onn049	049 display stack (gralloc metadata layout); also in vendor/qcom/opensource/display
+#
+# The 049 JNI symlink app/CneApp/lib/arm64/libvndfwk_detect_jni.qti_vendor.so is also an
+# install_symlink in vendor/qcom/opensource/core-utils-vendor (global namespace, so it is
+# installed anyway): the tree uses that module (blob-decisions.tsv 'generated').
+vendor/app/CneApp/CneApp.apk	REQUIRED=CneApp.libvndfwk_detect_jni.qti_vendor_symlink	JNI library symlink, same path and target as on 049
+#
+# HIDL interface libraries (hidl_interface modules are vendor_available) whose source is in
+# no exported namespace, so only the 049 copy is installed: AGM/PAL, with the rest of the
+# 049 audio stack. The display, ANT and media.c2 interface libraries come from source
+# instead (blob-decisions.tsv): their sources are installed at the same paths.
+vendor/lib64/vendor.qti.hardware.AGMIPC@1.0.so	MODULE_SUFFIX=-onn049	049 copy; HIDL interface library also generated from hardware/qcom-caf/sm8650/audio/agm/ipc/HwBinders/interfaces/AGMIPC/1.0,hardware/qcom-caf/sm8550/audio/agm/ipc/HwBinders/interfaces/AGMIPC/1.0,hardware/qcom-caf/sm8450/audio/agm/ipc/HwBinders/interfaces/AGMIPC/1.0,hardware/qcom-caf/sm6225/audio/agm/ipc/HwBinders/interfaces/AGMIPC/1.0
+vendor/lib64/vendor.qti.hardware.pal@1.0.so	MODULE_SUFFIX=-onn049	049 copy; HIDL interface library also generated from hardware/qcom-caf/sm8650/audio/pal/ipc/HwBinders/interfaces/pal/1.0,hardware/qcom-caf/sm8550/audio/pal/ipc/HwBinders/interfaces/pal/1.0,hardware/qcom-caf/sm8450/audio/pal/ipc/HwBinders/interfaces/pal/1.0,hardware/qcom-caf/sm6225/audio/pal/ipc/HwBinders/interfaces/pal/1.0

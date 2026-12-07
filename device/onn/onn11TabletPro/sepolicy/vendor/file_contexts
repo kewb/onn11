@@ -1,0 +1,2 @@
+# onn11TabletPro vendor file contexts. Empty until on-device denials (enforcing) show what
+# device-specific labels are needed beyond device/qcom/sepolicy_vndr/sm6225.

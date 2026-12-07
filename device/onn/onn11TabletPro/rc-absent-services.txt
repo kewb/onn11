@@ -1,0 +1,7 @@
+# Executables named by `service` lines in shipped init rc files that the V2 vendor does not
+# ship. Accepted by scripts/v2-check-blob-closure.py (--rc-absent).
+# The dead service blocks of the imported init.qcom.rc / init.target.rc were removed
+# (header comment in each file); only services in blob rc files, which are not edited,
+# remain here.
+# vendor/etc/init/init.qti.fm.rc (blob): 049 does not ship the FM helper either
+vendor/bin/init.qti.fm.sh

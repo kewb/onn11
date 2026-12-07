@@ -1,0 +1,22 @@
+diff --git a/kernel/gen_kheaders.sh b/kernel/gen_kheaders.sh
+index aa76b2f03ef0..1910967dc094 100755
+--- a/kernel/gen_kheaders.sh
++++ b/kernel/gen_kheaders.sh
+@@ -76,6 +76,17 @@ for f in $dir_list;
+ 	do find "$f" -name "*.h";
+ done | cpio --quiet -pdu $cpio_dir >/dev/null 2>&1
+ 
++# A Bazel linux-sandbox presents each input as an absolute symlink out of the
++# sandbox, and cpio -p copies symlinks as symlinks. Replace those with the files
++# they name, and keep in-tree relative symlinks as they are in the source tree.
++find $cpio_dir -type l | while read -r l; do
++	t=$(readlink "$l")
++	case "$t" in
++	/*)	rm -f "$l"
++		if [ -L "$t" ]; then ln -s "$(readlink "$t")" "$l"; else cp "$t" "$l"; fi ;;
++	esac
++done
++
+ # Remove comments except SDPX lines
+ find $cpio_dir -type f -print0 |
+ 	xargs -0 -P8 -n1 perl -pi -e 'BEGIN {undef $/;}; s/\/\*((?!SPDX).)*?\*\///smg;'

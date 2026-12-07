@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Local manifest for the V2 vendor on LineageOS lineage-23.2.
+  Copy to <lineage>/.repo/local_manifests/onn11.xml (scripts/v2-lineage-sync.sh does).
+
+  Taken from the creek community manifest (ref/creek/android/local_manifest.xml), keeping
+  only the open-source sm6225 pieces the onn11 tree uses. Left out on purpose:
+    - android_kernel_xiaomi_creek        never a donor/Xiaomi kernel (K1 is ours)
+    - device/vendor xiaomi creek         reference only (~/android/ref/creek)
+    - keys-for-lineage20 (path "vendor") third-party signing keys; own keys only, and it
+                                         would sit on top of the vendor/ tree
+    - vendor_gapps, FastCharge, hardware_xiaomi  not needed for this device
+    - hardware_qcom_display (sm6225)     display stack is pinned to 049 blobs (README,
+                                         Display); its namespace must not also resolve
+  Revisions are branches here; the synced commits are recorded in
+  lineage-pinned-manifest.xml after each sync (repo manifest -r).
+-->
+<manifest>
+    <remote name="XiaomiCreek" fetch="https://github.com/XiaomiCreek" clone-depth="1" />
+
+    <!-- SELinux: Qualcomm sm6225 vendor policy (BoardConfig.mk includes SEPolicy.mk) -->
+    <project path="device/qcom/sepolicy_vndr/sm6225" name="android_device_qcom_sepolicy_vndr_sm6225" remote="XiaomiCreek" revision="16-qpr2" />
+
+    <!-- CAF sm6225 HALs. Lineage creates each hardware/qcom-caf/<variant>/Android.bp root
+         namespace with a linkfile in snippets/lineage.xml; sm6225 is not a Lineage variant,
+         so link its root here the same way (data-ipa-cfg-mgr imports it). -->
+    <extend-project name="LineageOS/android_hardware_qcom-caf_common">
+        <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm6225/Android.bp" />
+    </extend-project>
+    <project path="hardware/qcom-caf/sm6225/audio/agm" name="hardware_qcom-caf_sm6225_audio_agm" remote="XiaomiCreek" revision="16-qpr2" />
+    <project path="hardware/qcom-caf/sm6225/audio/pal" name="hardware_qcom-caf_sm6225_audio_pal" remote="XiaomiCreek" revision="16-qpr2" />
+    <project path="hardware/qcom-caf/sm6225/audio/primary-hal" name="hardware_qcom-caf_sm6225_audio_primary-hal" remote="XiaomiCreek" revision="16-qpr2" />
+    <project path="hardware/qcom-caf/sm6225/media" name="android_hardware_qcom-caf_sm6225_media" remote="XiaomiCreek" revision="sixteen" />
+    <project path="hardware/qcom-caf/sm6225/dataipa" name="hardware_qcom-caf_sm6225_dataipa" remote="XiaomiCreek" revision="16-qpr2" />
+    <project path="hardware/qcom-caf/sm6225/data-ipa-cfg-mgr" name="hardware_qcom-caf_sm6225_data-ipa-cfg-mgr" remote="XiaomiCreek" revision="16-qpr2" />
+</manifest>

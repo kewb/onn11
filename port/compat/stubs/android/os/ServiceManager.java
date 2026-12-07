@@ -1,0 +1,5 @@
+package android.os;
+// Compile-time stub only (not dexed).
+public final class ServiceManager {
+    public static void addService(String name, IBinder service) { throw new RuntimeException(); }
+}

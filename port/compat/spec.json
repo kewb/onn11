@@ -1,0 +1,57 @@
+{
+  "interfaces": [
+    {
+      "class": "Performance",
+      "descriptor": "vendor.oplus.hardware.performance.IPerformance",
+      "instance": "vendor.oplus.hardware.performance.IPerformance/default",
+      "version": 5,
+      "hash": "ae5dbae1f1d35dcb2c795c46ea9d9950f813e739",
+      "stub": "work/dex/iperf-b-stub.txt",
+      "iface": "work/dex/iperf-b-iface.txt"
+    },
+    {
+      "class": "Urcc",
+      "descriptor": "vendor.oplus.hardware.urcc.IUrcc",
+      "instance": "vendor.oplus.hardware.urcc.IUrcc/default",
+      "version": 1,
+      "hash": "cae43655eaf0af39cbb6d273c5e2206eebe33a10",
+      "stub": "work/dex/iurcc-stub.txt",
+      "iface": "work/dex/iurcc-iface.txt"
+    },
+    {
+      "class": "Charger",
+      "descriptor": "vendor.oplus.hardware.charger.ICharger",
+      "instance": "vendor.oplus.hardware.charger.ICharger/default",
+      "version": 12,
+      "hash": "868f0bbef40e886a9d0f2c16520c828858cc2980",
+      "stub": "work/dex/icharger-stub.txt",
+      "iface": "work/dex/icharger-iface.txt",
+      "map": {
+        "getPsyBatteryLevel": "/sys/class/power_supply/battery/capacity",
+        "getPsyBatteryCurrentNow": "/sys/class/power_supply/battery/current_now",
+        "getBatteryVoltageNow": "/sys/class/power_supply/battery/voltage_now/1000",
+        "getPsyBatteryTemp": "/sys/class/power_supply/battery/temp",
+        "getPsyBatteryFcc": "/sys/class/power_supply/battery/charge_full/1000",
+        "getPsyBatteryRm": "pct:/sys/class/power_supply/battery/capacity:/sys/class/power_supply/battery/charge_full",
+        "getPsyUsbOnline": "/sys/class/power_supply/usb/online",
+        "getPsyAcOnline": "/sys/class/power_supply/ac/online",
+        "getUsbInputCurrentNow": "/sys/class/power_supply/sgm41543d-charger/current_now",
+        "getPsyInputCurrent": "/sys/class/power_supply/sgm41543d-charger/current_now"
+      }
+    },
+    {
+      "class": "Qspmhal",
+      "descriptor": "vendor.qti.qspmhal.IQspmhal",
+      "instance": "vendor.qti.qspmhal.IQspmhal/default",
+      "version": 1,
+      "hash": "d43cd1309bd4375f541a73ac5fe6b77ad29ee729",
+      "_note": "Prototype stand-in: libupdateprof.qti (system_server GameGpuControlPanel) waitForService()s this AIDL name forever on vendor API < 37 and never reaches its HIDL fallback; the onn. vendor only has vendor.qti.qspmhal@1.0 (HIDL). Per-app GPU/CPU profiles are dropped. Baked images should instead deny-label this name in system_ext_service_contexts so the HIDL path is used.",
+      "codes": {
+        "getGpuProf": [1, "(J)Lvendor/qti/qspmhal/ProfData;"],
+        "getCpuProf": [2, "(Ljava/lang/String;)Lvendor/qti/qspmhal/ProfData;"],
+        "setAppInfoH": [3, "(JLjava/lang/String;Ljava/lang/String;)V"],
+        "setAppProfile": [4, "(Lvendor/qti/qspmhal/ParcelableMemory;JLjava/lang/String;I)V"]
+      }
+    }
+  ]
+}

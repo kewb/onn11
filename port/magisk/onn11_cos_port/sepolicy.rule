@@ -1,0 +1,21 @@
+# Prototype only: let framework clients find the onn11 compat services, which are
+# registered under OPLUS AIDL instance names (labelled default_android_service).
+# Before baking into images, replace this with a dedicated service type plus
+# service_contexts in system_ext.
+allow system_server default_android_service service_manager find
+allow surfaceflinger default_android_service service_manager find
+allow system_app default_android_service service_manager find
+allow platform_app default_android_service service_manager find
+allow priv_app default_android_service service_manager find
+allow horae default_android_service service_manager find
+allow oiface default_android_service service_manager find
+# OPLUS mediaserver64 retries vendor.oplus.hardware.performance.IPerformance/default
+# every second while the lookup is denied; let it reach the compat stub.
+allow mediaserver default_android_service service_manager find
+# OPLUS telephony (OplusTelephonyController.initRILExt) looks up
+# vendor.oplus.hardware.radio.IRadioStable/OplusRadio0 (absent on the onn., unlabelled). Android 17
+# turns the find denial into a SecurityException, OplusTelephonyFactoryImpl fails, every OPLUS
+# telephony feature falls back to a no-op, and the SMS handlers never leave StartupState: 4 partial
+# wakelocks held from boot, which blocks suspend. With find allowed the lookup returns null and the
+# stack initialises normally.
+allow radio default_android_service service_manager find

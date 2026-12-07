@@ -1,0 +1,22 @@
+# onn11TabletPro device init, V2 vendor.
+#
+# Replaces the runtime writes of port/magisk/onn11_cos_port/service.sh with
+# declarative triggers. What it no longer needs to do:
+#   * stop vendor.media.omx / vendor.cas-hal-1-2: the V2 vendor does not ship them
+#     (OMX disabled, CAS not in proprietary-files.txt);
+#   * stop loc_sys_service: open item. The V2 vendor ships vendor.qti.gnss-service
+#     (vendor/etc/vintf/manifest/vendor.qti.gnss-service.xml); verify on device that it
+#     registers vendor.qti.gnss.ILocAidlGnss/default before deciding anything here.
+
+# Memory reclaim (measured under the Magisk module, see service.sh history):
+# multi-gen LRU on, kswapd woken earlier. min_ttl_ms stays 0 so lmkd decides kills.
+on boot
+    write /sys/kernel/mm/lru_gen/enabled y
+    write /proc/sys/vm/watermark_scale_factor 100
+
+# ColorOS init.oplus.nandswap.sh writes 0 to lru_gen/enabled at post-fs-data and again in
+# its boot_completed stage (OPLUS kernels reclaim through hybridswap, which GKI lacks).
+# Re-apply after each run of that script ends.
+on property:init.svc.init.oplus.nandswap.sh=stopped
+    write /sys/kernel/mm/lru_gen/enabled y
+    write /proc/sys/vm/watermark_scale_factor 100

@@ -1,0 +1,39 @@
+# Display: the onn. panel is 1280x1840 at about 208 dpi, and the vendor declares 280
+# (vendor.display.lcd_density). The donor my_product sets 420 (OnePlus Pad 4), which gives
+# a smallest width of 487 dp: a phone layout. 280 gives 731 dp.
+ro.sf.lcd_density=280
+# Memory: the donor sets heapgrowthlimit=384m, above heapsize (256m).
+# Use the AOSP 4 GB profile (phone-xhdpi-4096-dalvik-heap).
+dalvik.vm.heapgrowthlimit=192m
+dalvik.vm.heapsize=512m
+dalvik.vm.heaptargetutilization=0.6
+dalvik.vm.heapmaxfree=16m
+# OPLUS mediaserverwrapper execs /system/bin/mediaserver (32-bit, absent) unless this is set
+# (the Pad 4 sets it on its own vendor). Without it 'media' exits 255 in a loop and
+# media.player lookups block SystemUI/keyguard for ~5 s (slow power button).
+ro.mediaserver.64b.enable=true
+# The diag init_boot sets ro.debuggable=1 for logging. Root comes from Magisk, so run the
+# system as a user build (debuggable builds enable extra checks and debug paths).
+ro.debuggable=0
+# Display: the donor tunes OPLUS SurfaceFlinger for the Pad 4's 144 Hz VRR panel. The onn.
+# panel has two fixed modes (60/90 Hz) and no VRR.
+persist.oplus.display.vrr=0
+persist.oplus.display.ogfr.exclusive=90
+# ART: keep SystemUI fully compiled after updates (AOSP prop read by PackageManager).
+dalvik.vm.systemuicompilerfilter=speed
+# SurfaceFlinger's QTI Dolphin plugin (system_ext libdolphin.so, frame boosts) needs the AIDL
+# vendor.qti.hardware.perf2.IPerf; the onn. vendor only has HIDL perf@2.3, so it retries on
+# SurfaceFlinger's main thread. Lost: Dolphin frame-rescue/touch boosts (inactive anyway).
+vendor.perf.dolphin.enable=false
+# Power key: OPLUS lib_inputflingerEx (saupwkProcessKey, Theia power-key hang report) calls
+# AServiceManager_getService(vendor.oplus.hardware.stability.oplus_project.IOplusProject)
+# on the InputReader thread for every hardware KEY_POWER down. The onn. vendor has no such
+# HAL, so input stalled ~5 s per press (screen on/off 5-6 s late). saupwk_test=true makes the
+# function return before the lookup (read on every key). Lost: Theia power-key reports.
+persist.sys.saupwk_test=true
+
+# No modem on the onn. 11 Tablet Pro (Wi-Fi only; GNSS and RIL are absent from the onn. vendor manifest).
+# Stock onn. sets ro.radio.noril=yes; the donor my_product/build.prop sets no, which makes com.android.phone
+# look up android.hardware.radio.config@1.0::IRadioConfig/default once a second forever (20 lookups/20 s
+# with no, 0 with yes; A/B with a phone process restart each). Nothing lost: there is no radio.
+ro.radio.noril=yes
