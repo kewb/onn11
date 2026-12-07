@@ -338,6 +338,30 @@ partitions byte-for-byte, 6 metadata copies, sparse expands to the raw image) an
 `vbmeta_b-stage1.img` `22dc84f6…`. Attempt 4 is the same as attempt 3: diag3 `init_boot`
 stays, flash only `super`, original `vbmeta_b`.
 
+### Attempt 4 (2026-12-07): restarts within a minute, leaves no trace
+
+Flashed `super-v2.sparse.img` `3795ba8a…` only (diag3 `init_boot`, original `vbmeta_b`,
+module vendor overlay moved aside, Magisk counter 0). Owner: after START it restarted to
+the onn. logo within 15–60 s, repeatedly; only the logo was ever shown; fastboot was forced
+with Volume-down. Rolled back with `super-rollback`, logdump copied on the first boot.
+
+Nothing from attempt 4 exists: logdump slot 1 is still the 049 boot before the flash (the
+diag logger, started at `on init`, never ran), Magisk's counter did not move (no
+post-fs-data), and `/data` has no tombstone, ANR, watchdog trace or other write from it.
+The `/data` crash records first read as attempt 4 are attempt 3's (their dmesg parses
+`android.hardware.thermal-service.qti.rc`; the device clock is not continuous across
+boots, so mtimes cannot place them). An init fatal error would have rebooted to the
+bootloader by itself, so this is a kernel-level reset before second-stage `on init`.
+
+Attempt 3 vs 4 image diff (super partitions extracted with `scripts/lpmeta.py`): only the
+intended files, one `vendor_file_contexts` line and build timestamps; `vendor_sepolicy.cil`,
+property contexts, `ueventd.rc`, fstab, `vendor_boot`, `init_boot` unchanged. The split
+policy compiles on the host (`secilc`, ColorOS 17 system side + V2 vendor/odm). Labels in
+`vendor.img` are right (power HAL `hal_power_default_exec`). The module `sepolicy.rule`
+(applied by magiskinit from `/metadata`) uses only types the V2 policy defines.
+Open: device state or a non-deterministic early reset. Decisive test: reflash the
+unchanged attempt 3 super (`599bbaf1…`).
+
 Procedure for every attempt from now on: after the rollback START, the first boot copies
 `logdump` with the root runner, resets Magisk's counter, removes `disable` and moves the
 overlay back (`grab2.sh` steps), before anything else.
