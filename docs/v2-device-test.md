@@ -76,6 +76,11 @@ Each vbmeta pins the SPL props it carries (`--expect`): boot, init_boot and vend
 - `scripts/v2-check-sepolicy.py`: version 202504 mapped by ColorOS 17; no unexpected
   permissive domain; 0 missing hwservice/service/property contexts.
 - Blob closure and VINTF gates (`scripts/v2-regen.sh`): 0 errors.
+- `scripts/v2-check-vendor-linking.py`: the V2 vendor is VNDK-less (no `ro.vndk.version`;
+  049 had 33), so linkerconfig gives it no VNDK apex. All 947 vendor and odm ELFs resolve
+  every `NEEDED` inside the built vendor/odm trees or ColorOS 17's 29 LLNDK libraries
+  (`system/etc/llndk.libraries.txt`); 0 unresolved. The first ColorOS boot died on a
+  linkerconfig abort, so this is checked before the flash, not after.
 
 ## D0: read-only checks and baseline (needs approval; writes nothing)
 
@@ -111,24 +116,39 @@ Checks (owner and ADB):
 - an app that uses keystore still works; no keystore2 / KeyMint errors in logcat;
 - KeyMint still at boot SPL 2026-09-05.
 
+**If the PIN/pattern is rejected:** no second attempt, no new credential, no "forgot
+PIN" or reset path. Each of those can make the device re-create or wipe keys, after which
+restoring the old key no longer helps. Go straight to the bootloader (`adb reboot
+bootloader`, or the key combination), flash the original `vbmeta_b`, and reboot.
+
 Rollback: `fastboot flash vbmeta_b <backup>/partitions/vbmeta_b.img` (the onn.-signed original).
 
 ## Stage 1: V2 vendor side (needs approval; three writes)
+
+Run Stage 1 only after Stage 0 has passed, or has failed and been rolled back.
 
 1. Move the module's vendor overlays aside (they would replace V2's VINTF manifest and
    rc files with 049 copies):
    `su -c 'mv /data/adb/modules/onn11_cos_port/system/vendor /data/adb/modules/onn11_cos_port/vendor.049-disabled'`.
    The compat jar, `system.prop` and `post-fs-data.sh` stay active.
-2. `adb reboot bootloader`; confirm slot `b` and unlocked.
+2. `adb reboot bootloader`; confirm slot `b`, unlocked, and
+   `fastboot getvar partition-size:super` = `0x280000000` (10 GiB). Stop if it is anything
+   else: the super-expansion notes doubt what ABL reports for super.
 3. `fastboot flash super out/v2-test/super-v2.sparse.img` (bootloader fastboot: fastbootd
    never appeared on this tablet).
 4. `fastboot flash vbmeta_b out/v2-test/vbmeta_b-stage1.img` (or the original `vbmeta_b`
    if Stage 0 failed).
 5. `fastboot reboot`. No userdata or metadata format: the system side and data are unchanged.
 
+**The first boot is slow; do not force a reboot.** init compiles the SELinux policy on the
+device (the odm `precompiled_sepolicy` hashes do not match the ColorOS system), and
+`/data` is relabelled because the vendor file_contexts changed. Wait at least **10
+minutes** before treating it as a failed boot and starting the rollback.
+
 Checks, each against the D0 baseline:
 - boots; `getenforce` = Enforcing; `ro.vendor.build.fingerprint` is the V2 build;
 - avc denials: list every new one (the device policy work list);
+- the Magisk log shows the module's `sepolicy.rule` applied cleanly on top of V2's policy;
 - `service list` / `lshal -i`: every 049 HAL still registered, the source-built ones
   (health, memtrack, boot 1.2, clearkey drm, wpa_supplicant) from V2 binaries;
 - KeyMint: PIN unlock after reboot, keystore app, `check_keymaster` ran once
