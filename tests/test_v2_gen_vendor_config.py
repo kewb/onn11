@@ -25,6 +25,7 @@ vendor.usb.diag.func.name=diag
 MANIFEST = """<manifest version="5.0" type="device" target-level="7">
   <hal format="hidl"><name>android.hardware.media.omx</name><transport>hwbinder</transport></hal>
   <hal format="hidl"><name>android.hardware.gatekeeper</name><transport>hwbinder</transport></hal>
+  <sepolicy><version>33.0</version></sepolicy>
 </manifest>"""
 
 
@@ -43,6 +44,7 @@ class GenTest(unittest.TestCase):
         self.assertNotIn('media.omx', xml)
         self.assertIn('android.hardware.gatekeeper', xml)
         self.assertIn('target-level="7"', xml)
+        self.assertNotIn('sepolicy', xml)  # filled by assemble_vintf from BOARD_SEPOLICY_VERS
         self.assertEqual([n for n, _ in dropped], ['android.hardware.media.omx'])
 
     def test_manifest_refuses_level_change(self):

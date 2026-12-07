@@ -94,6 +94,11 @@ def gen_manifest(xml_text, target_level='7', hal_drop=HAL_DROP):
         if name in hal_drop:
             root.remove(hal)
             dropped.append((name, hal_drop[name]))
+    # 049 declares <sepolicy><version>33.0</version>. V2's vendor policy is compiled at the
+    # tree's BOARD_SEPOLICY_VERS (202504 in the A16 tree, not overridable); assemble_vintf
+    # fills the element from it, so the manifest always states the version actually built.
+    for sp in root.findall('sepolicy'):
+        root.remove(sp)
     ET.indent(root, space='    ')
     return ET.tostring(root, encoding='unicode') + '\n', dropped
 

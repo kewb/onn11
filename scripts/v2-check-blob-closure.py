@@ -66,7 +66,10 @@ def needed(elf_path):
 
 
 def read_needed_fixups(path):
-    """needed-fixups.tsv: installed path<TAB>library<TAB>replacement<TAB>reason."""
+    """needed-fixups.tsv: installed path<TAB>library<TAB>replacement<TAB>reason.
+
+    library '+' adds replacement as a new DT_NEEDED; the adds are collected under key '+'.
+    """
     out = {}
     if path:
         for n, line in enumerate(Path(path).read_text().splitlines(), 1):
@@ -75,7 +78,10 @@ def read_needed_fixups(path):
             parts = line.split('\t')
             if len(parts) != 4:
                 raise ValueError(f'{path}:{n}: expected path<TAB>library<TAB>replacement<TAB>reason')
-            out.setdefault(parts[0], {})[parts[1]] = parts[2]
+            if parts[1] == '+':
+                out.setdefault(parts[0], {}).setdefault('+', []).append(parts[2])
+            else:
+                out.setdefault(parts[0], {})[parts[1]] = parts[2]
     return out
 
 
@@ -114,10 +120,13 @@ def check(stock, entries, vndk, source_libs, source_bins, extra_rc=(), rc_absent
         if libs is None:
             continue
         result['checked_elfs'] += 1
-        edits = needed_fixups.get(dest, {})
+        edits = dict(needed_fixups.get(dest, {}))
+        adds = edits.pop('+', [])
         if set(edits) - set(libs):
             raise ValueError(f'{dest}: needed fixups for libraries it does not need: {sorted(set(edits) - set(libs))}')
-        for lib in (edits.get(l, l) for l in libs):
+        if set(adds) & set(libs):
+            raise ValueError(f'{dest}: needed fixups add libraries it already needs: {sorted(set(adds) & set(libs))}')
+        for lib in [edits.get(l, l) for l in libs] + adds:
             if lib in blob_libs or lib in vndk or lib in source_libs:
                 continue
             if any(f'{d}/{lib}' in dests for d in lib_dirs(dest)):

@@ -26,6 +26,10 @@ echo '== props and VINTF manifest'
 python3 scripts/v2-gen-vendor-config.py --stock-vendor-prop "$W/vendor/build.prop" \
   --stock-odm-prop "$W/odm/etc/build.prop" --stock-manifest "$W/vendor/etc/vintf/manifest.xml" --tree "$T"
 
+echo '== config.fs (vendor AIDs, file capabilities)'
+python3 scripts/v2-gen-config-fs.py --stock-vendor "$W/vendor" \
+  --aid-header "${AIDH:-$HOME/android/lineage/system/core/libcutils/include/private/android_filesystem_config.h}" --tree "$T" >/dev/null
+
 echo '== blob closure'
 rcs=()
 for f in "$T"/rootdir/etc/*.rc; do rcs+=(--rc "$f"); done

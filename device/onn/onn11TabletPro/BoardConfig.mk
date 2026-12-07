@@ -168,6 +168,13 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 BOARD_MOVE_GSI_AVB_KEYS_TO_VENDOR_BOOT := true
 
 # SELinux: Qualcomm sm6225 vendor policy (as the reference tree) plus onn. additions
+# Vendor AIDs and per-file owner/mode/capabilities, rebuilt from 049's compiled
+# vendor/etc/{group,fs_config_files} by scripts/v2-gen-config-fs.py (same names, same numbers).
+TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
+
+# Vendor policy version: the A16 tree fixes BOARD_SEPOLICY_VERS to BOARD_API_LEVEL (202504,
+# read-only in build/make/core/config.mk). The ColorOS 17 system, system_ext and product
+# partitions ship 202504 mappings, so the vendor manifest declares 202504, not 049's 33.0.
 include device/qcom/sepolicy_vndr/sm6225/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private

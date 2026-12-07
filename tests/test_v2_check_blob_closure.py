@@ -65,6 +65,21 @@ class ClosureTest(unittest.TestCase):
             clo.check(self.stock, entries, set(), set(), set(), needed_fn=self.needed,
                       needed_fixups={'vendor/bin/hw/gone': {'liba.so': 'x.so'}})
 
+    def test_needed_fixups_add(self):
+        entries = [('vendor/bin/hw/svc', 'vendor/bin/hw/svc'), ('vendor/lib64/liba.so', 'vendor/lib64/liba.so')]
+        r = clo.check(self.stock, entries, {'libvndk.so'}, {'libsrc.so'}, set(), needed_fn=self.needed,
+                      needed_fixups={'vendor/bin/hw/svc': {'+': ['libadded.so']}})
+        self.assertEqual(r['missing'].get('libadded.so'), ['vendor/bin/hw/svc'])
+        r = clo.check(self.stock, entries, {'libvndk.so'}, {'libsrc.so', 'libadded.so'}, set(), needed_fn=self.needed,
+                      needed_fixups={'vendor/bin/hw/svc': {'+': ['libadded.so']}})
+        self.assertNotIn('libadded.so', r['missing'])
+        with self.assertRaises(ValueError):  # adding a library it already needs
+            clo.check(self.stock, entries, set(), set(), set(), needed_fn=self.needed,
+                      needed_fixups={'vendor/bin/hw/svc': {'+': ['liba.so']}})
+        p = Path(self.tmp.name) / 'nf.tsv'
+        p.write_text('# c\nvendor/bin/hw/svc\t+\tlibadded.so\tr\nvendor/bin/hw/svc\tliba.so\tliba-x.so\tr\n')
+        self.assertEqual(clo.read_needed_fixups(p), {'vendor/bin/hw/svc': {'+': ['libadded.so'], 'liba.so': 'liba-x.so'}})
+
     def test_parse_list_dest(self):
         p = Path(self.tmp.name) / 'list.txt'
         p.write_text('# c\n-vendor/a.so:vendor/b.so;MODULE_SUFFIX=x\nvendor/c\n')

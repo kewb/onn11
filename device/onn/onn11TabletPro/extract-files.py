@@ -39,7 +39,7 @@ GETTID_POLICIES = (
 HERE = os.path.dirname(os.path.realpath(__file__))
 
 
-# DT_NEEDED edits (needed-fixups.tsv: path, library, replacement, reason).
+# DT_NEEDED edits (needed-fixups.tsv: path, library, replacement, reason; library '+' adds).
 def needed_fixups():
     out = {}
     with open(os.path.join(HERE, 'needed-fixups.tsv')) as f:
@@ -54,7 +54,7 @@ def needed_fixups():
 def needed_fixup(edits):
     fixup = blob_fixup()
     for lib, new in edits:
-        fixup = fixup.replace_needed(lib, new)
+        fixup = fixup.add_needed(new) if lib == '+' else fixup.replace_needed(lib, new)
     return fixup
 
 

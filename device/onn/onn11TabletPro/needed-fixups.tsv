@@ -1,7 +1,11 @@
 # DT_NEEDED edits made at extraction: installed path<TAB>library<TAB>replacement<TAB>reason.
+# library '+' adds replacement as a new DT_NEEDED (blob_fixup().add_needed).
 # Read by extract-files.py (blob_fixup().replace_needed) and by
 # scripts/v2-check-blob-closure.py (--needed-fixups), which checks the edited names.
-# Only for a 049 library that must keep its ABI while a source module of the same name is
+# Replacements: a 049 library that must keep its ABI while a source module of the same name is
 # installed at the same path: the 049 copy is installed under another name (blob-options.tsv
 # DEST= with FIX_SONAME) and its consumers are pointed at it.
+# Adds: a symbol 049 got from a VNDK library whose A16 source no longer contains it.
 vendor/lib64/hw/audio.usb.bengal.so	libalsautils.so	libalsautils-onn049.so	049 libalsautils ABI (alsa_device_profile layout, proxy_prepare/proxy_scan_rates arguments) differs from A16 system/media, which installs vendor/lib64/libalsautils.so
+vendor/bin/hw/android.hardware.security.keymint-service-qti	+	android.hardware.security.rkp-V2-ndk.so	IRemotelyProvisionedComponent V2 (049 manifest version 2) came from VNDK v33 keymint-V2-ndk; A16 moved it to the rkp package (same C++ names), frozen rkp V2 = IRPC V2
+vendor/lib64/libqtikeymint.so	+	android.hardware.security.rkp-V2-ndk.so	BnRemotelyProvisionedComponent (IRPC V2) came from VNDK v33 keymint-V2-ndk; A16 moved it to the rkp package, frozen rkp V2 = IRPC V2
