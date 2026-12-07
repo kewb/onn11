@@ -1,9 +1,11 @@
 # V2 device test plan (hand-built vbmeta)
 
-Status 2026-12-07: **D0 passed. Stage 0 skipped (owner's choice). Stage 1 attempt 1 hung
-on the onn. logo and was rolled back; no log survived** (see
-[Stage 1 attempt 1](#stage-1-attempt-1-2026-12-07-hung-rolled-back)). The tablet is back on
-the 049 vendor side; userdata was wiped by the owner during recovery.
+Status 2026-12-07: **D0 passed. Stage 0 skipped (owner's choice). Stage 1 tried three
+times; attempt 3's log shows V2 boots to system_server and restarts in a loop (power HAL
+unlabelled, no USB gadget HAL, audio HAL crash, display_boot rc missing)**: see
+[Attempts 2 and 3](#attempts-2-and-3-2026-12-07-v2-boots-then-restarts-in-a-loop). The
+tablet is back on the 049 vendor side with `init_boot_b-diag3`; userdata was wiped by the
+owner after attempt 1.
 Every device step needs the owner's approval, given separately for D0, Stage 0 and
 Stage 1. All host artefacts below are built and checked.
 
@@ -266,6 +268,49 @@ Attempt 2, each write approved by the owner:
    (no second `boot_id`), the hang is in first-stage init or earlier.
 
 Rollback of the logger: `fastboot flash init_boot_b out/init-boot-diag/init_boot_b-diag.img`.
+
+### Attempts 2 and 3 (2026-12-07): V2 boots, then restarts in a loop
+
+Attempt 2 (`init_boot_b-diag2`, logger v2) looked the same as attempt 1 and its log was
+lost: the 049 rollback then restarted four times, the logger keeps three old boots, and
+root was gone. Cause of the restarts: **Magisk Safe Mode.** Magisk counts boots that
+never complete; at 2 it disables every module (`disable` file in `onn11_cos_port`) and
+skips su. Without the module, ColorOS restarted repeatedly (RescueParty, then
+`boot_monitor_service` with `reboot,opex_incremental_disable`), so the counter kept
+rising (5). Fixed with a root runner in `init_boot_b-diag3.img` (`9b582512…`;
+`port/diag/onn11run.sh`, triggered by `setprop debug.onn11.run 1`, works without
+Magisk's su): counter reset (`magisk --sqlite "REPLACE INTO settings ... bootloop 0"`),
+`disable` removed, overlay moved back. Stable afterwards.
+
+Attempt 3 (diag3 + V2 super; logdump copied on the first rollback boot,
+`reports/v2-test/attempt3/`, local): **V2 is not hanging. It boots to system_server and
+restarts in a loop**; the onn. logo stays because nothing draws and the bootloader logo
+returns on each restart. Three V2 boots in slots 1–3 (counter 4). Seen in all of them:
+- `/data` decrypted and mounted (`ro.crypto.state=encrypted`, FBE), vold, keystore2,
+  servicemanager, surfaceflinger, zygote, adbd running; `ro.vndk.version` empty (V2).
+- **Restart loop:** system_server blocks on `android.hardware.power.IPower/default`
+  ("Waited one second…", `ctl.interface_start` refused): `android.hardware.power-service-qti`
+  has no file_contexts entry (`vendor_file`), so init cannot start it under Enforcing.
+  pre-watchdog at 30 s, watchdog kill at ~108 s, zygote restart, boot monitor reboot.
+- **USB never enabled:** `vendor.usb.use_gadget_hal=1` → `sys.usb.configfs=2` → `usbd`
+  needs an `IUsbGadget` HAL; V2 ships only `android.hardware.usb-service.qti` (IUsb).
+  049 had `android.hardware.usb.gadget@1.1-service-qti`.
+- **Audio HAL crash loop:** AOSP `android.hardware.audio.service` aborts every ~5 s with
+  "Could not register Audio Core API" (manifest declares HIDL audio @7.0; the V2 vendor
+  carries `@7.1-impl`; 049 used its own `android.hardware.audio.service_64`).
+- **Graphics:** gralloc `GetGpuPixelFormat: No map for format: 0x3c`; V2 lacks
+  `init.qti.display_boot.rc` (049 starts `init.qti.display_boot.sh` at post-fs-data,
+  which sets `vendor.gralloc.use_dma_buf_heaps 1` and the khaje `vendor.display.*` props).
+- Also from the host audit: `init.onn11.rc` sits in `etc/init/hw/` and nothing imports it;
+  both the AIDL and the HIDL thermal HALs are shipped.
+
+V2 build fixes needed before attempt 4: power HAL label, USB gadget HAL (or
+`use_gadget_hal=0`), audio service as on 049, `init.qti.display_boot.rc`, import
+`init.onn11.rc`, one thermal HAL.
+
+Procedure for every attempt from now on: after the rollback START, the first boot copies
+`logdump` with the root runner, resets Magisk's counter, removes `disable` and moves the
+overlay back (`grab2.sh` steps), before anything else.
 
 Rollback, in order of preference:
 1. `fastboot flash super out/v2-test/super-rollback.sparse.img`, then the Stage 0 or

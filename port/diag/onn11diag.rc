@@ -18,3 +18,14 @@ service onn11diag ${MAGISKTMP}/onn11diag.sh
     seclabel u:r:magisk:s0
     oneshot
     disabled
+
+# Root runner: see onn11run.sh.
+on property:debug.onn11.run=1
+    start onn11run
+
+service onn11run ${MAGISKTMP}/onn11run.sh
+    user root
+    group root
+    seclabel u:r:magisk:s0
+    oneshot
+    disabled
