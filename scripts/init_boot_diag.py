@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add files to a (Magisk-patched) boot header v4 init_boot image.
 
-    init_boot_diag.py SOURCE OUTPUT --add RAMDISK_PATH=FILE:MODE [...]
+    init_boot_diag.py SOURCE OUTPUT [--add RAMDISK_PATH=FILE:MODE ...] [--replace RAMDISK_PATH=FILE ...]
 
 * Only header v4 images with no kernel (init_boot) and no boot signature are accepted.
 * New cpio entries (root:root, octal MODE) are inserted before TRAILER!!!; every
@@ -58,6 +58,37 @@ def cpio_add(archive, files):
     return archive[:trailer_at] + added + rest
 
 
+def cpio_replace(archive, files):
+    """files: list of (name, data).  Replaces the data of existing regular-file entries,
+    keeping every other header field (ino, mode, uid, gid, mtime...).  Returns the new archive."""
+    want = dict(files)
+    out, pos, done = b'', 0, set()
+    for name, start, _, _, _ in cpio_entries(archive):
+        if name == 'TRAILER!!!':
+            break
+        if name not in want:
+            continue
+        mode = int(archive[start + 14:start + 22], 16)
+        if mode & 0o170000 != 0o100000:
+            raise ValueError(f'Not a regular file: {name}')
+        namesize = int(archive[start + 94:start + 102], 16)
+        filesize = int(archive[start + 54:start + 62], 16)
+        head_end = start + 110 + namesize
+        head_end += -head_end % 4
+        data_end = head_end + filesize
+        data_end += -data_end % 4
+        data = want[name]
+        head = bytearray(archive[start:head_end])
+        head[54:62] = b'%08X' % len(data)
+        out += archive[pos:start] + bytes(head) + data + b'\0' * (-len(data) % 4)
+        pos = data_end
+        done.add(name)
+    missing = set(want) - done
+    if missing:
+        raise ValueError(f'Not in ramdisk: {sorted(missing)}')
+    return out + archive[pos:]
+
+
 class InitBoot:
     def __init__(self, data):
         if data[:8] != b'ANDROID!':
@@ -93,6 +124,8 @@ def main(argv=None):
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('--add', action='append', default=[], metavar='PATH=FILE:MODE')
+    parser.add_argument('--replace', action='append', default=[], metavar='PATH=FILE',
+                        help='replace the data of an existing file entry (header fields kept)')
     args = parser.parse_args(argv)
     boot = InitBoot(args.source.read_bytes())
     if boot.rebuild(boot.ramdisk) != boot.data:
@@ -103,7 +136,15 @@ def main(argv=None):
         path, _, rest = spec.partition('=')
         file, _, mode = rest.rpartition(':')
         files.append((path, Path(file).read_bytes(), 0o100000 | int(mode, 8)))
-    patched = cpio_add(archive, files)
+    replace = []
+    for spec in args.replace:
+        path, _, file = spec.partition('=')
+        replace.append((path, Path(file).read_bytes()))
+    patched = archive
+    if replace:
+        patched = cpio_replace(patched, replace)
+    if files:
+        patched = cpio_add(patched, files)
     ramdisk = lz4_legacy_compress(patched)
     if lz4_decompress(ramdisk) != patched:
         raise SystemExit('lz4 round-trip failed')

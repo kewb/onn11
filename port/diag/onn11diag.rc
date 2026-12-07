@@ -1,0 +1,20 @@
+# onn11 ColorOS boot diagnostics (injected by Magisk from overlay.d)
+on init
+    exec u:r:magisk:s0 root root -- ${MAGISKTMP}/magisk resetprop -n ro.adb.secure 0
+    exec u:r:magisk:s0 root root -- ${MAGISKTMP}/magisk resetprop -n ro.debuggable 1
+    setprop sys.usb.config adb
+    start onn11diag
+
+on post-fs-data
+    setprop persist.sys.usb.config adb
+    setprop sys.usb.config adb
+
+on property:sys.usb.config=*
+    start onn11diag
+
+service onn11diag ${MAGISKTMP}/onn11diag.sh
+    user root
+    group root
+    seclabel u:r:magisk:s0
+    oneshot
+    disabled

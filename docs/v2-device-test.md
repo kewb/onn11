@@ -1,6 +1,9 @@
 # V2 device test plan (hand-built vbmeta)
 
-Status 2026-12-07: **D0 run and passed (read-only); Stage 0 and Stage 1 not run.**
+Status 2026-12-07: **D0 passed. Stage 0 skipped (owner's choice). Stage 1 attempt 1 hung
+on the onn. logo and was rolled back; no log survived** (see
+[Stage 1 attempt 1](#stage-1-attempt-1-2026-12-07-hung-rolled-back)). The tablet is back on
+the 049 vendor side; userdata was wiped by the owner during recovery.
 Every device step needs the owner's approval, given separately for D0, Stage 0 and
 Stage 1. All host artefacts below are built and checked.
 
@@ -188,6 +191,81 @@ Checks, each against the D0 baseline:
   (`init.svc.check_keymaster` = stopped, no avc);
 - hardware: display/GPU, touch, rotation sensors, Wi-Fi, Bluetooth, audio playback and
   mic, camera, charging and battery level, USB, GNSS, suspend/resume, power-button latency.
+
+### Stage 1 attempt 1 (2026-12-07): hung, rolled back
+
+What was done (owner approved "test the new vendor", skipping Stage 0):
+- Images copied to C: for `fastboot.exe` and re-hashed (`599bbaf1…`, `19d33f5a…`, `15810d49…`).
+- Module `system/vendor` moved to `vendor.049-disabled`.
+- Bootloader: slot b, unlocked, `partition-size:super` = `0x280000000`,
+  `snapshot-update-status` = none. `fastboot flash super super-v2.sparse.img`: 10 chunks,
+  all OKAY, 241 s. `vbmeta_b` **not written** (it already was the original `15810d49…`).
+- **`fastboot reboot` after the long flash does not reach the tablet:** it prints
+  `Rebooting OKAY`, then every command fails with "no link". The owner has to choose START
+  in the bootloader menu. The same happened after the rollback flash.
+
+Result: the onn. logo for more than 10 minutes, **no USB device of any kind** (no adb, no
+fastboot, no Qualcomm mode). The owner forced the bootloader (power + volume down);
+`fastboot flash super super-rollback.sparse.img` (11 chunks, 262 s); START; the 049 side
+booted (558 s first boot). The owner had also wiped userdata, which removed Magisk's app
+and the module; both were reinstalled from the 2026-12-05 backup APK and
+`port/magisk/onn11_cos_port` and checked (props, stopped services, overlay, compat
+service, `sepolicy.rule` in `/metadata/watchdog/magisk/`).
+
+No log survived: the diag logger writes `logdump` from offset 0 on every boot, so the
+rollback boots overwrote it, and `/sys/fs/pstore` is empty (no ramoops on this kernel).
+
+What "no USB at all" means: on this tablet the USB gadget is configured from vendor
+`init.qcom.usb.rc` at `on boot`, so any hang before `on boot` (first-stage mount,
+SELinux, `early-init` … `late-fs`, the `/data` mount) looks the same. Boot test 1 (the
+linkerconfig abort) looked the same too.
+
+Ruled out on the host (tree diff kept locally in `reports/v2/v2-vs-049-trees.txt`):
+- **SELinux:** the split policy compiles with `secilc` exactly as init builds it
+  (ColorOS plat + 202504 mappings + system_ext + product + V2 vendor + V2 odm + genfs 202504):
+  rc 0. The V2 `precompiled_sepolicy` is not used (its sha256 files do not match the ColorOS
+  system), so this on-device compile is what runs.
+- **Kernel modules:** the vendor_dlkm `.ko` files are byte-identical to 049, and so are
+  `modules.load`, `vendor_modprobe.sh` and the `/vendor/lib/modules` link. `modules.dep`
+  only adds the `zram`/`zsmalloc` lines. The `vendor_modprobe` policy rules are the same as
+  049's (only the version suffix differs), so `vendor.all.modules.ready` (which
+  `init.qti.kernel.rc` waits for at post-fs) should be set as before.
+- **hwservicemanager:** the ColorOS `android.hidl.manager` entry has `max-level="8"` and
+  both vendors declare `target-level="7"`, so `hwservicemanager.ready` (waited for at
+  late-fs) is set.
+- **`exec_start wait_for_keymaster`:** ColorOS has no such service, so it returns at once.
+  The KeyMint, SharedSecret, SecureClock and RKP declarations are identical to 049, the
+  keymint/qseecomd rc files are identical, and both binaries have their file labels and
+  `init` domain transitions.
+
+Still open (V2 differs from 049 here and none is checked on device): V2 vendor has 1,851
+files against 049's 3,255 (most of the 1,595 missing are 32-bit, test, modem, NFC and
+Wi-Fi-display files); `init.qti.display_boot.rc` and the HIDL USB rc files are gone
+(the AIDL `android.hardware.usb-service.qti` replaces them); `vendor/build.prop` and the
+VINTF manifests are regenerated; odm now carries its own SELinux files.
+
+### Before attempt 2: a logger that keeps the hung boot's log
+
+`port/diag/onn11diag.sh` (logger v2) splits `logdump` into four 16 MiB slots. On its
+first pass each boot it moves slots 2→3, 1→2, 0→1, then writes the current boot to
+slot 0, so the last three boots survive later reboots. Each snapshot is tagged with the
+kernel `boot_id`. It is built into `out/init-boot-diag2/init_boot_b-diag2.img`
+(`37c8e9c4…`) with `scripts/init_boot_diag.py --replace`: the source is the running
+`init_boot_b-diag.img` (`d989edb7…`), and only `overlay.d/sbin/onn11diag.sh` changes
+(replacing it with the old script reproduces `d989edb7…` byte for byte). The rotation was
+simulated on the host over three boots.
+
+Attempt 2, each write approved by the owner:
+1. `fastboot flash init_boot_b out/init-boot-diag2/init_boot_b-diag2.img`; START; check the
+   049 side boots and `logdump` slot 0 shows this boot's `boot_id`.
+2. Stage 1 as above (module overlay aside, `flash super super-v2.sparse.img`, START).
+3. If it hangs: **do not wipe and do not power off**. Power + volume down to the
+   bootloader, flash `super-rollback.sparse.img`, START.
+4. On the first rollback boot, as root: `dd if=/dev/block/by-name/logdump bs=1M skip=16
+   count=16` (slot 1 = the V2 boot) to the host. If the logger never ran in the V2 boot
+   (no second `boot_id`), the hang is in first-stage init or earlier.
+
+Rollback of the logger: `fastboot flash init_boot_b out/init-boot-diag/init_boot_b-diag.img`.
 
 Rollback, in order of preference:
 1. `fastboot flash super out/v2-test/super-rollback.sparse.img`, then the Stage 0 or
