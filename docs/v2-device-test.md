@@ -4,7 +4,11 @@ Status 2026-12-07: **D0 passed. Stage 0 skipped (owner's choice). Stage 1 tried 
 times; attempt 3's log shows V2 boots to system_server and restarts in a loop (power HAL
 unlabelled, no USB gadget HAL, audio HAL crash, display_boot rc missing)**: see
 [Attempts 2 and 3](#attempts-2-and-3-2026-12-07-v2-boots-then-restarts-in-a-loop). All
-six are fixed in the build and a new super is ready; attempt 4 waits for approval. The
+six are fixed in the build; attempt 4 (2026-12-07) then reset within a minute and left no
+trace, cause open (see [Attempt 4](#attempt-4-2026-12-07-restarts-within-a-minute-leaves-no-trace));
+next step is the attempt 3 super as a control. Known for the next build: USB gadget
+configfs ownership (`system usb`), missing power_supply/typec genfscon labels, vendor_init
+write to `watermark_scale_factor`. The
 tablet is back on the 049 vendor side with `init_boot_b-diag3`; userdata was wiped by the
 owner after attempt 1.
 Every device step needs the owner's approval, given separately for D0, Stage 0 and
