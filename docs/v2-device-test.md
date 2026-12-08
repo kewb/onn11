@@ -6,9 +6,10 @@ unlabelled, no USB gadget HAL, audio HAL crash, display_boot rc missing)**: see
 [Attempts 2 and 3](#attempts-2-and-3-2026-12-07-v2-boots-then-restarts-in-a-loop). All
 six are fixed in the build; attempt 4 (2026-12-07) then reset within a minute and left no
 trace, cause open (see [Attempt 4](#attempt-4-2026-12-07-restarts-within-a-minute-leaves-no-trace));
-next step is the attempt 3 super as a control. Known for the next build: USB gadget
-configfs ownership (`system usb`), missing power_supply/typec genfscon labels, vendor_init
-write to `watermark_scale_factor`. The
+next step is the attempt 3 super as a control. The fixes attempt 3's log called for
+(USB gadget configfs ownership, missing power_supply/typec genfscon labels, vendor_init
+writes, logger blind window) are built for attempt 5 (2026-12-08, host only, not flashed;
+see [Fixes for attempt 5](#fixes-for-attempt-5-host-only-2026-12-08)). The
 tablet is back on the 049 vendor side with `init_boot_b-diag3`; userdata was wiped by the
 owner after attempt 1.
 Every device step needs the owner's approval, given separately for D0, Stage 0 and
@@ -70,8 +71,8 @@ hardening, where a userdata format is planned anyway.
 | File | sha256 | Built by |
 |---|---|---|
 | `out/v2-test/vbmeta_b-stage0.img` | `4c730c9e…` | `scripts/v2-make-vbmeta.py --base <backup vbmeta_b>`: all 30 descriptors identical to the tablet's, dev key `e664786c…`, Flags 3 |
-| `out/v2-test/vbmeta_b-stage1.img` | `22dc84f6…` (attempt-4 images; was `41beb618…`) | as stage 0, plus `--keep-base-props --replace vendor/odm/vendor_dlkm=<V2 images>`: only those three hashtree descriptors differ |
-| `out/v2-test/super-v2.sparse.img` | `3795ba8a…` (raw `8957394f…`; attempts 1–3 used `599bbaf1…`) | `scripts/v2-build-test-super.sh v2`: the running system side (hash-checked against `out/cos17-vndk/report.json`), V2 vendor/odm/vendor_dlkm, K1 system_dlkm |
+| `out/v2-test/vbmeta_b-stage1.img` | `71340c24…` (attempt-5 images; attempt 4 `22dc84f6…`, earlier `41beb618…`) | as stage 0, plus `--keep-base-props --replace vendor/odm/vendor_dlkm=<V2 images>`: only those three hashtree descriptors differ |
+| `out/v2-test/super-v2.sparse.img` | `b565a035…` (raw `968e5580…`, attempt-5 images; attempt 4 `3795ba8a…`, kept as `super-v2-a4.*`; attempts 1–3 `599bbaf1…`) | `scripts/v2-build-test-super.sh v2`: the running system side (hash-checked against `out/cos17-vndk/report.json`), V2 vendor/odm/vendor_dlkm, K1 system_dlkm |
 | `out/v2-test/super-rollback.sparse.img` | `19d33f5a…` (raw `eb66af43…`) | `scripts/v2-build-test-super.sh rollback`: today's tablet state in one image (049 vendor side, K1 system_dlkm) |
 
 Both supers: all 15 partitions verified byte-for-byte by `scripts/lpmeta.py` and all 6
@@ -376,6 +377,79 @@ Rollback, in order of preference:
 2. Last resort, the proven images: `fastboot flash super out/cos17-vndk/super.sparse.img`
    (049 `system_dlkm`; boots with Google's zram modules, as in the K1 test) and rewrite
    `system_dlkm_b` with `I:\WSL\k1-test\dlkm-write.sh`.
+
+### Fixes for attempt 5 (host only, 2026-12-08)
+
+From the review of attempt 3's log and the attempt 4 build. None of them explains
+attempt 4's early reset; they are what attempt 3 showed would fail next.
+
+| Problem | Fix |
+|---|---|
+| USB/ADB: the AIDL gadget and USB HALs run as `system:usb`, but 049's `init.qcom.usb.rc` (written for a root HIDL HAL) creates `/config/usb_gadget/g1/*` as `root:root` 0770; its three uac2 `chown` lines used relative paths | `rootdir/etc/init.qcom.usb.rc`: new `on zygote-start` block with the 89 `chown system usb` lines of `vendor/qcom/opensource/usb/etc/init.qcom.usb.rc` that apply to nodes this file creates (skipped: `ffs.aoa`, `ffs.ctrl`, `ncm.gs6`, `uac1`, which it does not create); uac2 paths made absolute |
+| USB HAL device path: `android.hardware.usb-service.qti` defaults to `a600000.ssusb` | `device.mk`: `vendor.usb.device=4e00000.ssusb` (bengal) |
+| 1,466 `hal_health_default` sysfs denials, `IHealth` never registered (attempt 3) | `sepolicy/vendor/genfs_contexts`: the 31 genfscon entries 049's vendor policy has and no V2 policy has (power_supply parents of the charger, battery and USB supplies, their `wakeup` nodes, `/class/typec`, `/class/typec/usbc0`, RTC, LEDs). Not `/power/mem_sleep`: the A16 platform labels it `sysfs_mem_sleep` (`plat_sepolicy_genfs_202504.cil`); the first build with 049's label failed in secilc ("conflicting genfscon rules") |
+| `system_app`, `system_server` denied on `current_now`/`voltage_now` | `boe_charge.te`: read access to `sysfs_boe_charge`, as 049 gave `system_app` |
+| `init.onn11.rc` write to `/proc/sys/vm/watermark_scale_factor` denied | new `sepolicy/vendor/vendor_init.te`: `allow vendor_init proc_watermark_scale_factor:file w_file_perms` (compiles, no neverallow) |
+| 8 `vendor_init` property-set denials at boot | `v2-gen-vendor-config.py` drops `persist.backup.ntpServer`, `ro.qc.sdk.audio.{ssr,fluencetype}`, `persist.audio.fluence.*`, `persist.demo.hdmirotationlock`, `persist.vendor.bt.a2dp_offload_cap` (no vendor context; the BT cap stays as `persist.vendor.qcom.bluetooth.a2dp_offload_cap`) |
+| dead `nqnfcinfo`, `qseeproxydaemon` services (binaries not on 049 either) | removed from `rootdir/etc/init.qcom.rc` |
+| logger blind window: logdump missing on pass 1 meant a 15 s sleep, and the first write waited for logcat | logger v3 (`port/diag/onn11diag.sh`), see below |
+
+Host checks extended:
+- `v2-check-service-labels.py` treats `/system/vendor/...` as `/vendor/...` (before, such
+  services were skipped). It now reports 13 services without a binary, all harmless:
+  - 7 were dead on 049 too: `iop`, `qcomsysd`, `ptt_socket_app`, `ptt_ffbm`, `wifi_ftmd`,
+    `esepmdaemon`, `poweroffhandler`.
+  - 2 are absent by design: `boringssl_self_test32_vendor` (64-bit-only vendor) and
+    `fm_dl` (no FM).
+  - 4 have 049 binaries that the V2 list drops. They are disabled modem/diag services:
+    `vendor.shsusrd` (started only by a `persist.vendor.data` prop), `diag_mdlog_start`,
+    `diag_mdlog_stop` and `vendor.cnss_diag`.
+
+  All 13 are left as they are.
+- `v2-check-sepolicy.py` compares genfscon: every 049 vendor/odm entry must be labelled by
+  some V2 policy (vendor, odm, plat, the `plat_sepolicy_genfs_<ver>.cil` compat file,
+  system_ext, product), and no V2 vendor/odm entry may label a path differently from the
+  system side. Both fail the check. Result: 0 of 409 missing, 0 conflicts, 2 relabelled
+  (a pm7250b `bms` node, not on this board; `/power/mem_sleep`, by the platform).
+- 96 tests pass.
+
+Not done: dropping the orphan `vendor/bin/hw/android.hardware.audio.service_64` (no rc
+starts it). `v2-check-vintf-servers.py` maps 049's audio, PAL, AGM, soundtrigger and BT
+audio instances to that binary, so dropping it fails the regen gate. Revisit with the
+audio server question.
+
+Logger v3: logdump is polled every 0.2 s (up to 30 s). Then the slots rotate, slot 0 is
+zeroed (no stale data from an older boot), and a fast snapshot (uptime and dmesg) is
+written at once, at 12 MiB in the slot. The fast snapshot repeats every second for
+the first 150 s of uptime, then every 15 s. The full snapshot (getprop, mounts, ps,
+dmesg, logcat; capped at 12 MiB) runs every 15 s in the background, one at a time.
+It was simulated on the host with a fake logdump: old slots rotated, slot 0
+zeroed, one full pass at 0 and fast passes at 12 MiB. Built as
+`out/init-boot-diag4/init_boot_b-diag4.img` `e0f52fad…` from diag3 with
+`init_boot_diag.py --replace overlay.d/sbin/onn11diag.sh=...`; the same command with the
+old script reproduces diag3 (`9b582512…`) byte for byte. It still cannot record a reset
+before second-stage `on init`, which is what attempt 4 looked like.
+
+Rebuilt 2026-12-08 (vendor-only targets): vendor `82d51f8c…`, odm `90c51ef8…`,
+vendor_dlkm `bb7f05f9…`, `vendor_boot` 0 differences from the running one. Asserts on the
+built tree and `vendor.img`: the chowns, `vendor.usb.device`, dropped props, dead
+services gone, genfscon and allow rules in the vendor cil. Regen gates 0 errors,
+service labels 0 unlabelled, sepolicy (with genfscon) pass, vendor linking 0 unresolved,
+SPL floors pass.
+
+New artefacts: `out/v2-test/super-v2.sparse.img` `b565a035…` (raw `968e5580…`; 15
+partitions byte-for-byte, 6 metadata copies), `vbmeta_b-stage1.img` `71340c24…`, and
+`init_boot_b-diag4.img` `e0f52fad…`. Attempt 4's files are kept as `super-v2-a4.*`
+(`3795ba8a…`) and `vbmeta_b-stage1-a4.img` (`22dc84f6…`). Attempt 3's super
+(`599bbaf1…`, for the control test) is only in the Stage 1 staging folder.
+
+A possible attempt 5 (each write needs the owner's approval):
+1. Optional, if the control test has not shown attempt 4's reset was device state:
+   flash the attempt 3 super first.
+2. `fastboot flash init_boot_b out/init-boot-diag4/init_boot_b-diag4.img`, START, and check
+   that slot 0 on the 049 side shows a fast snapshot at 12 MiB.
+3. Move the module overlay aside and flash `super-v2.sparse.img` `b565a035…`, as in
+   attempt 4.
 
 ## Not covered here (release hardening)
 

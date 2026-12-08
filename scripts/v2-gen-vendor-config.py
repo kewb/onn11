@@ -38,6 +38,10 @@ PROP_DROP = [
     (r'^ro\.config\.(ringtone|notification_sound|alarm_alert)$', 'product sounds: set by ROM'),
     (r'^ro\.adb\.secure$|^ro\.oem_unlock_supported$', 'set by build type'),
     (r'^debug\.(sf|egl)\.hw=?$', 'legacy GPU-composition switch'),
+    # No vendor property context: vendor_init may not set these, so init drops them with a
+    # denial (V2 attempt 3). The BT offload cap is kept as persist.vendor.qcom.bluetooth.*.
+    (r'^(persist\.backup\.ntpServer|ro\.qc\.sdk\.audio\.(ssr|fluencetype)|persist\.audio\.fluence\.'
+     r'|persist\.demo\.hdmirotationlock|persist\.vendor\.bt\.a2dp_offload_cap$)', 'not settable by vendor_init'),
 ]
 
 # HALs in the stock manifest that the V2 vendor does not provide.

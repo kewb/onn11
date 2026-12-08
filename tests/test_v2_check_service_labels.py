@@ -63,6 +63,11 @@ class ServiceLabels(unittest.TestCase):
         checked, probs = self.run_check('service s /system/bin/foo\n', [])
         self.assertEqual((checked, probs), (0, []))
 
+    def test_system_vendor_path_is_checked_as_vendor(self):
+        checked, probs = self.run_check('service s /system/vendor/bin/hw/missing\n', [])
+        self.assertEqual(checked, 1)
+        self.assertEqual(probs[0]['problem'], 'binary not in image')
+
     def test_seclabel_after_on_block_not_attached(self):
         rc = 'service a /vendor/bin/hw/unlabelled\n\non boot\n    seclabel u:r:x:s0\n'
         p = self.problems(rc, ['unlabelled'])

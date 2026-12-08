@@ -1985,7 +1985,104 @@ on property:vendor.usb.uvc.function.init=1
     symlink /config/usb_gadget/g1/functions/uvc.0/streaming/header/h /config/usb_gadget/g1/functions/uvc.0/streaming/class/ss/h
 
 on property:vendor.usb.uac2.function.init=1
-	chown root system  config/usb_gadget/g1
-	chown root system  config/usb_gadget/g1/functions/uac2.0/c_status
-	chown root system  config/usb_gadget/g1/functions/uac2.0/p_status
-	write config/usb_gadget/g1/functions/uac2.0/c_sync adaptive
+	chown system usb /config/usb_gadget/g1
+	chown root system /config/usb_gadget/g1/functions/uac2.0/c_status
+	chown root system /config/usb_gadget/g1/functions/uac2.0/p_status
+	write /config/usb_gadget/g1/functions/uac2.0/c_sync adaptive
+
+# onn11 V2: ownership for the AIDL USB HALs. The 049 HIDL gadget HAL ran as root; the
+# source-built android.hardware.usb.gadget-service.qti and android.hardware.usb-service.qti
+# run as system:usb, so every configfs node they write must be system:usb, or they fail
+# with EACCES and USB/ADB never enumerates. Lines taken from the 'on zygote-start' block of
+# vendor/qcom/opensource/usb/etc/init.qcom.usb.rc, limited to nodes this file creates
+# (post-fs-data runs before zygote-start).
+on zygote-start
+    chown system usb /config/usb_gadget
+    chown system usb /config/usb_gadget/g1
+    chown system usb /config/usb_gadget/g1/UDC
+    chown system usb /config/usb_gadget/g1/bDeviceClass
+    chown system usb /config/usb_gadget/g1/bDeviceProtocol
+    chown system usb /config/usb_gadget/g1/bDeviceSubClass
+    chown system usb /config/usb_gadget/g1/bMaxPacketSize0
+    chown system usb /config/usb_gadget/g1/bcdDevice
+    chown system usb /config/usb_gadget/g1/bcdUSB
+    chown system usb /config/usb_gadget/g1/configs
+    chown system usb /config/usb_gadget/g1/functions
+    chown system usb /config/usb_gadget/g1/idProduct
+    chown system usb /config/usb_gadget/g1/idVendor
+    chown system usb /config/usb_gadget/g1/max_speed
+    chown system usb /config/usb_gadget/g1/os_desc
+    chown system usb /config/usb_gadget/g1/strings
+    chown system usb /config/usb_gadget/g1/strings/0x409
+    chown system usb /config/usb_gadget/g1/strings/0x409/manufacturer
+    chown system usb /config/usb_gadget/g1/strings/0x409/product
+    chown system usb /config/usb_gadget/g1/strings/0x409/serialnumber
+    chown system usb /config/usb_gadget/g1/functions/mass_storage.0
+    chown system usb /config/usb_gadget/g1/functions/mtp.gs0
+    chown system usb /config/usb_gadget/g1/functions/ptp.gs1
+    chown system usb /config/usb_gadget/g1/functions/accessory.gs2
+    chown system usb /config/usb_gadget/g1/functions/audio_source.gs3
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5/buflen
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5/id
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5/in_ports
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5/index
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5/out_ports
+    chown system usb /config/usb_gadget/g1/functions/midi.gs5/qlen
+    chown system usb /config/usb_gadget/g1/functions/ffs.adb
+    chown system usb /config/usb_gadget/g1/functions/ffs.diag
+    chown system usb /config/usb_gadget/g1/functions/ffs.diag_mdm
+    chown system usb /config/usb_gadget/g1/functions/ffs.diag_mdm2
+    chown system usb /config/usb_gadget/g1/functions/diag.diag
+    chown system usb /config/usb_gadget/g1/functions/diag.diag_mdm
+    chown system usb /config/usb_gadget/g1/functions/diag.diag_mdm2
+    chown system usb /config/usb_gadget/g1/functions/cser.dun.0
+    chown system usb /config/usb_gadget/g1/functions/cser.nmea.1
+    chown system usb /config/usb_gadget/g1/functions/cser.dun.2
+    chown system usb /config/usb_gadget/g1/functions/gsi.rmnet
+    chown system usb /config/usb_gadget/g1/functions/gsi.rndis
+    chown system usb /config/usb_gadget/g1/functions/gsi.dpl
+    chown system usb /config/usb_gadget/g1/functions/qdss.qdss
+    chown system usb /config/usb_gadget/g1/functions/qdss.qdss_mdm
+    chown system usb /config/usb_gadget/g1/functions/qdss.qdss_sw
+    chown system usb /config/usb_gadget/g1/functions/qdss.qdss/enable_debug_inface
+    chown system usb /config/usb_gadget/g1/functions/qdss.qdss_mdm/enable_debug_inface
+    chown system usb /config/usb_gadget/g1/functions/qdss.qdss_sw/enable_debug_inface
+    chown system usb /config/usb_gadget/g1/functions/rndis_bam.rndis
+    chown system usb /config/usb_gadget/g1/functions/rndis.rndis
+    chown system usb /config/usb_gadget/g1/functions/rmnet_bam.rmnet
+    chown system usb /config/usb_gadget/g1/functions/rmnet_bam.dpl
+    chown system usb /config/usb_gadget/g1/functions/rmnet_bam.rmnet_bam_dmux
+    chown system usb /config/usb_gadget/g1/functions/rmnet_bam.dpl_bam_dmux
+    chown system usb /config/usb_gadget/g1/functions/ccid.ccid
+    chown system usb /config/usb_gadget/g1/functions/uac2.0
+    chown system usb /config/usb_gadget/g1/functions/uvc.0
+    chown system usb /config/usb_gadget/g1/configs/b.1
+    chown system usb /config/usb_gadget/g1/configs/b.1/MaxPower
+    chown system usb /config/usb_gadget/g1/configs/b.1/bmAttributes
+    chown system usb /config/usb_gadget/g1/configs/b.1/strings
+    chown system usb /config/usb_gadget/g1/os_desc/b.1
+    chown system usb /config/usb_gadget/g1/os_desc/b_vendor_code
+    chown system usb /config/usb_gadget/g1/os_desc/qw_sign
+    chown system usb /config/usb_gadget/g1/os_desc/use
+    chown system usb /config/usb_gadget/g1/configs/b.1/strings/0x409
+    chown system usb /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration
+    chown system usb /config/usb_gadget/g2
+    chown system usb /config/usb_gadget/g2/strings/0x409
+    chown system usb /config/usb_gadget/g2/configs/b.1
+    chown system usb /config/usb_gadget/g2/configs/b.1/strings/0x409
+    chown system usb /config/usb_gadget/g2/configs/b.1/strings/0x409/configuration
+    chown system usb /config/usb_gadget/g2/UDC
+    chown system usb /config/usb_gadget/g2/bDeviceClass
+    chown system usb /config/usb_gadget/g2/bDeviceProtocol
+    chown system usb /config/usb_gadget/g2/bDeviceSubClass
+    chown system usb /config/usb_gadget/g2/bMaxPacketSize0
+    chown system usb /config/usb_gadget/g2/bcdDevice
+    chown system usb /config/usb_gadget/g2/bcdUSB
+    chown system usb /config/usb_gadget/g2/configs
+    chown system usb /config/usb_gadget/g2/functions
+    chown system usb /config/usb_gadget/g2/idProduct
+    chown system usb /config/usb_gadget/g2/idVendor
+    chown system usb /config/usb_gadget/g2/max_speed
+    chown system usb /config/usb_gadget/g2/os_desc
+    chown system usb /config/usb_gadget/g2/strings

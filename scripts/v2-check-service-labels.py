@@ -91,6 +91,9 @@ def check(vendor, odm, extra_contexts=()):
     checked = 0
     for svc in services(rc_files):
         path = svc['path']
+        # /system/vendor is a symlink to /vendor on every Treble device.
+        if path.startswith('/system/vendor/'):
+            path = path[len('/system'):]
         if not (path.startswith('/vendor/') or path.startswith('/odm/')):
             continue
         checked += 1

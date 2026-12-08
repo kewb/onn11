@@ -14,6 +14,9 @@ blob needs the same label and the same domain rules it had on 049. Checks:
   labels      for every file shipped in both trees: the 049 label vs the V2 label
   contexts    hwservice/service/property names 049 labels that V2 does not (or labels
               differently)
+  genfscon    genfscon (sysfs/proc/...) paths 049's vendor and odm policy label that no V2
+              policy (vendor, odm, or the system-side cils) labels. Board sysfs nodes
+              (power_supply, typec) live here; missing ones fail the check.
 
 Labels are computed, not read from images. /vendor and /odm are read-only and never
 relabelled on the device, so a file's label is what its build's file_contexts gave it.
@@ -21,7 +24,7 @@ Matching follows libselinux label_file: exact specs (no regex metacharacters) wi
 regex specs; among regex specs the last match in file order wins; a file-type field other
 than '--' (regular file) or none does not apply to regular files.
 
-Host-only. Exit 1 if version or permissive fails (an unexpected permissive domain); the
+Host-only. Exit 1 if version, permissive or genfscon fails (an unexpected permissive domain); the
 gaps are reported for review.
 """
 import argparse
@@ -90,6 +93,35 @@ def cil_types(path):
 
 def cil_permissive(path):
     return re.findall(r'^\(typepermissive ([^\s)]+)\)', Path(path).read_text(errors='replace'), re.M)
+
+
+GENFSCON = re.compile(r'^\(genfscon (\S+) "?([^"\s]+)"? \(\S+ \S+ (\S+)', re.M)
+
+
+def cil_genfscon(paths):
+    """(fs, path) -> type for every genfscon in the given cil files that exist."""
+    out = {}
+    for p in paths:
+        p = Path(p)
+        if p.is_file():
+            for fs, path, t in GENFSCON.findall(p.read_text(errors='replace')):
+                out[(fs, path)] = t
+    return out
+
+
+def compare_genfscon(old, new):
+    """Entries of old that new lacks, and entries labelled differently."""
+    missing = sorted(f'{fs} {path} {t}' for (fs, path), t in old.items() if (fs, path) not in new)
+    relabelled = sorted(f'{fs} {path}: {t} -> {new[(fs, path)]}'
+                        for (fs, path), t in old.items() if (fs, path) in new and new[(fs, path)] != t)
+    return missing, relabelled
+
+
+def genfscon_conflicts(device, system):
+    """Paths the device (vendor/odm) policy labels differently from the system side.
+    secilc refuses to link such a pair ("Found conflicting genfscon rules")."""
+    return sorted(f'{fs} {path}: system {system[(fs, path)]}, device {t}'
+                  for (fs, path), t in device.items() if (fs, path) in system and system[(fs, path)] != t)
 
 
 def read_named_contexts(paths):
@@ -162,6 +194,19 @@ def main(argv=None):
             'relabelled': sorted(f'{k}: {old[k]} -> {new[k]}' for k in old if k in new and old[k] != new[k]),
         }
 
+    g_old = cil_genfscon([ov / 'vendor_sepolicy.cil', Path(args.old_odm) / 'etc/selinux/odm_sepolicy.cil'])
+    g_dev = cil_genfscon([nv / 'vendor_sepolicy.cil', Path(args.new_odm) / 'etc/selinux/odm_sepolicy.cil'])
+    # The system side also labels through plat_sepolicy_genfs_<vendor version>.cil (newer
+    # platform genfs labels, e.g. /power/mem_sleep), which init links with the vendor policy.
+    g_sys = cil_genfscon([sr / 'system/system/etc/selinux/plat_sepolicy.cil',
+                          sr / f"system/system/etc/selinux/plat_sepolicy_genfs_{r['version']['v2']}.cil",
+                          sr / 'system_ext/etc/selinux/system_ext_sepolicy.cil',
+                          sr / 'product/etc/selinux/product_sepolicy.cil'])
+    g_new = {**g_sys, **g_dev}
+    missing, relabelled = compare_genfscon(g_old, g_new)
+    conflicts = genfscon_conflicts(g_dev, g_sys)
+    r['genfscon'] = {'missing': missing, 'relabelled': relabelled, 'conflicts': conflicts}
+
     if args.report:
         Path(args.report).write_text(json.dumps(r, indent=2) + '\n')
     ok_version = all(r['mappings'].values())
@@ -174,7 +219,14 @@ def main(argv=None):
     print(f"labels: {len(r['labels'])} of {r['labelled_files_compared']} shared files differ")
     for kind, d in r['contexts'].items():
         print(f"{kind} contexts: {len(d['missing'])} missing in v2, {len(d['relabelled'])} relabelled")
-    return 0 if ok_version and not unexpected else 1
+    print(f"genfscon: {len(missing)} of 049's {len(g_old)} missing in v2  {'OK' if not missing else 'FAIL'}; "
+          f"{len(relabelled)} relabelled")
+    for m in missing:
+        print(f'  missing genfscon {m}')
+    print(f"genfscon conflicts (device vs system side): {len(conflicts)}  {'OK' if not conflicts else 'FAIL'}")
+    for c in conflicts:
+        print(f'  conflict {c}')
+    return 0 if ok_version and not unexpected and not missing and not conflicts else 1
 
 
 if __name__ == '__main__':

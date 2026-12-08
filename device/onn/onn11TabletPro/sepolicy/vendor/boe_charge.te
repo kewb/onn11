@@ -2,3 +2,7 @@
 type sysfs_boe_charge, sysfs_type, fs_type;
 
 allow hal_health_default sysfs_boe_charge:file r_file_perms;
+# As 049 (system_app), and system_server's BatteryService reads current_now/voltage_now
+# (V2 attempt 3: 4 denials).
+allow { system_app system_server } sysfs_boe_charge:dir search;
+allow { system_app system_server } sysfs_boe_charge:file r_file_perms;
