@@ -13,7 +13,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/android_t_baseline.mk)
 # 3.7 GB RAM tablet
 $(call inherit-product, frameworks/native/build/tablet-7in-hdpi-1024-dalvik-heap.mk)
-$(call inherit-product, vendor/onn/onn11TabletPro/onn11TabletPro-vendor.mk)
+$(call inherit-product, vendor/boe/onn11TabletPro/onn11TabletPro-vendor.mk)
 
 # Shipping API: onn. 049 vendor launched at board API 33, product API 34
 BOARD_SHIPPING_API_LEVEL := 33

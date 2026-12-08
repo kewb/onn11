@@ -163,7 +163,7 @@ The question "can't we port the drivers and vendor to a newer base?" has three l
 - **What does *not* change:** the FCM target-level and HAL versions must honestly reflect what the blobs implement. The closed blobs, such as QTI KeyMint, camera provider and Adreno, keep their Android 13 interfaces. The vendor is therefore *newer and coherent*, not a "real" Android 17 vendor. Raising `target-level` beyond what the HALs satisfy is ruled out (`AGENTS.md` §1).
 - **Cost:**
   - a Lineage 23.x source sync (~300 GB; the WSL disk has ~950 GB free)
-  - a new `device/onn/onn11TabletPro` + `vendor/onn/…` tree
+  - a new `device/boe/onn11TabletPro` + `vendor/boe/…` tree
   - blob extraction from 049 (`proprietary-files.txt`)
   - SELinux vendor policy, and bring-up of every HAL
 - **Risk:** this replaces a vendor that works today. Do it only after the baked stock-vendor build (phase C) is the known-good fallback.

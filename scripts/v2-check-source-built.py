@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check device/onn/onn11TabletPro/source-built.txt against a Lineage build.
+"""Check device/boe/onn11TabletPro/source-built.txt against a Lineage build.
 
 source-built.txt names the vendor libraries and executables the V2 blobs need but
 that are built from source instead of extracted from 049. Each entry is confirmed

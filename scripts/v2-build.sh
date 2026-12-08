@@ -5,9 +5,9 @@
 #
 # The device tree lives in this repo. The Android build does not follow directory
 # symlinks when it looks for products and Android.bp files, so the tree (and the staged
-# K1 kernel) is copied into $L/device/onn with rsync --delete on every run: edit it here,
+# K1 kernel) is copied into $L/device/boe with rsync --delete on every run: edit it here,
 # never in $L. --extract re-runs extract-files.py from the 049 trees into
-# $L/vendor/onn/onn11TabletPro (blobs, never committed).
+# $L/vendor/boe/onn11TabletPro (blobs, never committed).
 #
 # Env: L = Lineage tree, VARIANT = lunch target, JOBS = build jobs. Host-only.
 set -euo pipefail
@@ -17,21 +17,21 @@ VARIANT=${VARIANT:-lineage_onn11TabletPro-bp4a-userdebug}
 EXTRACT=0
 if [ "${1:-}" = --extract ]; then EXTRACT=1; shift; fi
 
-[ -f "$ONN/device/onn/onn11TabletPro-kernel/Image" ] || {
-  echo "error: stage the kernel first: scripts/v2-stage-kernel.sh <K1 dist> device/onn/onn11TabletPro-kernel" >&2; exit 1; }
+[ -f "$ONN/device/boe/onn11TabletPro-kernel/Image" ] || {
+  echo "error: stage the kernel first: scripts/v2-stage-kernel.sh <K1 dist> device/boe/onn11TabletPro-kernel" >&2; exit 1; }
 
-mkdir -p "$L/device/onn"
+mkdir -p "$L/device/boe"
 for d in onn11TabletPro onn11TabletPro-kernel; do
-  if [ -L "$L/device/onn/$d" ]; then rm "$L/device/onn/$d"; fi
-  rsync -a --delete --exclude __pycache__ "$ONN/device/onn/$d/" "$L/device/onn/$d/"
+  if [ -L "$L/device/boe/$d" ]; then rm "$L/device/boe/$d"; fi
+  rsync -a --delete --exclude __pycache__ "$ONN/device/boe/$d/" "$L/device/boe/$d/"
 done
 
 cd "$L"
 if [ $EXTRACT = 1 ]; then
-  (cd device/onn/onn11TabletPro && PYTHONPATH="$L/tools/extract-utils" \
+  (cd device/boe/onn11TabletPro && PYTHONPATH="$L/tools/extract-utils" \
      python3 extract-files.py "$ONN/work/stock-049-trees")
 fi
-[ -f vendor/onn/onn11TabletPro/onn11TabletPro-vendor.mk ] || {
+[ -f vendor/boe/onn11TabletPro/onn11TabletPro-vendor.mk ] || {
   echo "error: no extracted blobs; run with --extract" >&2; exit 1; }
 
 # No owner AVB key yet: module builds sign nothing, so point at a path that does not
@@ -41,7 +41,7 @@ if [ -z "${ONN11_AVB_KEY:-}" ]; then
   # Soong's filesystem generator needs an existing file inside the tree at analysis time.
   # The placeholder (written into the build copy only) is text, not a key: avbtool
   # cannot sign with it, so any image build fails instead of using another key.
-  export ONN11_AVB_KEY=device/onn/onn11TabletPro/AVB_KEY_NOT_SET.pem
+  export ONN11_AVB_KEY=device/boe/onn11TabletPro/AVB_KEY_NOT_SET.pem
   printf '%s\n' 'NOT A KEY. Placeholder written by scripts/v2-build.sh for module builds.' \
     'Set ONN11_AVB_KEY to the owner AVB key (RSA4096, kept outside the tree) to build images.' \
     > "$L/$ONN11_AVB_KEY"
@@ -55,8 +55,8 @@ else
     echo "error: ONN11_AVB_KEY is not a valid RSA private key" >&2; exit 1; }
   bits=$(openssl rsa -in "$ONN11_AVB_KEY" -text -noout 2>/dev/null | sed -n 's/.*Private-Key: (\([0-9]*\) bit.*/\1/p')
   [ "$bits" = 4096 ] || { echo "error: ONN11_AVB_KEY must be RSA4096 (got ${bits:-?})" >&2; exit 1; }
-  install -m 600 "$ONN11_AVB_KEY" "$L/device/onn/onn11TabletPro/avb_key.pem"
-  export ONN11_AVB_KEY=device/onn/onn11TabletPro/avb_key.pem
+  install -m 600 "$ONN11_AVB_KEY" "$L/device/boe/onn11TabletPro/avb_key.pem"
+  export ONN11_AVB_KEY=device/boe/onn11TabletPro/avb_key.pem
 fi
 
 set +u

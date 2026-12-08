@@ -29,4 +29,4 @@ Evidence collected over ADB on 2026-12-05. The richer local report is `reports/d
 - `dtbo_a.img` and `dtbo_b.img` are byte-identical. The table contains 45 overlays, all decompiled locally with `dtc`. Overlay 3 identifies a Khaje IDP. The live properties identify index 3, and the exact live DTB/DTBO hashes remain UNKNOWN.
 - The slot-A vendor ramdisk contains `fstab.default`, `fstab.emmc`, init rules and 232 modules. Their `vermagic` identifies kernel 5.15.148, and `modinfo` reported no signer fields. The module report records six module lists and 2,612 unique required symbol CRCs. Both saved boot images contain 5.15.123, so the saved slot-A boot and vendor ramdisk are an ABI mismatch.
 
-The first `BoardConfig.mk` under `device/onn/onn11TabletPro` contains only confirmed Android architecture and board settings. The richer generated report and firmware binaries remain local under `work/`.
+The first `BoardConfig.mk` under `device/boe/onn11TabletPro` contains only confirmed Android architecture and board settings. The richer generated report and firmware binaries remain local under `work/`.

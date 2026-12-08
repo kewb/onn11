@@ -8,7 +8,7 @@ dropped by a named rule, so the output can be regenerated when stock changes.
 
   v2-gen-vendor-config.py --stock-vendor-prop .../vendor/build.prop \
       --stock-odm-prop .../odm/etc/build.prop \
-      --stock-manifest .../vendor/etc/vintf/manifest.xml --tree device/onn/onn11TabletPro
+      --stock-manifest .../vendor/etc/vintf/manifest.xml --tree device/boe/onn11TabletPro
 """
 
 import argparse

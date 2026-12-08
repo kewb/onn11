@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Stage the prebuilt kernel directory the V2 BoardConfig.mk reads ($(KERNEL_PATH)).
 #
-#   v2-stage-kernel.sh <K1 dist dir> <output dir, e.g. device/onn/onn11TabletPro-kernel>
+#   v2-stage-kernel.sh <K1 dist dir> <output dir, e.g. device/boe/onn11TabletPro-kernel>
 #
 # Image and system_dlkm come from our own K1 build. DTB, DTBO and vendor modules come from
 # onn. 049 byte-for-byte (they are onn.'s, built against the same KMI). Never a donor or
