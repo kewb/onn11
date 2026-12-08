@@ -1,7 +1,8 @@
 # V2 device test plan (hand-built vbmeta)
 
-Status 2026-12-08: **attempt 5 boots V2 to `sys.boot_completed=1`** once the missing soundtrigger
-impl and `handheld_core_hardware.xml` are overlaid (see [Attempt 5](#attempt-5-2026-12-08-v2-boots-to-boot_completed)).
+Status 2026-12-08: **attempt 6 runs the rebuilt V2 vendor stably with no overlays** (see
+[Attempt 6](#attempt-6-2026-12-08-rebuilt-vendor-stable-without-overlays)). Attempt 5 found the
+two missing pieces (soundtrigger impl, `handheld_core_hardware.xml`) with a Magisk overlay.
 
 Status 2026-12-07: **D0 passed. Stage 0 skipped (owner's choice). Stage 1 tried three
 times; attempt 3's log shows V2 boots to system_server and restarts in a loop (power HAL
@@ -528,6 +529,25 @@ Open from this boot (log kept locally, not committed):
   `vendor_default_prop` and `vendor_system_prop`; `vendor_hal_usb_qti` searches
   `vendor_sysfs_graphics`; `find` on `default_android_hwservice` and `default_android_service`
   (system_server, surfaceflinger, cameraserver, bluetooth, radio, lmkd); bluetooth to `ISubsysService`.
+
+### Attempt 6 (2026-12-08): rebuilt vendor, stable without overlays
+
+The vendor side was rebuilt with both attempt 5 fixes in `device.mk` (the
+`android.hardware.soundtrigger@2.3-impl` package and `handheld_core_hardware.xml`): the first
+build from the `device/boe` layout, blobs re-extracted from the 049 trees, signed with the
+owner AVB key. Both fixes are in `vendor.img` itself (`/etc/permissions/handheld_core_hardware.xml`,
+`/lib64/hw/android.hardware.soundtrigger@2.3-impl.so`, the soundtrigger 2.0 to 2.3 and
+`audio.common@2.0` interface libraries). `super-v2.sparse.img` `25cbe928` (15 partitions
+verified byte-for-byte) was flashed the same way as attempt 5 (240 s); `vbmeta_b` was not
+written. Before the flash the `onn11_v2_soundtrigger` test module was disabled (left on the
+device with a `disable` file).
+
+Result: adb 2 minutes after the flash, `sys.boot_completed=1` 28 s later. VNDK-less, Enforcing,
+no module mounts. 113 features including `android.software.app_widgets`, `appwidget` found,
+soundtrigger 2.0 to 2.3 registered from `/vendor/lib64/hw`. Uptime passed 229 s with the same
+system_server pid and no BootMonitor reboot. Remaining crashes are the known
+`minidumpreader` and `check_keymaster` (see attempt 5). On the attempt 5 boot touch, the camera
+and turning Bluetooth on were checked on screen by the owner.
 
 ## Not covered here (release hardening)
 
