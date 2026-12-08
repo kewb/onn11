@@ -50,7 +50,7 @@ def instance_keys(e):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--tree', required=True, help='device/onn/onn11TabletPro')
+    ap.add_argument('--tree', required=True, help='device/boe/onn11TabletPro')
     ap.add_argument('--stock', required=True, help='extracted 049 trees (with vendor/)')
     ap.add_argument('--servers', required=True)
     ap.add_argument('--report')

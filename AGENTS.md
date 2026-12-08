@@ -88,8 +88,8 @@ scripts/
   benchmark.sh
   host-windows/
 tests/
-device/onn/onn11tabletpro/       # candidate path; confirm codename
-vendor/onn/onn11tabletpro/       # extraction recipes only in Git
+device/boe/onn11tabletpro/       # candidate path; confirm codename
+vendor/boe/onn11tabletpro/       # extraction recipes only in Git
 kernel/                         # pinned upstream sources/patches, not mystery binaries
 port/
   patches/

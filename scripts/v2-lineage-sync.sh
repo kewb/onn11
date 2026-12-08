@@ -2,7 +2,7 @@
 # Sync LineageOS lineage-23.2 for the V2 vendor build, plus the onn11 local manifest.
 #   scripts/v2-lineage-sync.sh [lineage dir]      (default ~/android/lineage)
 # Shallow (--depth=1) to save disk. Re-run to resume or update; afterwards it records the
-# exact synced commits in device/onn/onn11TabletPro/lineage-pinned-manifest.xml.
+# exact synced commits in device/boe/onn11TabletPro/lineage-pinned-manifest.xml.
 set -euo pipefail
 ONN=$(cd "$(dirname "$0")/.." && pwd)
 L=${1:-$HOME/android/lineage}
@@ -25,7 +25,7 @@ else
   repo init -g "$SYNC_GROUPS" "${lfs[@]}"
 fi
 mkdir -p .repo/local_manifests
-cp "$ONN/device/onn/onn11TabletPro/lineage-local-manifest.xml" .repo/local_manifests/onn11.xml
+cp "$ONN/device/boe/onn11TabletPro/lineage-local-manifest.xml" .repo/local_manifests/onn11.xml
 
 # Disk guard: the WSL disk is a growing VHDX on the host drive, so watch the host drive's
 # real free space (not df /), and stop the sync before it runs low. Resume by re-running.
@@ -65,6 +65,6 @@ echo "sync end: $(date -Is)"
 # Our device tree lives in the onn11 repo. scripts/v2-build.sh copies it in on every
 # build (the Android build does not follow directory symlinks).
 
-repo manifest -r -o "$ONN/device/onn/onn11TabletPro/lineage-pinned-manifest.xml"
+repo manifest -r -o "$ONN/device/boe/onn11TabletPro/lineage-pinned-manifest.xml"
 du -sh "$L" .repo 2>/dev/null || true
 echo SYNC_OK

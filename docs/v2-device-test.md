@@ -18,7 +18,7 @@ Stage 1. All host artefacts below are built and checked.
 ## Goal and shape
 
 Boot the ColorOS 17 port on the **V2 vendor side** (vendor, odm and vendor_dlkm built in
-the Lineage tree; see the [device README](../device/onn/onn11TabletPro/README.md)), with a
+the Lineage tree; see the [device README](../device/boe/onn11TabletPro/README.md)), with a
 `vbmeta_b` signed by **our own key**. The test is split so each risk is met alone:
 
 | Stage | Writes | What it isolates |

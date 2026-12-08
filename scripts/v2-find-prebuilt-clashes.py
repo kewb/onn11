@@ -9,7 +9,7 @@ NEED each library, so each can be decided: drop the blob (the source module is u
 or keep it under another name.
 
   v2-find-prebuilt-clashes.py --lineage ~/android/lineage --stock work/stock-049-trees \
-      --list device/onn/onn11TabletPro/proprietary-files.txt
+      --list device/boe/onn11TabletPro/proprietary-files.txt
 
 Host-only, read-only.
 """
@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 NAME = re.compile(r'^\s*name:\s*"([^"]+)"', re.M)
-SKIP = {'out', '.repo', 'prebuilts', 'vendor/onn'}
+SKIP = {'out', '.repo', 'prebuilts', 'vendor/boe'}
 
 
 def prebuilt_names(bp):
@@ -82,7 +82,7 @@ def main(argv=None):
     ap.add_argument('--list', required=True, help='proprietary-files.txt')
     args = ap.parse_args(argv)
 
-    bp = Path(args.lineage) / 'vendor/onn/onn11TabletPro/Android.bp'
+    bp = Path(args.lineage) / 'vendor/boe/onn11TabletPro/Android.bp'
     pre = prebuilt_names(bp)
     clashes = source_modules(args.lineage, set(pre))
 

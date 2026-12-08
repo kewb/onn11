@@ -47,8 +47,8 @@ rebuilds all of them and checks that the blob list is consistent.
 
 ```sh
 scripts/v2-regen.sh                     # blob list, stock configs, props, VINTF, closure check
-scripts/v2-stage-kernel.sh <K1 dist> device/onn/onn11TabletPro-kernel
-scripts/v2-check-spl.py --board device/onn/onn11TabletPro/BoardConfig.mk --boot-img <boot.img>
+scripts/v2-stage-kernel.sh <K1 dist> device/boe/onn11TabletPro-kernel
+scripts/v2-check-spl.py --board device/boe/onn11TabletPro/BoardConfig.mk --boot-img <boot.img>
 ```
 
 The closure check (`scripts/v2-check-blob-closure.py`) requires that every AArch64 ELF in
@@ -75,7 +75,7 @@ warnings are source-built servers, to check after the first build.
 ```sh
 scripts/v2-build.sh --extract module-info          # copy the tree in, extract blobs, analyse
 scripts/v2-build.sh -k <modules>                    # m -k in ~/android/lineage
-scripts/v2-check-source-built.py --list device/onn/onn11TabletPro/source-built.txt \
+scripts/v2-check-source-built.py --list device/boe/onn11TabletPro/source-built.txt \
   --module-info ~/android/lineage/out/target/product/onn11TabletPro/module-info.json \
   --root ~/android/lineage [--targets]
 ```

@@ -10,7 +10,7 @@ W=${W:-work/stock-049-trees}
 R=${R:-$HOME/android/ref/creek}
 VNDK=${VNDK:-$HOME/android/ref/aosp/vndk-33.txt}
 RD=${RD:-work/vendor-boot-b/rd}   # unpacked 049 vendor_boot ramdisk
-T=device/onn/onn11TabletPro
+T=device/boe/onn11TabletPro
 mkdir -p reports/v2
 
 echo '== blob list'
