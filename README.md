@@ -51,3 +51,19 @@ python3 scripts/expand-super.py plan --size-gib 10 --sector-size 4096 --primary 
 ```
 
 The tools only read and write local files. See [super expansion](docs/super-expansion.md) for the findings, the offline generator, the multi-device alternative and the prerequisites before any destructive step.
+
+## LineageOS 23.2 device tree
+
+The V2 device tree is published as the `lineage-23.2` branch of
+[android_device_boe_onn11tabletpro](https://github.com/kewb/android_device_boe_onn11tabletpro),
+with its history from `device/boe/onn11TabletPro` here. A Lineage tree synced with the
+`lineage-23.2` local manifest of [android_manifest](https://github.com/kewb/android_manifest)
+gets it at `device/boe/onn11TabletPro`, next to `vendor/boe/onn11TabletPro` and the sm6225
+dependencies. `scripts/v2-build.sh` builds such a checkout in place and copies only the
+staged kernel (`device/boe/onn11TabletPro-kernel`). Without it, the script still copies
+this repository's `device/boe/onn11TabletPro`. The regen and check scripts still work on
+the copy here. Nothing keeps the two in step: a change made on one side has to be carried
+over to the other.
+
+That manifest declares the same XiaomiCreek projects as `onn11.xml`, which
+`scripts/v2-lineage-sync.sh` installs. Use one of the two in `.repo/local_manifests`, not both.
