@@ -53,8 +53,9 @@ Recovery `recovery_b` was flashed 5 times in total, all with owner approval.
 
 ## Phase 2 (2026-12-08, device repo 7e76566)
 
-Flashed `recovery_b` six more times (owner-approved for recovery_b only); current image
-`I:\WSL	wrpecovery_twrp.img` sha256 `0e9f41a9...`, previous v1 kept as `recovery_twrp-v1.img`.
+Flashed `recovery_b` eight more times (owner-approved for recovery_b only); current image
+`I:\WSL\twrp\recovery_twrp.img` sha256 `0e9f41a9...`, previous v1 kept as `recovery_twrp-v1.img`.
+ecovery_twrp.img` sha256 `0e9f41a9...`, previous v1 kept as `recovery_twrp-v1.img`.
 
 - All super partitions incl. the ColorOS `my_*` set mount read-only; `/metadata` now stays `ro`.
 - logd, servicemanager, hwservicemanager and the health HAL run: `adb logcat` works, battery shows.
