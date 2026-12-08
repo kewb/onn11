@@ -284,6 +284,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     vndservicemanager
 
+# Core features (app_widgets, home_screen, input_methods and the other baseline
+# software features). Without it AppWidgetService does not start, the launcher and
+# widget apps crash on a null AppWidgetManager and ColorOS BootMonitor reboots with
+# opex_incremental_disable about 2 minutes after boot_completed (V2 attempt 5).
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
+
 # Verified boot
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml

@@ -1,7 +1,7 @@
 # V2 device test plan (hand-built vbmeta)
 
 Status 2026-12-08: **attempt 5 boots V2 to `sys.boot_completed=1`** once the missing soundtrigger
-impl is overlaid (see [Attempt 5](#attempt-5-2026-12-08-v2-boots-to-boot_completed)).
+impl and `handheld_core_hardware.xml` are overlaid (see [Attempt 5](#attempt-5-2026-12-08-v2-boots-to-boot_completed)).
 
 Status 2026-12-07: **D0 passed. Stage 0 skipped (owner's choice). Stage 1 tried three
 times; attempt 3's log shows V2 boots to system_server and restarts in a loop (power HAL
@@ -498,6 +498,24 @@ After a reboot: soundtrigger 2.0 to 2.3 registered, no waits, **`sys.boot_comple
 system_server pid stable. The source fix is in `device.mk` (`android.hardware.soundtrigger@2.3-impl`),
 not yet built.
 
+Second blocker: about 120 s after `boot_completed` the device rebooted with
+`reboot,opex_incremental_disable`. ColorOS BootMonitor counted crash loops of the launcher
+(NullPointerException in `WidgetManagerHelper.getAllProviders`) and the weather app
+(`AppWidgetManager.getAppWidgetIds` on a null object). `service check appwidget` found
+nothing and `pm list features` had no `android.software.app_widgets`: V2 lacked
+`/vendor/etc/permissions/handheld_core_hardware.xml`, which 049 ships. The test module got
+AOSP's `frameworks/native/data/etc/handheld_core_hardware.xml` (labelled
+`vendor_configs_file`); after a reboot there were 113 features, `appwidget` was found, the
+launcher and weather crashes stopped and uptime passed 220 s. The source fix is a
+`PRODUCT_COPY_FILES` entry in `device.mk`, not yet built.
+
+Hardware over adb on that boot: display 1280x1840 at 90 Hz, touch (`fts_ts`, pen), 33
+sensors running, Wi-Fi enabled, audio HAL status 0, 2 cameras (provider legacy/0-0 v2.5).
+Bluetooth was off and not tested. Other permission files that 049 ships and V2 lacks are
+not added yet (camera flash-autofocus/full/raw, hardware_keystore, light, location.gps,
+proximity/step sensors, midi, ipsec_tunnels, sip.voip, device_id_attestation, qti fingerprint);
+each must match hardware the device actually has.
+
 Open from this boot (log kept locally, not committed):
 - `/vendor/bin/check_keymaster` crashes (SIGSEGV) in V2's `/vendor/lib64/libcrypto.so`
   (`ASN1_item_ex_new`), called from the 049 blob `libkeymasterutils.so`
@@ -506,7 +524,6 @@ Open from this boot (log kept locally, not committed):
 - `/system_ext/bin/minidumpreader` (ColorOS) crashes in `readRestartInfo()`; system side.
 - `vendor.qti.data.nwmgr.INwMgr` is declared but not served (2 waits, not on system_server's
   main thread).
-- The ColorOS launcher throws a NullPointerException in `WidgetManagerHelper.getAllProviders`.
 - avc denials (excluding adb shell): zygote, system_server, system_suspend and system_app read
   `vendor_default_prop` and `vendor_system_prop`; `vendor_hal_usb_qti` searches
   `vendor_sysfs_graphics`; `find` on `default_android_hwservice` and `default_android_service`
