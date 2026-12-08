@@ -1,5 +1,8 @@
 # V2 device test plan (hand-built vbmeta)
 
+Status 2026-12-08: **attempt 5 boots V2 to `sys.boot_completed=1`** once the missing soundtrigger
+impl is overlaid (see [Attempt 5](#attempt-5-2026-12-08-v2-boots-to-boot_completed)).
+
 Status 2026-12-07: **D0 passed. Stage 0 skipped (owner's choice). Stage 1 tried three
 times; attempt 3's log shows V2 boots to system_server and restarts in a loop (power HAL
 unlabelled, no USB gadget HAL, audio HAL crash, display_boot rc missing)**: see
@@ -462,6 +465,52 @@ A possible attempt 5 (each write needs the owner's approval):
    that slot 0 on the 049 side shows a fast snapshot at 12 MiB.
 3. Move the module overlay aside and flash `super-v2.sparse.img` `b565a035…`, as in
    attempt 4.
+
+### Attempt 5 (2026-12-08): V2 boots to boot_completed
+
+Before the flash, from TWRP (read-only): every recorded partition matched. `vbmeta_b`
+`15810d49`, `vbmeta_system_b`, the `boot_b`, `init_boot_b` (diag3), `dtbo_b` and
+`vendor_boot_b` prefixes, and all 15 logical `_b` partitions (system_dlkm = K1 `b286d503`).
+Then `init_boot_b-diag4` was flashed and the 049 side booted: logger v3 wrote slot 0 and the
+fast snapshot at 12 MiB, the Magisk counter was 0, there was no `disable` file and the overlay
+was in place. The module overlay was moved aside, then the bootloader checks passed (slot b,
+unlocked, super 0x280000000, snapshot-update-status none). `super-v2.sparse.img` `b565a035`
+was flashed (10 chunks, 241 s); `vbmeta_b` was not written. START.
+
+Result: **the first V2 boot that brings up USB.** The bootloader menu was left at 22:43:36
+and adb appeared at 22:44:29; the boot animation was shown. `ro.vndk.version` was empty
+(V2), Enforcing, `/data` decrypted. Power, health, USB, USB gadget and audio @7.0 were
+all registered: the attempt 3 and 4 fixes work.
+
+Blocker: system_server's `SoundTriggerMiddlewareService` waited on
+`android.hardware.soundtrigger@2.0::ISoundTriggerHw/default` on its main thread. The manifest
+declares soundtrigger 2.3 and `sound_trigger.primary.bengal.so` is shipped, but nothing
+registered the interface: V2 lacked the passthrough `android.hardware.soundtrigger@2.3-impl`
+that `android.hardware.audio.service` loads, and the interface libraries. The watchdog
+restarted system_server at about 200 s of uptime.
+
+Test without a rebuild (drive I: had 4 GB free, too little for a vendor and super
+rebuild): a Magisk module `onn11_v2_soundtrigger` overlays `/vendor/lib64` with 049's
+`hw/android.hardware.soundtrigger@2.3-impl.so` and `android.hardware.soundtrigger@2.1/2.2/2.3.so`,
+plus `android.hardware.soundtrigger@2.0.so`, `@2.0-core.so` and `android.hardware.audio.common@2.0.so`
+copied from the system side's `/apex/com.android.vndk.v33/lib64` (labelled `vendor_file`).
+After a reboot: soundtrigger 2.0 to 2.3 registered, no waits, **`sys.boot_completed=1`**, the
+system_server pid stable. The source fix is in `device.mk` (`android.hardware.soundtrigger@2.3-impl`),
+not yet built.
+
+Open from this boot (log kept locally, not committed):
+- `/vendor/bin/check_keymaster` crashes (SIGSEGV) in V2's `/vendor/lib64/libcrypto.so`
+  (`ASN1_item_ex_new`), called from the 049 blob `libkeymasterutils.so`
+  (`parse_attestation_record`): the 049 KeyMint blobs against V2's source-built BoringSSL.
+  KeyMint itself (`libqtikeymint`) uses the same libraries; check attestation and keystore.
+- `/system_ext/bin/minidumpreader` (ColorOS) crashes in `readRestartInfo()`; system side.
+- `vendor.qti.data.nwmgr.INwMgr` is declared but not served (2 waits, not on system_server's
+  main thread).
+- The ColorOS launcher throws a NullPointerException in `WidgetManagerHelper.getAllProviders`.
+- avc denials (excluding adb shell): zygote, system_server, system_suspend and system_app read
+  `vendor_default_prop` and `vendor_system_prop`; `vendor_hal_usb_qti` searches
+  `vendor_sysfs_graphics`; `find` on `default_android_hwservice` and `default_android_service`
+  (system_server, surfaceflinger, cameraserver, bluetooth, radio, lmkd); bluetooth to `ISubsysService`.
 
 ## Not covered here (release hardening)
 

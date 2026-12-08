@@ -83,6 +83,13 @@ PRODUCT_PACKAGES += \
     audio.primary.default \
     audio.r_submix.default \
     libtinycompress
+# Sound trigger: the manifest declares soundtrigger 2.3 (from 049) and the QTI
+# sound_trigger.primary.bengal blob is shipped, but nothing registered ISoundTriggerHw
+# without the passthrough impl that android.hardware.audio.service loads. system_server's
+# SoundTriggerMiddlewareService then blocked on it until the watchdog restarted it
+# (V2 attempt 5). 049 shipped @2.3-impl and its interface libs.
+PRODUCT_PACKAGES += \
+    android.hardware.soundtrigger@2.3-impl
 # audioadsprpcd, libsndcardparser and the QTI effect libraries are 049 blobs
 # (BoardConfig.mk, Audio).
 
