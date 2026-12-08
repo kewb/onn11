@@ -51,9 +51,23 @@ Pre-checks: `boot_b` = K1 `f064560c…`, `recovery_b` = stock `d219e899…`, `ve
 
 Recovery `recovery_b` was flashed 5 times in total, all with owner approval.
 
+## Phase 2 (2026-12-08, device repo 7e76566)
+
+Flashed `recovery_b` six more times (owner-approved for recovery_b only); current image
+`I:\WSL	wrpecovery_twrp.img` sha256 `0e9f41a9...`, previous v1 kept as `recovery_twrp-v1.img`.
+
+- All super partitions incl. the ColorOS `my_*` set mount read-only; `/metadata` now stays `ro`.
+- logd, servicemanager, hwservicemanager and the health HAL run: `adb logcat` works, battery shows.
+- QTI boot HAL (built from source) loads. fastbootd works via `adb reboot fastboot`:
+  `current-slot b`, `slot-unbootable:a yes`, `slot-successful:b no`, `snapshot-update-status none`,
+  `slot-count 3` (odd, from the QTI HAL; harmless for reads). No slot switch was performed.
+- pstore was empty again after the fastbootd round trip: ramoops does not survive here.
+- Key material backed up from Android before any decryption work:
+  `~/android/backup/onn11-keys-20261208/` (metadata partition dump + `/data` key dirs, SHA256SUMS).
+
 ## Not yet
 
 - `/data` decryption (FBE + metadata `wrappedkey_v0`, QTI KeyMint/qseecomd in recovery).
 - pstore surviving a warm reset is still unverified. The pstore dir was empty after a clean reboot,
   as expected.
-- No fastbootd or slot switching, and no MTP.
+- Slot switching is untested (GPT write; needs owner approval). No MTP.
