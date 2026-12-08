@@ -437,6 +437,18 @@ services gone, genfscon and allow rules in the vendor cil. Regen gates 0 errors,
 service labels 0 unlabelled, sepolicy (with genfscon) pass, vendor linking 0 unresolved,
 SPL floors pass.
 
+The on-device split-policy compile also passes on the host (`secilc`, as init links it:
+ColorOS 17 plat, `mapping/202504`, system_ext, product, V2 vendor/odm). It passes both
+without and with `plat_sepolicy_genfs_202504.cil`. Init adds that file because the V2
+vendor's `genfs_labels_version.txt` is 202504; attempt 4's host compile had left it out.
+
+The new labels have readers:
+- `hal_health` reads `vendor_sysfs_battery_supply` and `vendor_sysfs_usb_supply`.
+- `vendor_hal_usb_qti` reads `vendor_sysfs_usb_c` and the supply types.
+
+`/devices/platform/soc/4e00000.ssusb/usb_data_enabled` exists on the tablet (attempt 3
+dmesg).
+
 New artefacts: `out/v2-test/super-v2.sparse.img` `b565a035…` (raw `968e5580…`; 15
 partitions byte-for-byte, 6 metadata copies), `vbmeta_b-stage1.img` `71340c24…`, and
 `init_boot_b-diag4.img` `e0f52fad…`. Attempt 4's files are kept as `super-v2-a4.*`
