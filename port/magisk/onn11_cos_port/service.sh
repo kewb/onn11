@@ -71,7 +71,15 @@ zram_lz4() {
 # - I/O scheduler bfq -> mq-deadline, read-ahead 512 -> 128 KB on the UFS LUNs. bfq costs CPU
 #   per request on fast flash, and 512 KB read-ahead wastes RAM on a 4 GB device. Background
 #   I/O stays deprioritized: init.rc sets blkio.prio.class, which mq-deadline honors.
+#
+# - uclamp latency_sensitive for top-app, foreground and systemui: the AOSP/Pixel hint that
+#   makes the scheduler prefer an idle CPU for these tasks over packing them. ColorOS gets
+#   this from OPLUS kernel UX hooks that GKI does not have. Launcher swipes: janky frames
+#   11.0/10.9% -> 9.3/9.9% (two runs each).
 late_tune() {
+  for g in top-app foreground systemui; do
+    echo 1 > /dev/cpuctl/$g/cpu.uclamp.latency_sensitive
+  done
   echo 150 > /proc/sys/vm/swappiness
   for b in /sys/block/sd?; do
     echo mq-deadline > $b/queue/scheduler
