@@ -44,6 +44,11 @@ ro.radio.noril=yes
 # cuts SF's to 10.1 ms (enough for display-hardware composition) and shortens the pipeline by
 # about 6 ms. Early and GPU-composition offsets keep the vendor -5 ms: when SF composites on the
 # Adreno 610 (launcher swipes, a sixth layer) it needs the longer budget, and SurfaceFlinger
-# switches to those offsets by itself after GPU-composed frames. Not measured before/after.
+# switches to those offsets by itself after GPU-composed frames. The early and GPU app offsets
+# default to the late app value when unset, so pin them to the vendor's effective +1 ms;
+# otherwise -4 ms carries over and lengthens the pipeline by 5 ms during swipes.
+# Seen on device: late app -4 ms applied; during an injected swipe SF used the early -5 ms.
 debug.sf.high_fps_late_sf_phase_offset_ns=1000000
 debug.sf.high_fps_late_app_phase_offset_ns=-4000000
+debug.sf.high_fps_early_app_phase_offset_ns=1000000
+debug.sf.high_fps_early_gl_app_phase_offset_ns=1000000
