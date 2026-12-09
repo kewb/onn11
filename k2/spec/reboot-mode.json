@@ -1,0 +1,48 @@
+{
+ "name": "reboot_mode",
+ "file": "reboot-mode.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {
+  "devm_reboot_mode_register": "0xf49059ac",
+  "devm_reboot_mode_unregister": "0xfae2427c",
+  "reboot_mode_register": "0xb1a6f5ba",
+  "reboot_mode_unregister": "0xa433978b"
+ },
+ "imports": {
+  "__cfi_slowpath_diag": "0x4411a445",
+  "__devres_alloc_node": "0x8bf931e9",
+  "__list_add_valid": "0x68f31cbd",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "devm_kfree": "0x53cc1237",
+  "devm_kmalloc": "0x8dbcad91",
+  "devres_add": "0xee792c9c",
+  "devres_free": "0xe93e49c3",
+  "devres_release": "0x42b30b1d",
+  "kfree_const": "0xf474fdcb",
+  "kstrdup_const": "0x365e7911",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "register_reboot_notifier": "0x3517383e",
+  "strcmp": "0xe2d5255a",
+  "strlen": "0x98cf60b3",
+  "strncmp": "0x5a921311",
+  "strnstr": "0xc310b981",
+  "strreplace": "0x7410aba2",
+  "unregister_reboot_notifier": "0xac1a55be"
+ },
+ "defined": [
+  "devm_reboot_mode_match",
+  "devm_reboot_mode_register",
+  "devm_reboot_mode_release",
+  "devm_reboot_mode_unregister",
+  "reboot_mode_notify",
+  "reboot_mode_register",
+  "reboot_mode_unregister"
+ ]
+}

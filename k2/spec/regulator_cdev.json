@@ -1,0 +1,35 @@
+{
+ "name": "regulator_cdev",
+ "file": "regulator_cdev.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "devm_kmalloc": "0x8dbcad91",
+  "devm_regulator_get": "0x4adae8ee",
+  "of_property_count_elems_of_size": "0x1ff61c30",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "regulator_disable": "0x4eec1779",
+  "regulator_enable": "0x0a27d944",
+  "regulator_set_voltage": "0x3095dd01",
+  "strscpy": "0xdd64e639",
+  "thermal_of_cooling_device_register": "0xcf94cd42"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "reg_cdev_probe",
+  "reg_get_cur_state",
+  "reg_get_max_state",
+  "reg_set_cur_state"
+ ]
+}

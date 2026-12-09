@@ -1,0 +1,34 @@
+{
+ "name": "qti_userspace_cdev",
+ "file": "qti_userspace_cdev.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_dev_info": "0x6aefebc3",
+  "devm_kmalloc": "0x8dbcad91",
+  "of_get_next_available_child": "0x31a7e68c",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "strscpy": "0xdd64e639",
+  "thermal_cooling_device_unregister": "0xbe4a6e97",
+  "thermal_of_cooling_device_register": "0xcf94cd42"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "userspace_device_probe",
+  "userspace_device_remove",
+  "userspace_get_cur_state",
+  "userspace_get_max_state",
+  "userspace_set_cur_state"
+ ]
+}

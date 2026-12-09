@@ -1,0 +1,38 @@
+{
+ "name": "qfprom_sys",
+ "file": "qfprom-sys.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,qfprom-sys",
+  "of:N*T*Cqcom,qfprom-sysC*"
+ ],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "devm_kmalloc": "0x8dbcad91",
+  "kfree": "0x037a0cba",
+  "memcpy": "0x4829a47e",
+  "nvmem_cell_get": "0x2c7aca28",
+  "nvmem_cell_put": "0x85540ebc",
+  "nvmem_cell_read": "0x99f018c4",
+  "of_property_read_string_helper": "0xb97233e8",
+  "platform_driver_unregister": "0xb68b66dd",
+  "sysfs_create_bin_file": "0x88940688",
+  "sysfs_remove_bin_file": "0xce2501e7"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "qfprom_sys_cell_read",
+  "qfprom_sys_probe",
+  "qfprom_sys_remove"
+ ]
+}

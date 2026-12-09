@@ -1,0 +1,42 @@
+{
+ "name": "crypto_qti_tz",
+ "file": "crypto-qti-tz.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "qcom-scm"
+ ],
+ "softdeps": [],
+ "exports": {
+  "crypto_qti_derive_raw_secret_platform": "0xfb12b622",
+  "crypto_qti_invalidate_key": "0x9539e982",
+  "crypto_qti_program_key": "0xf2601aa3"
+ },
+ "imports": {
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_printk": "0x92997ed8",
+  "memcpy": "0x4829a47e",
+  "memset": "0xdcb764ad",
+  "of_find_node_opts_by_path": "0x160c9308",
+  "of_property_read_string": "0x87326190",
+  "qcom_scm_clear_ice_key": "0xb6e7c224",
+  "qcom_scm_config_set_ice_key": "0x48df548b",
+  "qcom_scm_derive_raw_secret": "0x9c4f4292",
+  "qtee_shmbridge_allocate_shm": "0x79123a12",
+  "qtee_shmbridge_flush_shm_buf": "0x75369b91",
+  "qtee_shmbridge_free_shm": "0x0b87d78b",
+  "qtee_shmbridge_inv_shm_buf": "0x67847272",
+  "strlen": "0x98cf60b3",
+  "strnstr": "0xc310b981"
+ },
+ "defined": [
+  "crypto_qti_derive_raw_secret_platform",
+  "crypto_qti_invalidate_key",
+  "crypto_qti_program_key",
+  "is_boot_dev_type_emmc"
+ ]
+}

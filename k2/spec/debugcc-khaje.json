@@ -1,0 +1,33 @@
+{
+ "name": "debugcc_khaje",
+ "file": "debugcc-khaje.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "clk-dummy",
+  "clk-qcom"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_dev_info": "0x6aefebc3",
+  "clk_debug_measure_register": "0x3138e151",
+  "clk_debug_mux_ops": "0xa4c6e713",
+  "clk_dummy_ops": "0x213bc93f",
+  "clk_hw_get_name": "0x192ad1d2",
+  "devm_clk_get": "0xe220ecdd",
+  "devm_clk_register": "0xfad08471",
+  "devm_clk_register_debug_mux": "0x0bab53c3",
+  "map_debug_bases": "0x0fc08f2a"
+ },
+ "defined": [
+  "clk_debug_khaje_probe",
+  "init_module"
+ ]
+}

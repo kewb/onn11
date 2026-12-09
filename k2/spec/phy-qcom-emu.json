@@ -1,0 +1,46 @@
+{
+ "name": "phy_qcom_emu",
+ "file": "phy-qcom-emu.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,usb-emu-phy",
+  "of:N*T*Cqcom,usb-emu-phyC*"
+ ],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_dev_info": "0x6aefebc3",
+  "devm_ioremap": "0x31f4adef",
+  "devm_ioremap_resource": "0x30516c87",
+  "devm_kmalloc": "0x8dbcad91",
+  "log_post_read_mmio": "0x461806e7",
+  "log_post_write_mmio": "0x82bdaa44",
+  "log_read_mmio": "0x630c7ed8",
+  "log_write_mmio": "0xb03b751c",
+  "of_get_property": "0x82bb0350",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "platform_get_resource": "0x647bbfd5",
+  "platform_get_resource_byname": "0xa3fc462a",
+  "usb_add_phy_dev": "0x4c3b0929",
+  "usb_remove_phy": "0xc5d795a4",
+  "usleep_range_state": "0xc3055d20"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "qcusb_emu_phy_init",
+  "qcusb_emu_phy_probe",
+  "qcusb_emu_phy_remove",
+  "readl_relaxed",
+  "writel_relaxed"
+ ]
+}

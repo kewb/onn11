@@ -1,0 +1,29 @@
+{
+ "name": "stm_console",
+ "file": "stm_console.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "stm_core"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "register_console": "0x29e0f0d9",
+  "stm_source_register_device": "0x31fec22f",
+  "stm_source_unregister_device": "0xd3adaf7f",
+  "stm_source_write": "0xf6a67c59",
+  "unregister_console": "0x4307f7af"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "stm_console_link",
+  "stm_console_unlink",
+  "stm_console_write"
+ ]
+}

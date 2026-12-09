@@ -1,0 +1,43 @@
+{
+ "name": "stub_regulator",
+ "file": "stub-regulator.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "debug-regulator"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "devm_kmalloc": "0x8dbcad91",
+  "devm_kstrdup": "0xaa2bf0dd",
+  "devm_regulator_debug_register": "0x944d33ab",
+  "devm_regulator_register": "0xc151236f",
+  "of_get_regulator_init_data": "0x35b93fad",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "rdev_get_drvdata": "0x03300c65"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "regulator_stub_disable",
+  "regulator_stub_enable",
+  "regulator_stub_get_mode",
+  "regulator_stub_get_optimum_mode",
+  "regulator_stub_get_voltage",
+  "regulator_stub_init",
+  "regulator_stub_is_enabled",
+  "regulator_stub_list_voltage",
+  "regulator_stub_probe",
+  "regulator_stub_set_mode",
+  "regulator_stub_set_voltage"
+ ]
+}

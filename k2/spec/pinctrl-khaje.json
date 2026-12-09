@@ -1,0 +1,30 @@
+{
+ "name": "pinctrl_khaje",
+ "file": "pinctrl-khaje.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,khaje-pinctrl",
+  "of:N*T*Cqcom,khaje-pinctrlC*"
+ ],
+ "parms": [],
+ "depends": [
+  "pinctrl-msm"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "msm_pinctrl_probe": "0xa9a75d9a",
+  "msm_pinctrl_remove": "0x0e2d8736",
+  "platform_driver_unregister": "0xb68b66dd"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "khaje_pinctrl_probe",
+  "msm_pinctrl_remove"
+ ]
+}

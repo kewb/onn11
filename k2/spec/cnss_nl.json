@@ -1,0 +1,35 @@
+{
+ "name": "cnss_nl",
+ "file": "cnss_nl.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-dirty SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {
+  "cld80211_get_genl_family": "0xcd07bd79",
+  "deregister_cld_cmd_cb": "0x1a4d338d",
+  "register_cld_cmd_cb": "0x14d2e4b6"
+ },
+ "imports": {
+  "__cfi_slowpath_diag": "0x4411a445",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_printk": "0x92997ed8",
+  "genl_register_family": "0xfb04aaa3",
+  "genl_unregister_family": "0x8bb69f5e",
+  "memset": "0xdcb764ad",
+  "of_device_is_available": "0x695f563a",
+  "of_find_node_with_property": "0x99a55dda"
+ },
+ "defined": [
+  "cld80211_doit",
+  "cld80211_get_genl_family",
+  "cld80211_pre_doit",
+  "cleanup_module",
+  "deregister_cld_cmd_cb",
+  "init_module",
+  "register_cld_cmd_cb"
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "name": "msm_sharedmem",
+ "file": "msm_sharedmem.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,sharedmem-uio",
+  "of:N*T*Cqcom,sharedmem-uioC*"
+ ],
+ "parms": [],
+ "depends": [
+  "secure_buffer"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "__uio_register_device": "0xd7ec63ac",
+  "_printk": "0x92997ed8",
+  "devm_kmalloc": "0x8dbcad91",
+  "dma_alloc_attrs": "0xc9fcc6d5",
+  "hyp_assign_phys": "0x398b9914",
+  "of_find_property": "0xba82ac8f",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "platform_get_resource": "0x647bbfd5",
+  "remap_pfn_range": "0x8fecce95",
+  "uio_unregister_device": "0xfd3cfb1a"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "msm_sharedmem_probe",
+  "msm_sharedmem_remove",
+  "sharedmem_mmap"
+ ]
+}

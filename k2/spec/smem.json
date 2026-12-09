@@ -1,0 +1,57 @@
+{
+ "name": "smem",
+ "file": "smem.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,smem",
+  "of:N*T*Cqcom,smemC*"
+ ],
+ "parms": [],
+ "depends": [],
+ "softdeps": [
+  "pre: qcom_hwspinlock"
+ ],
+ "exports": {
+  "qcom_smem_alloc": "0x34b57571",
+  "qcom_smem_get": "0x5899664c",
+  "qcom_smem_get_free_space": "0x5a710273",
+  "qcom_smem_virt_to_phys": "0x9979b76e"
+ },
+ "imports": {
+  "__hwspin_lock_timeout": "0x9b789cf1",
+  "__hwspin_unlock": "0xa7bc3c0c",
+  "__kmalloc": "0xeb233a45",
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "devm_ioremap_wc": "0x63bf8485",
+  "hwspin_lock_free": "0xdc7a87d9",
+  "hwspin_lock_request_specific": "0xecddad5d",
+  "kfree": "0x037a0cba",
+  "of_address_to_resource": "0x761b06be",
+  "of_find_property": "0xba82ac8f",
+  "of_hwspin_lock_get_id": "0x8197c72f",
+  "of_parse_phandle": "0x59c4f9e1",
+  "platform_device_register_full": "0x056b2617",
+  "platform_device_unregister": "0x51c4270d",
+  "platform_driver_unregister": "0xb68b66dd"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "qcom_smem_alloc",
+  "qcom_smem_alloc_private",
+  "qcom_smem_freeze",
+  "qcom_smem_get",
+  "qcom_smem_get_free_space",
+  "qcom_smem_get_private",
+  "qcom_smem_partition_header",
+  "qcom_smem_probe",
+  "qcom_smem_remove",
+  "qcom_smem_restore",
+  "qcom_smem_virt_to_phys"
+ ]
+}

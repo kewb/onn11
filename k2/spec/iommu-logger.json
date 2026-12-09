@@ -1,0 +1,33 @@
+{
+ "name": "iommu_logger",
+ "file": "iommu-logger.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {
+  "iommu_logger_register": "0xf9d2af85",
+  "iommu_logger_unregister": "0x2fd6d843"
+ },
+ "imports": {
+  "__list_add_valid": "0x68f31cbd",
+  "__list_del_entry_valid": "0xe1537255",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "iommu_group_get": "0x5c8c0496",
+  "iommu_group_put": "0x89485687",
+  "kasprintf": "0xfb384d37",
+  "kfree": "0x037a0cba",
+  "kmalloc_caches": "0xea0fd5fe",
+  "kmem_cache_alloc_trace": "0x5239aaef",
+  "memstart_addr": "0x9688de8b",
+  "mutex_lock": "0xd5977bfb",
+  "mutex_unlock": "0xed55cabd"
+ },
+ "defined": [
+  "iommu_logger_register",
+  "iommu_logger_unregister"
+ ]
+}

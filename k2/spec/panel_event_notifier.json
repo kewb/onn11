@@ -1,0 +1,30 @@
+{
+ "name": "panel_event_notifier",
+ "file": "panel_event_notifier.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {
+  "panel_event_notification_trigger": "0x85881243",
+  "panel_event_notifier_register": "0x81f86423",
+  "panel_event_notifier_unregister": "0xa138dda0"
+ },
+ "imports": {
+  "__cfi_slowpath_diag": "0x4411a445",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_printk": "0x92997ed8",
+  "mutex_lock": "0xd5977bfb",
+  "mutex_unlock": "0xed55cabd"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "panel_event_notification_trigger",
+  "panel_event_notifier_register",
+  "panel_event_notifier_unregister"
+ ]
+}

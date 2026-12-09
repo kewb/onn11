@@ -1,0 +1,44 @@
+{
+ "name": "rpm_smd_debug",
+ "file": "rpm-smd-debug.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "rpm-smd"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__arch_copy_from_user": "0x12a4e128",
+  "__check_object_size": "0x88db9f48",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_printk": "0x92997ed8",
+  "arm64_const_caps_ready": "0x14b89635",
+  "cpu_hwcap_keys": "0xd14fef22",
+  "cpu_hwcaps": "0x77c1b75a",
+  "debugfs_create_dir": "0xeebe12e4",
+  "debugfs_create_file": "0xd2ca564a",
+  "debugfs_remove": "0x402e076a",
+  "gic_nonsecure_priorities": "0x4b0a3f52",
+  "memset": "0xdcb764ad",
+  "msm_rpm_add_kvp_data": "0x4db88ec9",
+  "msm_rpm_create_request": "0xd5f09ab0",
+  "msm_rpm_free_request": "0xbbccdff9",
+  "msm_rpm_send_request": "0xd60cf4cf",
+  "msm_rpm_wait_for_ack": "0x6eac2745",
+  "sscanf": "0xbcab6ee6",
+  "strim": "0x77bc13a0",
+  "strlen": "0x98cf60b3",
+  "strnlen": "0xa916b694"
+ },
+ "defined": [
+  "_copy_from_user",
+  "cleanup_module",
+  "init_module",
+  "rsc_ops_write"
+ ]
+}

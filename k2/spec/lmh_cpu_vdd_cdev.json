@@ -1,0 +1,43 @@
+{
+ "name": "lmh_cpu_vdd_cdev",
+ "file": "lmh_cpu_vdd_cdev.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__list_add_valid": "0x68f31cbd",
+  "__list_del_entry_valid": "0xe1537255",
+  "__of_get_address": "0x9e7064e0",
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "devm_ioremap": "0x31f4adef",
+  "devm_kmalloc": "0x8dbcad91",
+  "ida_alloc_range": "0xe7a02573",
+  "ida_free": "0xffb7c514",
+  "log_post_write_mmio": "0x82bdaa44",
+  "log_write_mmio": "0xb03b751c",
+  "mutex_lock": "0xd5977bfb",
+  "mutex_unlock": "0xed55cabd",
+  "platform_driver_unregister": "0xb68b66dd",
+  "snprintf": "0x656e4a6e",
+  "thermal_cooling_device_unregister": "0xbe4a6e97",
+  "thermal_of_cooling_device_register": "0xcf94cd42"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "lmh_cpu_vdd_get_cur_state",
+  "lmh_cpu_vdd_get_max_state",
+  "lmh_cpu_vdd_probe",
+  "lmh_cpu_vdd_remove",
+  "lmh_cpu_vdd_set_cur_state",
+  "writel_relaxed"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "name": "boe_backlight",
+ "file": "boe_backlight.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-dirty SMP preempt mod_unload modversions aarch64",
+ "license": "GPL",
+ "aliases": [
+  "i2c:boe_backlight_common"
+ ],
+ "parms": [
+  "ic_name"
+ ],
+ "depends": [],
+ "softdeps": [],
+ "exports": {
+  "boe_update_brightness": "0x39d3e5ec"
+ },
+ "imports": {
+  "__cfi_slowpath_diag": "0x4411a445",
+  "__class_create": "0x5c4cffba",
+  "__const_udelay": "0xeae3dfd6",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_printk": "0x92997ed8",
+  "class_destroy": "0x7fe2eb19",
+  "dev_driver_string": "0x273a8095",
+  "device_create": "0x4f34d4f1",
+  "device_destroy": "0x40af62cf",
+  "devm_backlight_device_register": "0x3c7941db",
+  "devm_kfree": "0x53cc1237",
+  "devm_kmalloc": "0x8dbcad91",
+  "gpio_free": "0xfe990052",
+  "gpio_request": "0x47229b5c",
+  "gpio_to_desc": "0xb01f1abd",
+  "gpiod_direction_output_raw": "0x73bca09f",
+  "gpiod_set_raw_value": "0xd4da82c0",
+  "i2c_get_adapter": "0x8406409d",
+  "i2c_put_adapter": "0x43c190e4",
+  "i2c_register_driver": "0xf2194178",
+  "i2c_smbus_read_byte_data": "0xa1d780f3",
+  "i2c_smbus_write_byte_data": "0xafc088af",
+  "i2c_transfer": "0x3dff1f08",
+  "memcpy": "0x4829a47e",
+  "memset": "0xdcb764ad",
+  "of_get_named_gpio_flags": "0xf17c4a7d",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "param_ops_string": "0x304dd2d6",
+  "snprintf": "0x656e4a6e",
+  "sscanf": "0xbcab6ee6",
+  "strlen": "0x98cf60b3",
+  "sysfs_create_group": "0x1da5bdd1",
+  "sysfs_remove_group": "0x08c05688"
+ },
+ "defined": [
+  "boe_backlight_probe",
+  "boe_backlight_remove",
+  "boe_backlight_set",
+  "boe_bl_get_brightness",
+  "boe_bl_update_status",
+  "boe_update_brightness",
+  "brightness_show",
+  "brightness_store",
+  "cleanup_module",
+  "i2c_byte_write",
+  "init_module",
+  "reg_show",
+  "reg_store"
+ ]
+}

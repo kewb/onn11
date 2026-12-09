@@ -1,0 +1,12 @@
+{
+ "seed": "tcpc_class",
+ "group": [
+  "tcpc_class",
+  "rt_pd_manager",
+  "tcpc_rt1711h",
+  "sgm41543d_charger",
+  "sgm41513_charger"
+ ],
+ "pass": true,
+ "problems": {}
+}

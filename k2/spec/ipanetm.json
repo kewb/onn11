@@ -1,0 +1,27 @@
+{
+ "name": "ipanetm",
+ "file": "ipanetm.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-dirty SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "ipam",
+  "qcom_ipc_logging"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_printk": "0x92997ed8",
+  "ipa3_ctx": "0x70ddb47c",
+  "ipa3_wwan_cleanup": "0xd17661ec",
+  "ipa3_wwan_platform_driver_register": "0xb910bdea",
+  "ipc_log_string": "0x8b83a1e8"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module"
+ ]
+}

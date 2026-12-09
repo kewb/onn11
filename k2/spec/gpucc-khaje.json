@@ -1,0 +1,42 @@
+{
+ "name": "gpucc_khaje",
+ "file": "gpucc-khaje.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,khaje-gpucc",
+  "of:N*T*Cqcom,khaje-gpuccC*"
+ ],
+ "parms": [],
+ "depends": [
+  "clk-qcom"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_dev_info": "0x6aefebc3",
+  "clk_alpha_pll_lucid_ops": "0x593d7c60",
+  "clk_alpha_pll_postdiv_ro_ops": "0x05bb8d7e",
+  "clk_alpha_pll_regs": "0x5f907b96",
+  "clk_alpha_pll_zonda_ops": "0xe07ca082",
+  "clk_branch2_ops": "0x42aa850e",
+  "clk_rcg2_ops": "0x22e4af2d",
+  "clk_trion_pll_configure": "0x1e4e42bd",
+  "clk_zonda_pll_configure": "0x7f985eb5",
+  "platform_driver_unregister": "0xb68b66dd",
+  "qcom_cc_map": "0x44d942e1",
+  "qcom_cc_really_probe": "0x541a5353",
+  "qcom_cc_sync_state": "0x494ef5bf",
+  "regmap_update_bits_base": "0x7725a34d"
+ },
+ "defined": [
+  "cleanup_module",
+  "gpu_cc_khaje_probe",
+  "gpu_cc_khaje_sync_state",
+  "init_module"
+ ]
+}

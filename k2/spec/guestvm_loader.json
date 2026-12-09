@@ -1,0 +1,46 @@
+{
+ "name": "guestvm_loader",
+ "file": "guestvm_loader.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "qcom-scm"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__init_swait_queue_head": "0x608741b5",
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_dev_info": "0x6aefebc3",
+  "_dev_warn": "0xf4cff926",
+  "complete": "0xa6257a2f",
+  "complete_all": "0x93d6dd8c",
+  "devm_kmalloc": "0x8dbcad91",
+  "kernel_kobj": "0x38995cd2",
+  "kobj_sysfs_ops": "0x74fcfb5a",
+  "kobject_del": "0xdcd7f2d3",
+  "kobject_init_and_add": "0x8ff170bc",
+  "kobject_put": "0xfe6b276a",
+  "kstrtobool": "0x124bad4d",
+  "ktime_get": "0xb43f9365",
+  "of_property_read_string": "0x87326190",
+  "platform_driver_unregister": "0xb68b66dd",
+  "qcom_scm_pas_shutdown": "0xfc52abc7",
+  "strscpy": "0xdd64e639",
+  "sysfs_create_group": "0x1da5bdd1"
+ },
+ "defined": [
+  "cleanup_module",
+  "guestvm_loader_nb_handler",
+  "guestvm_loader_probe",
+  "guestvm_loader_remove",
+  "guestvm_loader_start",
+  "init_module"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "name": "refgen",
+ "file": "refgen.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "debug-regulator",
+  "proxy-consumer"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "devm_ioremap_resource": "0x30516c87",
+  "devm_kmalloc": "0x8dbcad91",
+  "devm_regulator_debug_register": "0x944d33ab",
+  "devm_regulator_proxy_consumer_register": "0xe29f2c6a",
+  "devm_regulator_register": "0xc151236f",
+  "log_post_read_mmio": "0x461806e7",
+  "log_post_write_mmio": "0x82bdaa44",
+  "log_read_mmio": "0x630c7ed8",
+  "log_write_mmio": "0xb03b751c",
+  "of_device_get_match_data": "0x14d7a873",
+  "of_get_property": "0x82bb0350",
+  "of_get_regulator_init_data": "0x35b93fad",
+  "platform_driver_unregister": "0xb68b66dd",
+  "platform_get_resource": "0x647bbfd5",
+  "rdev_get_drvdata": "0x03300c65",
+  "regulator_proxy_consumer_sync_state": "0x02e60c55"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "readl_relaxed",
+  "refgen_disable",
+  "refgen_enable",
+  "refgen_is_enabled",
+  "refgen_kona_disable",
+  "refgen_kona_enable",
+  "refgen_kona_is_enabled",
+  "refgen_probe",
+  "regulator_proxy_consumer_sync_state",
+  "writel_relaxed"
+ ]
+}

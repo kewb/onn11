@@ -1,0 +1,3 @@
+ccflags-y += -I$(src)/inc -Wno-unused-variable -Wno-unused-function
+obj-m := awinic_sar.o
+awinic_sar-objs := comm/aw_sar_comm_interface.o aw_sar.o aw963xx/aw963xx.o

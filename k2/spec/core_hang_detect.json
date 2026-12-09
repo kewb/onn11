@@ -1,0 +1,60 @@
+{
+ "name": "core_hang_detect",
+ "file": "core_hang_detect.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [
+  "enable"
+ ],
+ "depends": [
+  "qcom-scm"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__cfi_slowpath_diag": "0x4411a445",
+  "__cpu_possible_mask": "0xde7ece30",
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_printk": "0x92997ed8",
+  "cpu_subsys": "0x45a707a2",
+  "cpu_topology": "0x7281ec27",
+  "cpumask_next": "0x3de09123",
+  "devm_kmalloc": "0x8dbcad91",
+  "kobject_del": "0xdcd7f2d3",
+  "kobject_init_and_add": "0x8ff170bc",
+  "kobject_put": "0xfe6b276a",
+  "kstrtobool": "0x124bad4d",
+  "kstrtouint": "0x3b6c41ea",
+  "nr_cpu_ids": "0x017de3d5",
+  "of_count_phandle_with_args": "0xbce318c2",
+  "of_cpu_node_to_id": "0xc32add36",
+  "of_get_property": "0x82bb0350",
+  "of_parse_phandle_with_fixed_args": "0x89104b27",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "param_ops_int": "0x65cafe5c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "qcom_scm_io_readl": "0x4e2e74c1",
+  "qcom_scm_io_writel": "0x1de67f9b",
+  "scnprintf": "0x96848186",
+  "sysfs_create_group": "0x1da5bdd1",
+  "sysfs_remove_group": "0x08c05688"
+ },
+ "defined": [
+  "attr_show",
+  "attr_store",
+  "cleanup_module",
+  "init_module",
+  "msm_hang_detect_probe",
+  "msm_hang_detect_remove",
+  "show_enable",
+  "show_pmu_event_sel",
+  "show_threshold",
+  "store_enable",
+  "store_pmu_event_sel",
+  "store_threshold"
+ ]
+}

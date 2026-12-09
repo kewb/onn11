@@ -1,0 +1,52 @@
+{
+ "name": "icc_debug",
+ "file": "icc-debug.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {
+  "qcom_icc_debug_register": "0xb3bd3023",
+  "qcom_icc_debug_unregister": "0xd8b309ab"
+ },
+ "imports": {
+  "__list_add_valid": "0x68f31cbd",
+  "__list_del_entry_valid": "0xe1537255",
+  "__tracepoint_suspend_resume": "0xfede9222",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_printk": "0x92997ed8",
+  "debugfs_attr_read": "0x5842a8f5",
+  "debugfs_attr_write": "0x5a7a30af",
+  "debugfs_create_file_unsafe": "0xeb7772d0",
+  "debugfs_lookup": "0xde909ad0",
+  "debugfs_remove": "0x402e076a",
+  "kfree": "0x037a0cba",
+  "kmalloc_caches": "0xea0fd5fe",
+  "kmem_cache_alloc_trace": "0x5239aaef",
+  "mutex_lock": "0xd5977bfb",
+  "mutex_unlock": "0xed55cabd",
+  "no_llseek": "0x528c8b55",
+  "simple_attr_open": "0x7c8e2db2",
+  "simple_attr_release": "0xf289dbc4",
+  "strcmp": "0xe2d5255a",
+  "tracepoint_probe_register": "0x95e102ab",
+  "tracepoint_probe_unregister": "0xdbeeece6"
+ },
+ "defined": [
+  "cleanup_module",
+  "debugfs_attr_read",
+  "debugfs_attr_write",
+  "icc_debug_suspend_fops_open",
+  "icc_debug_suspend_get",
+  "icc_debug_suspend_set",
+  "icc_debug_suspend_trace_probe",
+  "init_module",
+  "no_llseek",
+  "qcom_icc_debug_register",
+  "qcom_icc_debug_unregister",
+  "simple_attr_release"
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "name": "clk_dummy",
+ "file": "clk-dummy.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,dummycc",
+  "of:N*T*Cqcom,dummyccC*"
+ ],
+ "parms": [],
+ "depends": [
+  "clk-qcom"
+ ],
+ "softdeps": [],
+ "exports": {
+  "clk_dummy_ops": "0x213bc93f"
+ },
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_info": "0x6aefebc3",
+  "_printk": "0x92997ed8",
+  "clk_debug_measure_add": "0x338aa935",
+  "devm_clk_register": "0xfad08471",
+  "devm_kmalloc": "0x8dbcad91",
+  "devm_reset_controller_register": "0xd80c5d08",
+  "of_clk_add_provider": "0x77e07944",
+  "of_clk_del_provider": "0x32fa370b",
+  "of_clk_src_simple_get": "0xbcadf430",
+  "of_property_read_string": "0x87326190",
+  "platform_driver_unregister": "0xb68b66dd"
+ },
+ "defined": [
+  "cleanup_module",
+  "clk_debug_measure_add",
+  "dummy_clk_probe",
+  "dummy_clk_recalc_rate",
+  "dummy_clk_remove",
+  "dummy_clk_round_rate",
+  "dummy_clk_set_rate",
+  "dummy_reset_assert",
+  "dummy_reset_deassert",
+  "init_module",
+  "of_clk_src_simple_get"
+ ]
+}

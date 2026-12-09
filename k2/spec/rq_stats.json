@@ -1,0 +1,38 @@
+{
+ "name": "rq_stats",
+ "file": "rq_stats.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__msecs_to_jiffies": "0x7f02188f",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__tracepoint_android_vh_jiffies_update": "0x5415675e",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "alloc_workqueue": "0x49cd25ed",
+  "get_cpu_device": "0x6907e8da",
+  "jiffies": "0x15ba50a6",
+  "kobject_create_and_add": "0xe2f2ac01",
+  "kobject_put": "0xfe6b276a",
+  "kobject_uevent": "0x9003ee04",
+  "kstrtouint": "0x3b6c41ea",
+  "ktime_get": "0xb43f9365",
+  "queue_work_on": "0x732ac580",
+  "scnprintf": "0x96848186",
+  "sysfs_create_group": "0x1da5bdd1",
+  "sysfs_notify": "0x9304c8a2",
+  "tracepoint_probe_register": "0x95e102ab"
+ },
+ "defined": [
+  "def_work_fn",
+  "init_module",
+  "show_def_timer_ms",
+  "store_def_timer_ms",
+  "wakeup_user"
+ ]
+}

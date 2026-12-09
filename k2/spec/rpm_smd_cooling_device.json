@@ -1,0 +1,41 @@
+{
+ "name": "rpm_smd_cooling_device",
+ "file": "rpm_smd_cooling_device.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "rpm-smd"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_printk": "0x92997ed8",
+  "devm_kmalloc": "0x8dbcad91",
+  "msm_rpm_add_kvp_data": "0x4db88ec9",
+  "msm_rpm_create_request": "0xd5f09ab0",
+  "msm_rpm_free_request": "0xbbccdff9",
+  "msm_rpm_send_request": "0xd60cf4cf",
+  "msm_rpm_wait_for_ack": "0x6eac2745",
+  "platform_driver_unregister": "0xb68b66dd",
+  "strscpy": "0xdd64e639",
+  "thermal_cooling_device_unregister": "0xbe4a6e97",
+  "thermal_of_cooling_device_register": "0xcf94cd42"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "rpm_smd_cdev_probe",
+  "rpm_smd_cdev_remove",
+  "rpm_smd_get_cur_state",
+  "rpm_smd_get_max_state",
+  "rpm_smd_send_request_to_rpm",
+  "rpm_smd_set_cur_state"
+ ]
+}

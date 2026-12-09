@@ -1,0 +1,41 @@
+{
+ "name": "regmap_spmi",
+ "file": "regmap-spmi.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {
+  "__devm_regmap_init_spmi_base": "0x84c893c2",
+  "__devm_regmap_init_spmi_ext": "0x58c7d11a",
+  "__regmap_init_spmi_base": "0x3dea3843",
+  "__regmap_init_spmi_ext": "0x1cb8596c"
+ },
+ "imports": {
+  "__devm_regmap_init": "0x3289931e",
+  "__regmap_init": "0x9e688ddc",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "spmi_ext_register_read": "0x9e2bdf0b",
+  "spmi_ext_register_readl": "0xff6959f9",
+  "spmi_ext_register_write": "0xbef06ef0",
+  "spmi_ext_register_writel": "0x5c10d497",
+  "spmi_register_read": "0xd2218129",
+  "spmi_register_write": "0x18634676",
+  "spmi_register_zero_write": "0x857e68f9"
+ },
+ "defined": [
+  "__devm_regmap_init_spmi_base",
+  "__devm_regmap_init_spmi_ext",
+  "__regmap_init_spmi_base",
+  "__regmap_init_spmi_ext",
+  "regmap_spmi_base_gather_write",
+  "regmap_spmi_base_read",
+  "regmap_spmi_base_write",
+  "regmap_spmi_ext_gather_write",
+  "regmap_spmi_ext_read",
+  "regmap_spmi_ext_write"
+ ]
+}

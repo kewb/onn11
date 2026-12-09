@@ -1,0 +1,44 @@
+{
+ "name": "coresight_dummy",
+ "file": "coresight-dummy.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "coresight"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__pm_runtime_disable": "0xdad7de90",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_info": "0x6aefebc3",
+  "coresight_alloc_device_name": "0x164d3ef5",
+  "coresight_disable": "0x5b3a7456",
+  "coresight_get_platform_data": "0x05a4f2dc",
+  "coresight_register": "0xe46a69e7",
+  "coresight_unregister": "0xca26a1d1",
+  "devm_kmalloc": "0x8dbcad91",
+  "of_find_property": "0xba82ac8f",
+  "platform_driver_unregister": "0xb68b66dd",
+  "pm_runtime_enable": "0x9a6993d1"
+ },
+ "defined": [
+  "cleanup_module",
+  "dummy_exit",
+  "dummy_init",
+  "dummy_probe",
+  "dummy_remove",
+  "dummy_sink_disable",
+  "dummy_sink_enable",
+  "dummy_source_disable",
+  "dummy_source_enable",
+  "dummy_source_freeze",
+  "dummy_trace_id",
+  "init_module"
+ ]
+}

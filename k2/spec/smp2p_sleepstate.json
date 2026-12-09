@@ -1,0 +1,35 @@
+{
+ "name": "smp2p_sleepstate",
+ "file": "smp2p_sleepstate.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_printk": "0x92997ed8",
+  "devm_kmalloc": "0x8dbcad91",
+  "devm_request_threaded_irq": "0x694339ce",
+  "of_irq_get_byname": "0x497ddc24",
+  "pm_wakeup_ws_event": "0xfd257921",
+  "qcom_smem_state_get": "0x50d67d4c",
+  "qcom_smem_state_update_bits": "0xf730fb4a",
+  "register_pm_notifier": "0x9cc4f70a",
+  "unregister_pm_notifier": "0x7681946c",
+  "wakeup_source_register": "0x51bd64fa",
+  "wakeup_source_unregister": "0x2baef3ed"
+ },
+ "defined": [
+  "init_module",
+  "sleepstate_pm_notifier",
+  "smp2p_sleepstate_handler",
+  "smp2p_sleepstate_probe"
+ ]
+}

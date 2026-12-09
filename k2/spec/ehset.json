@@ -1,0 +1,36 @@
+{
+ "name": "ehset",
+ "file": "ehset.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "usb:v1A0Ap0101d*dc*dsc*dp*ic*isc*ip*in*",
+  "usb:v1A0Ap0102d*dc*dsc*dp*ic*isc*ip*in*",
+  "usb:v1A0Ap0103d*dc*dsc*dp*ic*isc*ip*in*",
+  "usb:v1A0Ap0104d*dc*dsc*dp*ic*isc*ip*in*",
+  "usb:v1A0Ap0106d*dc*dsc*dp*ic*isc*ip*in*",
+  "usb:v1A0Ap0107d*dc*dsc*dp*ic*isc*ip*in*",
+  "usb:v1A0Ap0108d*dc*dsc*dp*ic*isc*ip*in*"
+ ],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "msleep": "0xf9a482f9",
+  "usb_control_msg_recv": "0x57fb9b84",
+  "usb_control_msg_send": "0x25db13a9",
+  "usb_deregister": "0x992ccc03",
+  "usb_register_driver": "0xfebd8090"
+ },
+ "defined": [
+  "cleanup_module",
+  "ehset_disconnect",
+  "ehset_probe",
+  "init_module"
+ ]
+}

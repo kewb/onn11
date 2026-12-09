@@ -1,0 +1,108 @@
+diff --git a/drivers/soc/qcom/fsa4480-i2c.c b/drivers/soc/qcom/fsa4480-i2c.c
+index 2690001c4..fc8f8f9bd 100644
+--- a/drivers/soc/qcom/fsa4480-i2c.c
++++ b/drivers/soc/qcom/fsa4480-i2c.c
+@@ -14,6 +14,10 @@
+ #include <linux/soc/qcom/fsa4480-i2c.h>
+ #include <linux/iio/consumer.h>
+ #include <linux/qti-regmap-debugfs.h>
++#include <linux/delay.h>
++#include <linux/gpio.h>
++#include <linux/of_gpio.h>
++#include <linux/pinctrl/consumer.h>
+ 
+ #define FSA4480_I2C_NAME	"fsa4480-driver"
+ 
+@@ -42,8 +46,13 @@ struct fsa4480_priv {
+ 	struct blocking_notifier_head fsa4480_notifier;
+ 	struct mutex notification_lock;
+ 	u32 use_powersupply;
++	struct pinctrl *fsa4480_pinctrl;
++	struct pinctrl_state *pinctrl_state_active;
++	struct pinctrl_state *pinctrl_state_suspend;
+ };
+ 
++static struct fsa4480_priv *fsa_priv_g;
++
+ struct fsa4480_reg_val {
+ 	u16 reg;
+ 	u8 val;
+@@ -68,6 +77,43 @@ static const struct fsa4480_reg_val fsa_reg_i2c_defaults[] = {
+ 	{FSA4480_SWITCH_SETTINGS, 0x98},
+ };
+ 
++/* onn.: route the USB-C SBU/DP-DN lines between USB data and analog audio */
++void set_usb_audio_sel_pin(int enable)
++{
++	unsigned int val = 0;
++	int ret;
++
++	if (enable == 0) {
++		dev_err(fsa_priv_g->dev, "%s:  audio switch to usb dn dr \n", __func__);
++		regmap_write(fsa_priv_g->regmap, FSA4480_SWITCH_CONTROL, 0x18);
++		usleep_range(50, 55);
++		regmap_write(fsa_priv_g->regmap, FSA4480_SWITCH_SETTINGS, 0x98);
++		usleep_range(50, 55);
++		ret = pinctrl_select_state(fsa_priv_g->fsa4480_pinctrl,
++					   fsa_priv_g->pinctrl_state_suspend);
++		if (ret)
++			pr_err("select fsa4480_pinctrl gpio_state_suspend failedt\n");
++	} else if (enable == 1) {
++		regmap_write(fsa_priv_g->regmap, FSA4480_SWITCH_CONTROL, 0x00);
++		usleep_range(50, 55);
++		regmap_write(fsa_priv_g->regmap, FSA4480_SWITCH_SETTINGS, 0x9F);
++		usleep_range(50, 55);
++		regmap_write(fsa_priv_g->regmap, 0x12, 0x0D);
++		usleep_range(50, 55);
++		regmap_read(fsa_priv_g->regmap, 0x12, &val);
++		dev_err(fsa_priv_g->dev, "%s:  0x12  regmap = %d \n", __func__, val);
++		val = 0;
++		regmap_read(fsa_priv_g->regmap, 0x17, &val);
++		dev_err(fsa_priv_g->dev, "%s:  0x17 regmap = %d\n", __func__, val);
++		usleep_range(50, 55);
++		ret = pinctrl_select_state(fsa_priv_g->fsa4480_pinctrl,
++					   fsa_priv_g->pinctrl_state_active);
++		if (ret)
++			pr_err("select fsa4480_pinctrl gpio_state_active failedt\n");
++	}
++}
++EXPORT_SYMBOL(set_usb_audio_sel_pin);
++
+ static void fsa4480_usbc_update_settings(struct fsa4480_priv *fsa_priv,
+ 		u32 switch_control, u32 switch_enable)
+ {
+@@ -540,11 +586,34 @@ static int fsa4480_probe(struct i2c_client *i2c,
+ 
+ 	mutex_init(&fsa_priv->notification_lock);
+ 	i2c_set_clientdata(i2c, fsa_priv);
++	fsa_priv_g = fsa_priv;
+ 
+ 	INIT_WORK(&fsa_priv->usbc_analog_work,
+ 		  fsa4480_usbc_analog_work_fn);
+ 
++	fsa_priv->fsa4480_pinctrl = devm_pinctrl_get(fsa_priv->dev);
++	if (IS_ERR_OR_NULL(fsa_priv->fsa4480_pinctrl)) {
++		pr_err("Device does not use pinctrl\n");
++		goto no_pinctrl;
++	}
++	fsa_priv->pinctrl_state_active =
++		pinctrl_lookup_state(fsa_priv->fsa4480_pinctrl, "fsa4480_int_active");
++	if (IS_ERR_OR_NULL(fsa_priv->pinctrl_state_active)) {
++		pr_err("Device does not use pinctrl gpio_state_active\n");
++		goto no_pinctrl;
++	}
++	fsa_priv->pinctrl_state_suspend =
++		pinctrl_lookup_state(fsa_priv->fsa4480_pinctrl, "fsa4480_int_suspend");
++	if (IS_ERR_OR_NULL(fsa_priv->pinctrl_state_suspend)) {
++		pr_err("Device does not use pinctrl gpio_state_suspend\n");
++		goto no_pinctrl;
++	}
++	goto pinctrl_done;
++no_pinctrl:
++	fsa_priv->fsa4480_pinctrl = NULL;
++pinctrl_done:
+ 	BLOCKING_INIT_NOTIFIER_HEAD(&fsa_priv->fsa4480_notifier);
++	set_usb_audio_sel_pin(0);
+ 
+ 	return 0;
+ 

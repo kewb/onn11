@@ -1,0 +1,59 @@
+{
+ "name": "leds_qti_tri_led",
+ "file": "leds-qti-tri-led.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "pwm-qti-lpg"
+ ],
+ "softdeps": [
+  "pre: pwm-qti-lpg"
+ ],
+ "exports": {},
+ "imports": {
+  "__mutex_init": "0xa571f6b0",
+  "__of_get_address": "0x9e7064e0",
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "cancel_work_sync": "0xd969d6f4",
+  "dev_get_regmap": "0xeed7d9a5",
+  "devm_kmalloc": "0x8dbcad91",
+  "devm_led_classdev_register_ext": "0x69a8d917",
+  "devm_nvmem_device_get": "0x91113400",
+  "devm_of_pwm_get": "0x8c6c580e",
+  "kstrtobool": "0x124bad4d",
+  "mutex_lock": "0xd5977bfb",
+  "mutex_unlock": "0xed55cabd",
+  "nvmem_device_write": "0x3866e217",
+  "of_find_property": "0xba82ac8f",
+  "of_get_next_available_child": "0x31a7e68c",
+  "of_get_property": "0x82bb0350",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "pwm_apply_state": "0x42c24f2f",
+  "qpnp_lpg_pwm_get_output_types_supported": "0x0b3cfa59",
+  "qpnp_lpg_pwm_set_output_type": "0x2af74596",
+  "regmap_read": "0xd58b01d7",
+  "regmap_update_bits_base": "0x7725a34d",
+  "scnprintf": "0x96848186",
+  "sysfs_create_files": "0xefcb91eb",
+  "sysfs_remove_files": "0x32805c25"
+ },
+ "defined": [
+  "breath_show",
+  "breath_store",
+  "cleanup_module",
+  "init_module",
+  "qpnp_tri_led_get_brightness",
+  "qpnp_tri_led_probe",
+  "qpnp_tri_led_remove",
+  "qpnp_tri_led_set",
+  "qpnp_tri_led_set_blink",
+  "qpnp_tri_led_set_brightness"
+ ]
+}

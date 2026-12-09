@@ -1,0 +1,41 @@
+{
+ "name": "qcom_soc_wdt",
+ "file": "qcom_soc_wdt.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "qcom_wdt_core"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "devm_ioremap_resource": "0x30516c87",
+  "devm_kmalloc": "0x8dbcad91",
+  "platform_driver_unregister": "0xb68b66dd",
+  "platform_get_resource_byname": "0xa3fc462a",
+  "qcom_wdt_pet_resume": "0xa2cc40c1",
+  "qcom_wdt_pet_suspend": "0x07eb1161",
+  "qcom_wdt_register": "0x6a376d11",
+  "qcom_wdt_remove": "0x381ef1f4"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "qcom_soc_disable_wdt",
+  "qcom_soc_enable_wdt",
+  "qcom_soc_reset_wdt",
+  "qcom_soc_set_wdt_bark",
+  "qcom_soc_set_wdt_bite",
+  "qcom_soc_show_wdt_status",
+  "qcom_soc_wdt_probe",
+  "qcom_wdt_pet_resume",
+  "qcom_wdt_pet_suspend",
+  "qcom_wdt_remove"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "name": "phy_xgene",
+ "file": "phy-xgene.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Capm,xgene-phy",
+  "of:N*T*Capm,xgene-phyC*"
+ ],
+ "parms": [
+  "preA3Chip"
+ ],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__devm_of_phy_provider_register": "0xd251af97",
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_printk": "0x92997ed8",
+  "clk_disable": "0xb6e6d99d",
+  "clk_enable": "0x815588a6",
+  "clk_get": "0x1140fc73",
+  "clk_prepare": "0x7c9a7371",
+  "clk_unprepare": "0xb077e70a",
+  "devm_kmalloc": "0x8dbcad91",
+  "devm_phy_create": "0x4976235b",
+  "devm_platform_ioremap_resource": "0x25a0672a",
+  "jiffies": "0x15ba50a6",
+  "log_post_read_mmio": "0x461806e7",
+  "log_post_write_mmio": "0x82bdaa44",
+  "log_read_mmio": "0x630c7ed8",
+  "log_write_mmio": "0xb03b751c",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "param_ops_int": "0x65cafe5c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "usleep_range_state": "0xc3055d20"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "readl",
+  "sds_rd",
+  "sds_wr",
+  "writel",
+  "xgene_phy_hw_init",
+  "xgene_phy_probe",
+  "xgene_phy_xlate"
+ ]
+}

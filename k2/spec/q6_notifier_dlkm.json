@@ -1,0 +1,82 @@
+{
+ "name": "q6_notifier_dlkm",
+ "file": "q6_notifier_dlkm.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-dirty SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,adsp-notify",
+  "of:N*T*Cqcom,adsp-notifyC*"
+ ],
+ "parms": [],
+ "depends": [
+  "q6_pdr_dlkm",
+  "rproc_qcom_common"
+ ],
+ "softdeps": [
+  "pre: qcom_q6v5_pas"
+ ],
+ "exports": {
+  "audio_notifier_deregister": "0xc5656b4d",
+  "audio_notifier_probe_status": "0x4717c148",
+  "audio_notifier_register": "0xa7fe7810",
+  "audio_ssr_deregister": "0x630fbd5c",
+  "audio_ssr_register": "0xf6f6cd82"
+ },
+ "imports": {
+  "___ratelimit": "0x1d24c881",
+  "__cfi_slowpath_diag": "0x4411a445",
+  "__cpu_online_mask": "0xac594e02",
+  "__list_add_valid": "0x68f31cbd",
+  "__list_del_entry_valid": "0xe1537255",
+  "__mutex_init": "0xa571f6b0",
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__traceiter_rproc_qcom_event": "0x1b792262",
+  "__tracepoint_rproc_qcom_event": "0x96e7c744",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_dev_info": "0x6aefebc3",
+  "_printk": "0x92997ed8",
+  "audio_pdr_service_deregister": "0x386bf0da",
+  "audio_pdr_service_register": "0xe4555ceb",
+  "cpu_number": "0x7a2af7b4",
+  "devm_kmalloc": "0x8dbcad91",
+  "kfree": "0x037a0cba",
+  "kmalloc_caches": "0xea0fd5fe",
+  "kmem_cache_alloc_trace": "0x5239aaef",
+  "mutex_lock": "0xd5977bfb",
+  "mutex_unlock": "0xed55cabd",
+  "of_find_property": "0xba82ac8f",
+  "platform_driver_unregister": "0xb68b66dd",
+  "preempt_schedule_notrace": "0xf70e4a4d",
+  "qcom_register_ssr_notifier": "0x0fa538df",
+  "qcom_unregister_ssr_notifier": "0xd6cc0cc0",
+  "rproc_get_by_phandle": "0xf668cd44",
+  "srcu_init_notifier_head": "0xa02d239a",
+  "srcu_notifier_call_chain": "0xce9884d7",
+  "srcu_notifier_chain_register": "0x4c1feec0",
+  "srcu_notifier_chain_unregister": "0x75dd14d2",
+  "strcmp": "0xe2d5255a",
+  "strlcpy": "0x5792f848"
+ },
+ "defined": [
+  "audio_notifier_convert_opcode",
+  "audio_notifier_deregister",
+  "audio_notifier_pdr_adsp_cb",
+  "audio_notifier_pdr_mdsp_root_cb",
+  "audio_notifier_probe_status",
+  "audio_notifier_reg_client",
+  "audio_notifier_register",
+  "audio_notifier_service_cb",
+  "audio_notifier_ssr_adsp_cb",
+  "audio_notifier_ssr_cc_cb",
+  "audio_notifier_ssr_modem_cb",
+  "audio_notify_probe",
+  "audio_notify_remove",
+  "audio_ssr_deregister",
+  "audio_ssr_register",
+  "cleanup_module",
+  "init_module"
+ ]
+}

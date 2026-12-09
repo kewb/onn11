@@ -1,0 +1,59 @@
+{
+ "name": "phy_qcom_ufs_qmp_v4_khaje",
+ "file": "phy-qcom-ufs-qmp-v4-khaje.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,ufs-phy-qmp-v4-khaje",
+  "of:N*T*Cqcom,ufs-phy-qmp-v4-khajeC*"
+ ],
+ "parms": [],
+ "depends": [
+  "phy-qcom-ufs"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "devm_kmalloc": "0x8dbcad91",
+  "get_ufs_qcom_phy": "0x334c753d",
+  "ktime_get": "0xb43f9365",
+  "log_post_read_mmio": "0x461806e7",
+  "log_post_write_mmio": "0x82bdaa44",
+  "log_read_mmio": "0x630c7ed8",
+  "log_write_mmio": "0xb03b751c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "strscpy": "0xdd64e639",
+  "ufs_qcom_phy_dump_regs": "0xc59fbfb4",
+  "ufs_qcom_phy_generic_probe": "0x8e377e75",
+  "ufs_qcom_phy_init_clks": "0x560c6df8",
+  "ufs_qcom_phy_init_vregulators": "0x6b8b67e8",
+  "ufs_qcom_phy_power_off": "0x38e22232",
+  "ufs_qcom_phy_power_on": "0x6c08323b",
+  "ufs_qcom_phy_write_tbl": "0x84a288bf",
+  "usleep_range_state": "0xc3055d20"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "readl",
+  "readl_relaxed",
+  "ufs_qcom_phy_power_off",
+  "ufs_qcom_phy_power_on",
+  "ufs_qcom_phy_qmp_v4_ctrl_rx_linecfg",
+  "ufs_qcom_phy_qmp_v4_dbg_register_dump",
+  "ufs_qcom_phy_qmp_v4_exit",
+  "ufs_qcom_phy_qmp_v4_init",
+  "ufs_qcom_phy_qmp_v4_is_pcs_ready",
+  "ufs_qcom_phy_qmp_v4_phy_calibrate",
+  "ufs_qcom_phy_qmp_v4_power_control",
+  "ufs_qcom_phy_qmp_v4_probe",
+  "ufs_qcom_phy_qmp_v4_set_mode",
+  "ufs_qcom_phy_qmp_v4_set_tx_lane_enable",
+  "ufs_qcom_phy_qmp_v4_start_serdes",
+  "writel_relaxed"
+ ]
+}

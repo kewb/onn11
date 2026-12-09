@@ -1,0 +1,53 @@
+{
+ "name": "mdt_loader",
+ "file": "mdt_loader.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "qcom-scm"
+ ],
+ "softdeps": [],
+ "exports": {
+  "qcom_mdt_free_metadata": "0xa1793cd7",
+  "qcom_mdt_get_size": "0xe8a3861c",
+  "qcom_mdt_load": "0xec6fbebd",
+  "qcom_mdt_load_no_free": "0x42472220",
+  "qcom_mdt_load_no_init": "0x3ca76873",
+  "qcom_mdt_read_metadata": "0x61ee112d"
+ },
+ "imports": {
+  "__kmalloc": "0xeb233a45",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_printk": "0x92997ed8",
+  "dma_alloc_attrs": "0xc9fcc6d5",
+  "dma_free_attrs": "0xc0b30a2e",
+  "kfree": "0x037a0cba",
+  "kstrdup": "0x2d39b0a7",
+  "memcpy": "0x4829a47e",
+  "memset": "0xdcb764ad",
+  "panic": "0xf1e046cc",
+  "qcom_get_scm_device": "0x2e272328",
+  "qcom_scm_pas_init_image": "0x37c173c5",
+  "qcom_scm_pas_mem_setup": "0x5b54903b",
+  "qcom_scm_pas_shutdown": "0xfc52abc7",
+  "qcom_scm_pas_shutdown_retry": "0xc1538ee3",
+  "release_firmware": "0xc6d09aa9",
+  "request_firmware_into_buf": "0xc25e2dc5",
+  "snprintf": "0x656e4a6e",
+  "strlen": "0x98cf60b3"
+ },
+ "defined": [
+  "__qcom_mdt_load",
+  "qcom_mdt_free_metadata",
+  "qcom_mdt_get_size",
+  "qcom_mdt_load",
+  "qcom_mdt_load_no_free",
+  "qcom_mdt_load_no_init",
+  "qcom_mdt_read_metadata"
+ ]
+}
