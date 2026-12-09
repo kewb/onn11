@@ -1,0 +1,12 @@
+{
+ "aw882xx_dlkm": "Motorola Awinic source + onn rename-flag naming (aw882xx_smartpa_<ch>, aw882xx-aif-<ch>) and aw_dev_<ch>_volume control as in stock: interface-equivalent, needs device test",
+ "awinic_sar": "Motorola Awinic SAR source, aw963xx only, stock input names; sysfs nodes match stock; no known userspace consumers (SAR registry is on the sensor DSP); needs device test",
+ "boe_backlight": "reconstructed from the stock binary: interface-equivalent, needs device test",
+ "boe_bias_driver": "reconstructed from the stock binary: interface-equivalent, needs device test",
+ "cw2218_fuel_gauge": "reconstructed from the stock binary: interface-equivalent, needs device test",
+ "focaltech_fts": "FocalTech V4.1 SPI (realme) + FT8206 test (SM-X210) + onn hooks reconstructed from the stock binary; firmware extracted from the stock .ko at build time: interface-equivalent, needs device test",
+ "msm_drm": "CLO display driver lacks the onn panel hooks stock calls (BOE bias/backlight, FocalTech notifier/ESD); swapping it loses those paths",
+ "sgm41513_charger": "reconstructed from the stock binary: interface-equivalent, needs device test",
+ "sgm41543d_charger": "reconstructed from the stock binary: interface-equivalent, needs device test",
+ "usb_otp": "reconstructed from the stock binary: interface-equivalent, needs device test"
+}

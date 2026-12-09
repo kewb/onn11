@@ -145,6 +145,7 @@ struct aw882xx {
 	unsigned char dc_flag;
 	unsigned char dbg_en_prof;	/* debug enable/disable profile function */
 	unsigned char allow_pw;		/* allow power */
+	unsigned char rename_flag;	/* onn: DT rename-flag */
 	int reset_gpio;
 	int irq_gpio;
 #ifdef CONFIG_AW_MTK_RCV_SUPPORT

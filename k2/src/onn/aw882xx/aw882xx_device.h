@@ -209,6 +209,7 @@ struct aw_volume_desc {
 	unsigned int shift;
 	int init_volume;
 	int mute_volume;
+	int ctl_volume;		/* onn: aw_dev_<ch>_volume kcontrol */
 };
 
 struct aw_voltage_desc {

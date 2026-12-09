@@ -1,0 +1,6 @@
+{
+ "focaltech_fts": {
+  "fts_data": "struct-pointer export; its only importer, msm_drm, loads the pointer and passes it to fts_notifier_callback_init without dereferencing it",
+  "fts_notifier_callback_init": "takes struct fts_ts_data *; called only from msm_drm, with the fts_data pointer above"
+ }
+}

@@ -241,6 +241,52 @@ int aw882xx_i2c_write_bits(struct aw882xx *aw882xx,
 	return 0;
 }
 
+
+static int aw882xx_volume_info(struct snd_kcontrol *kcontrol,
+	struct snd_ctl_elem_info *uinfo)
+{
+	aw_snd_soc_codec_t *codec = aw_componet_codec_ops.kcontrol_codec(kcontrol);
+	struct aw882xx *aw882xx = aw_componet_codec_ops.codec_get_drvdata(codec);
+
+	uinfo->type = SNDRV_CTL_ELEM_TYPE_INTEGER;
+	uinfo->count = 1;
+	uinfo->value.integer.min = 0;
+	uinfo->value.integer.max = aw882xx->aw_pa->volume_desc.mute_volume;
+	return 0;
+}
+
+static int aw882xx_volume_get(struct snd_kcontrol *kcontrol,
+	struct snd_ctl_elem_value *ucontrol)
+{
+	aw_snd_soc_codec_t *codec = aw_componet_codec_ops.kcontrol_codec(kcontrol);
+	struct aw882xx *aw882xx = aw_componet_codec_ops.codec_get_drvdata(codec);
+	struct aw_volume_desc *vol = &aw882xx->aw_pa->volume_desc;
+
+	ucontrol->value.integer.value[0] = vol->ctl_volume;
+	aw_dev_info(aw882xx->dev, "ucontrol->value.integer.value[0]=%d", vol->ctl_volume);
+	return 0;
+}
+
+static int aw882xx_volume_put(struct snd_kcontrol *kcontrol,
+	struct snd_ctl_elem_value *ucontrol)
+{
+	aw_snd_soc_codec_t *codec = aw_componet_codec_ops.kcontrol_codec(kcontrol);
+	struct aw882xx *aw882xx = aw_componet_codec_ops.codec_get_drvdata(codec);
+	struct aw_device *aw_dev = aw882xx->aw_pa;
+	struct aw_volume_desc *vol = &aw_dev->volume_desc;
+	int value = ucontrol->value.integer.value[0];
+
+	if (value < 0 || value > vol->mute_volume) {
+		aw_dev_err(aw882xx->dev, "volume %d out of range", value);
+		return -EINVAL;
+	}
+	aw_dev_info(aw882xx->dev, "ucontrol->value.integer.value[0]=%d", value);
+	vol->ctl_volume = value;
+	if (aw_dev->ops.aw_set_volume(aw_dev, vol->init_volume + value) < 0)
+		aw_dev_err(aw882xx->dev, "set volume failed");
+	return 0;
+}
+
 static void *aw882xx_devm_kstrdup(struct device *dev, char *buf)
 {
 	char *str = NULL;
@@ -805,7 +851,7 @@ static int aw882xx_dynamic_create_controls(struct aw882xx *aw882xx)
 	if (!kctl_name)
 		return -ENOMEM;
 
-	snprintf(kctl_name, AW_NAME_BUF_MAX, "aw_dev_%d_prof", aw882xx->index);
+	snprintf(kctl_name, AW_NAME_BUF_MAX, "aw_dev_%d_prof", aw882xx->aw_pa->channel);
 
 	aw882xx_dev_control[0].name = kctl_name;
 	aw882xx_dev_control[0].iface = SNDRV_CTL_ELEM_IFACE_MIXER;
@@ -817,7 +863,7 @@ static int aw882xx_dynamic_create_controls(struct aw882xx *aw882xx)
 	if (!kctl_name)
 		return -ENOMEM;
 
-	snprintf(kctl_name, AW_NAME_BUF_MAX, "aw_dev_%d_switch", aw882xx->index);
+	snprintf(kctl_name, AW_NAME_BUF_MAX, "aw_dev_%d_switch", aw882xx->aw_pa->channel);
 
 	aw882xx_dev_control[1].name = kctl_name;
 	aw882xx_dev_control[1].iface = SNDRV_CTL_ELEM_IFACE_MIXER;
@@ -829,7 +875,7 @@ static int aw882xx_dynamic_create_controls(struct aw882xx *aw882xx)
 	if (!kctl_name)
 		return -ENOMEM;
 
-	snprintf(kctl_name, AW_NAME_BUF_MAX, "aw_dev_%d_monitor", aw882xx->index);
+	snprintf(kctl_name, AW_NAME_BUF_MAX, "aw_dev_%d_monitor", aw882xx->aw_pa->channel);
 
 	aw882xx_dev_control[2].name = kctl_name;
 	aw882xx_dev_control[2].iface = SNDRV_CTL_ELEM_IFACE_MIXER;
@@ -869,8 +915,25 @@ static int aw882xx_dynamic_create_controls(struct aw882xx *aw882xx)
 	aw_componet_codec_ops.add_codec_controls(aw882xx->codec,
 						aw882xx_dev_control, 5);
 #else
-	aw_componet_codec_ops.add_codec_controls(aw882xx->codec,
+	{
+		/* onn: aw_dev_<ch>_volume */
+		struct snd_kcontrol_new *vol_ctl;
+
+		vol_ctl = devm_kzalloc(aw882xx->codec->dev, sizeof(*vol_ctl), GFP_KERNEL);
+		kctl_name = devm_kzalloc(aw882xx->codec->dev, AW_NAME_BUF_MAX, GFP_KERNEL);
+		if (!vol_ctl || !kctl_name)
+			return -ENOMEM;
+		snprintf(kctl_name, AW_NAME_BUF_MAX, "aw_dev_%d_volume", aw882xx->aw_pa->channel);
+		vol_ctl->name = kctl_name;
+		vol_ctl->iface = SNDRV_CTL_ELEM_IFACE_MIXER;
+		vol_ctl->info = aw882xx_volume_info;
+		vol_ctl->get = aw882xx_volume_get;
+		vol_ctl->put = aw882xx_volume_put;
+		aw_componet_codec_ops.add_codec_controls(aw882xx->codec,
 						aw882xx_dev_control, 3);
+		aw_componet_codec_ops.add_codec_controls(aw882xx->codec,
+						vol_ctl, 1);
+	}
 #endif
 
 	return 0;
@@ -1741,7 +1804,25 @@ int aw_componet_codec_register(struct aw882xx *aw882xx)
 
 	memcpy(dai_drv, aw882xx_dai, sizeof(aw882xx_dai));
 
-	aw882xx_dai_drv_append_suffix(aw882xx, dai_drv, ARRAY_SIZE(aw882xx_dai));
+	if (aw882xx->rename_flag == 1) {
+		int ch = aw882xx->aw_pa->channel;
+		char buf[64];
+
+		snprintf(buf, sizeof(buf), "%s-%d", dai_drv[0].name, ch);
+		dai_drv[0].name = aw882xx_devm_kstrdup(aw882xx->dev, buf);
+		snprintf(buf, sizeof(buf), "%s_%d", dai_drv[0].playback.stream_name, ch);
+		dai_drv[0].playback.stream_name = aw882xx_devm_kstrdup(aw882xx->dev, buf);
+		snprintf(buf, sizeof(buf), "%s_%d", dai_drv[0].capture.stream_name, ch);
+		dai_drv[0].capture.stream_name = aw882xx_devm_kstrdup(aw882xx->dev, buf);
+		if (!dai_drv[0].name || !dai_drv[0].playback.stream_name ||
+		    !dai_drv[0].capture.stream_name)
+			return -ENOMEM;
+		dev_set_name(aw882xx->dev, "%s_%d", "aw882xx_smartpa", ch);
+		aw_dev_info(aw882xx->dev, "change dev_name:%s", dev_name(aw882xx->dev));
+		aw_dev_info(aw882xx->dev, "dai name [%s]", dai_drv[0].name);
+	} else {
+		aw882xx_dai_drv_append_suffix(aw882xx, dai_drv, ARRAY_SIZE(aw882xx_dai));
+	}
 
 	ret = aw882xx->codec_ops->register_codec(aw882xx->dev,
 			&soc_codec_dev_aw882xx,
@@ -1749,6 +1830,13 @@ int aw_componet_codec_register(struct aw882xx *aw882xx)
 	if (ret < 0) {
 		aw_dev_err(aw882xx->dev, "failed to register aw882xx: %d", ret);
 		return -EINVAL;
+	}
+
+	if (aw882xx->rename_flag == 1) {
+		/* the component keeps its name; give the i2c device its own back */
+		dev_set_name(aw882xx->dev, "%d-00%x", aw882xx->i2c->adapter->nr,
+			aw882xx->i2c->addr);
+		aw_dev_info(aw882xx->dev, "reset dev_name:%s", dev_name(aw882xx->dev));
 	}
 	return 0;
 }
@@ -1889,6 +1977,17 @@ static int aw882xx_parse_dt(struct device *dev, struct aw882xx *aw882xx,
 	}
 
 	aw882xx->phase_sync = sync_enable;
+
+	/* onn: rename-flag selects channel-based codec/DAI names */
+	ret = of_property_read_u32(np, "rename-flag", &sync_enable);
+	if (ret < 0) {
+		aw_dev_info(aw882xx->dev,
+			"read rename flag failed, default rename off!");
+		sync_enable = 0;
+	} else {
+		aw_dev_info(aw882xx->dev, "rename-flag = %d", sync_enable);
+	}
+	aw882xx->rename_flag = sync_enable;
 
 	return 0;
 }

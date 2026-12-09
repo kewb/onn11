@@ -447,13 +447,11 @@ static int32_t aw_sar_input_init_comm(struct aw_sar *p_sar)
 	}
 
 	for (i = 0; i < p_sar->p_sar_para->ch_num_max; i++) {
-		//snprintf(p_sar->channels_arr[i].name,
-		//		sizeof(p_sar->channels_arr->name),
-		//		"aw_sar%d_ch%d",
-		//		p_sar->dts_info.sar_num, i);
+		/* onn: stock input names (format string as in the stock module) */
 		snprintf(p_sar->channels_arr[i].name,
 				sizeof(p_sar->channels_arr->name),
-				"Moto CapSense Ch%d", i);
+				"aw_sar%u_ch%ud",
+				p_sar->dts_info.sar_num, i);
 
 		p_sar->channels_arr[i].last_channel_info = 0;
 

@@ -1,0 +1,2050 @@
+[
+ {
+  "file": "pm8941-pwrkey.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qpnp-power-on.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "spmi-pmic-arb.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_lpm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm_geni_serial.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-mpm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "stm_console.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "stm_ftrace.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "stm_core.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "stm_p_basic.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "stm_p_ost.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight-tpda.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight-funnel.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight-cti.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight-tpdm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight-remote-etm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight-replicator.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight-tmc.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight-stm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight-dummy.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight-csr.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight-hwevent.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "coresight-tgu.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rtc-pm8xxx.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "gcc-khaje.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "clk-qcom.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "gdsc-regulator.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "clk-dummy.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "debugcc-khaje.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "dispcc-khaje.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "clk-smd-rpm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "gpucc-khaje.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "regmap-spmi.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qti-regmap-debugfs.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qpnp-smb5-main.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-qpnp-qg.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-smb1355-charger.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-smb1398-charger.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qti_battery_charger.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm-poweroff.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-pon.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "reboot-mode.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "i2c-msm-geni.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "arm_smmu.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_iommu_util.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_iommu_debug.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm_dma_iommu_mapping.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "iommu-logger.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "mdt_loader.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-dcvs.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-pmu-lib.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "memlat.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "bwmon.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "smp2p.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qti_battery_debug.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "eud.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "mem-offline.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rpm_master_stat.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "panel_event_notifier.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "dcc_v2.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cx_ipeak.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "hung_task_enh.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "mem_buf_dev.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "mem_buf.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cdsp-loader.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rq_stats.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "crypto-qti-tz.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "minidump.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "soc_sleep_stats.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "pmic-glink-debug.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "smp2p_sleepstate.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "sps_drv.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "pdr_interface.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qfprom-sys.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm_memshare.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "heap_mem_ext_v01.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "crypto-qti-common.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cdsprm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_soc_wdt.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "usb_bam.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "charger-ulog-glink.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "smem.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "boot_stats.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "fsa4480-i2c.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_logbuf_vh.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rpm-smd-debug.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "glink_pkt.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_wdt_core.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "core_hang_detect.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "secure_buffer.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "pmic_glink.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_ramdump.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "memory_dump_v2.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_cpu_vendor_hooks.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qmi_helpers.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "altmode-glink.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "guestvm_loader.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "socinfo.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm_performance.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "glink_probe.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm_qmp.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-apcs-ipc-mailbox.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "ipa_fmwk.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qti_qmi_sensor.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-spmi-adc-tm5.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "lmh_cpu_vdd_cdev.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cx_ipeak_cdev.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cpu_hotplug.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "bcl_pmic5.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "bcl_soc.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm_lmh_dcvs.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qti_userspace_cdev.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-spmi-temp-alarm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_tsens.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rpm_smd_cooling_device.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qti_qmi_cdev.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qti_cpufreq_cdev.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qti_devfreq_cdev.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "regulator_cdev.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "thermal_pause.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm-tsens-driver.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-vadc-common.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-spmi-adc5.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-i2c-pmic.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-spmi-pmic.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-qcom-ufs-qmp-v4-lahaina.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-qcom-ufs-qrbtc-sdm845.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-qcom-ufs-qmp-v4-kona.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-qcom-ufs-qmp-v4-kalama.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-qcom-ufs-qmp-v4-khaje.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-qcom-ufs-qmp-v4-waipio.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-qcom-ufs.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-qcom-ufs-qmp-v4-crow.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-qcom-ufs-qmp-v4.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-xgene.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm_gpi.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "bam_dma.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_glink_spss.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_glink_smem.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rpm-smd.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_smd.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_glink.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_glink_rpm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "spi-msm-geni.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "leds-aw2016.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "leds-qpnp-vibrator-ldo.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "leds-qti-flash.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "leds-qti-tri-led.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_hwspinlock.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_pil_info.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_q6v5_pas.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_spss.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rproc_qcom_common.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_sysmon.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_q6v5.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-scm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "slim-qcom-ngd-ctrl.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "slimbus.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qnoc-bengal.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qnoc-qos-rpm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "icc-debug.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "icc-rpm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "icc-test.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "debug-regulator.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "refgen.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rpm-smd-regulator.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_pm8008-regulator.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "proxy-consumer.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "stub-regulator.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm_sharedmem.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "usbpd.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qpnp-pdphy.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "dwc3-msm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "ehset.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-msm-snps-hs.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-msm-ssusb-qmp.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-generic.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "phy-qcom-emu.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "ucsi_glink.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "usb_f_gsi.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "usb_f_ccid.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "usb_f_cdev.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "usb_f_qdss.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "usb_f_diag.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "f_fs_ipc_log.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "frpc-adsprpc.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rdbg.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "sdhci-msm-scaling.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cqhci.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "sdhci-msm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "pwm-qti-lpg.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_dma_heaps.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "pinctrl-spmi-mpp.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "pinctrl-spmi-gpio.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "pinctrl-bengal.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "pinctrl-msm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "pinctrl-khaje.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "nvmem_qcom-spmi-sdam.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "nvmem_qfprom.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cpufreq_userspace.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-cpufreq-hw.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cpufreq_ondemand.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom-cpufreq-hw-debug.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "sg.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "ufs_qcom.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "ufshcd-crypto-qti.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qrtr-smd.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qrtr.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cfg80211.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcom_ipc_logging.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "sched-walt.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm_sysstats.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "snd-usb-audio-qmi.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "nxp-nci.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "audio_prm_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "q6_notifier_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "audpkt_ion_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "adsp_loader_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "q6_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "spf_core_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "q6_pdr_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "swr_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "snd_event_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "pinctrl_lpi_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "swr_ctrl_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "machine_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "wcd9xxx_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "mbhc_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "stub_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "bolero_cdc_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "tx_macro_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rx_macro_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "va_macro_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "wcd_core_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "wcd937x_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "wcd937x_slave_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "wsa881x_analog_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "audio_pkt_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "gpr_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qca_cld3_wlan.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cnss_nl.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cnss_prealloc.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "icnss2.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cnss_utils.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "wlan_firmware_service.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm_drm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 0.997,
+  "pass": true
+ },
+ {
+  "file": "btpower.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "radio-i2c-rtc6226-qca.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "bt_fm_slim.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm_video.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "gsim.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "ipa_clientsm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rndisipam.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "ipanetm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "ipam.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "camera.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 0.999,
+  "pass": true
+ },
+ {
+  "file": "msm-mmrm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "mmrm_test_module.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "msm_kgsl.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "hdcp_qseecom_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "tz_log_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qseecom_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcrypto-msm_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qce50_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "smcinvoke_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qrng_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "qcedev-mod_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rmnet_wlan.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rmnet_ctl.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "rmnet_core.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "tcpc_rt1711h.ko",
+  "fail": [
+   "import tcpc_device_register crc 0x30b6ac9a != stock tcpc_class.ko 0xe3bcb781",
+   "import tcpc_device_unregister crc 0x40b26492 != stock tcpc_class.ko 0x66151afa",
+   "import tcpc_get_dev_data crc 0xbdb05ee6 != stock tcpc_class.ko 0xc2a54914",
+   "import tcpc_schedule_init_work crc 0xd57aa404 != stock tcpc_class.ko 0x714d611d",
+   "import tcpci_alert crc 0x1c336e9e != stock tcpc_class.ko 0xbf184db1",
+   "import tcpci_alert_status_clear crc 0xdc56ac1d != stock tcpc_class.ko 0x204d3d02",
+   "import tcpci_lock_typec crc 0x35e5f171 != stock tcpc_class.ko 0x5d54571c",
+   "import tcpci_set_vconn crc 0xe92344bb != stock tcpc_class.ko 0x9bc9de59",
+   "import tcpci_unlock_typec crc 0x310f491c != stock tcpc_class.ko 0xca0e1136",
+   "import tcpm_shutdown crc 0xfb025172 != stock tcpc_class.ko 0x4ede2421"
+  ],
+  "warn": [],
+  "fidelity": 0.921,
+  "pass": false
+ },
+ {
+  "file": "tcpc_class.ko",
+  "fail": [
+   "export register_tcp_dev_notifier 0xdb023102 (consumer rt_pd_manager.ko wants 0xb381e4a0)",
+   "export tcpc_dev_get_by_name 0xf6bc50f9 (consumer rt_pd_manager.ko wants 0xe3e7dc37)",
+   "export tcpc_dev_get_by_name 0xf6bc50f9 (consumer sgm41543d_charger.ko wants 0xe3e7dc37)",
+   "export tcpc_device_register 0x30b6ac9a (consumer tcpc_rt1711h.ko wants 0xe3bcb781)",
+   "export tcpc_device_unregister 0x40b26492 (consumer tcpc_rt1711h.ko wants 0x66151afa)",
+   "export tcpc_get_dev_data 0xbdb05ee6 (consumer tcpc_rt1711h.ko wants 0xc2a54914)",
+   "export tcpc_typec_is_act_as_sink_role 0x1a0974af (consumer rt_pd_manager.ko wants 0x2cb0090e)",
+   "export tcpci_alert 0x1c336e9e (consumer tcpc_rt1711h.ko wants 0xbf184db1)",
+   "export tcpci_alert_status_clear 0xdc56ac1d (consumer tcpc_rt1711h.ko wants 0x204d3d02)",
+   "export tcpci_lock_typec 0x35e5f171 (consumer tcpc_rt1711h.ko wants 0x5d54571c)",
+   "export tcpci_unlock_typec 0x310f491c (consumer tcpc_rt1711h.ko wants 0xca0e1136)",
+   "export tcpm_dpm_pd_data_swap 0xbc252878 (consumer rt_pd_manager.ko wants 0xbee60ff4)",
+   "export tcpm_dpm_pd_power_swap 0x825ecfa7 (consumer rt_pd_manager.ko wants 0x5e7acaf3)",
+   "export tcpm_dpm_pd_vconn_swap 0x5a03e798 (consumer rt_pd_manager.ko wants 0x15c2baa3)",
+   "export tcpm_inquire_cc_polarity 0x7858a1c4 (consumer rt_pd_manager.ko wants 0xda0318bf)",
+   "export tcpm_inquire_cc_polarity 0x7858a1c4 (consumer sgm41543d_charger.ko wants 0xda0318bf)",
+   "export tcpm_inquire_pd_data_role 0xe7a2cb4c (consumer rt_pd_manager.ko wants 0x2f11a249)",
+   "export tcpm_inquire_pd_partner_inform 0x306ccffd (consumer rt_pd_manager.ko wants 0x2cb514aa)",
+   "export tcpm_inquire_pd_power_role 0x3fb43ece (consumer rt_pd_manager.ko wants 0xa72ddf23)",
+   "export tcpm_inquire_pd_vconn_role 0x53ed9e0e (consumer rt_pd_manager.ko wants 0x31daaf11)",
+   "export tcpm_shutdown 0xfb025172 (consumer tcpc_rt1711h.ko wants 0x4ede2421)",
+   "export tcpm_typec_change_role 0xa55cf61f (consumer rt_pd_manager.ko wants 0x64bd1ea0)",
+   "export tcpm_typec_change_role_postpone 0xef81f61b (consumer rt_pd_manager.ko wants 0xca89d79d)",
+   "export tcpm_typec_role_swap 0x4af61e5a (consumer rt_pd_manager.ko wants 0xef44dfd1)",
+   "export unregister_tcp_dev_notifier 0xdde5bc5d (consumer rt_pd_manager.ko wants 0x78a65e31)"
+  ],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": false
+ },
+ {
+  "file": "rt_pd_manager.ko",
+  "fail": [
+   "import register_tcp_dev_notifier crc 0xdb023102 != stock tcpc_class.ko 0xb381e4a0",
+   "import tcpc_dev_get_by_name crc 0xf6bc50f9 != stock tcpc_class.ko 0xe3e7dc37",
+   "import tcpc_typec_is_act_as_sink_role crc 0x1a0974af != stock tcpc_class.ko 0x2cb0090e",
+   "import tcpm_dpm_pd_data_swap crc 0xbc252878 != stock tcpc_class.ko 0xbee60ff4",
+   "import tcpm_dpm_pd_power_swap crc 0x825ecfa7 != stock tcpc_class.ko 0x5e7acaf3",
+   "import tcpm_dpm_pd_vconn_swap crc 0x5a03e798 != stock tcpc_class.ko 0x15c2baa3",
+   "import tcpm_inquire_cc_polarity crc 0x7858a1c4 != stock tcpc_class.ko 0xda0318bf",
+   "import tcpm_inquire_pd_data_role crc 0xe7a2cb4c != stock tcpc_class.ko 0x2f11a249",
+   "import tcpm_inquire_pd_partner_inform crc 0x306ccffd != stock tcpc_class.ko 0x2cb514aa",
+   "import tcpm_inquire_pd_power_role crc 0x3fb43ece != stock tcpc_class.ko 0xa72ddf23",
+   "import tcpm_inquire_pd_vconn_role crc 0x53ed9e0e != stock tcpc_class.ko 0x31daaf11",
+   "import tcpm_typec_change_role crc 0xa55cf61f != stock tcpc_class.ko 0x64bd1ea0",
+   "import tcpm_typec_change_role_postpone crc 0xef81f61b != stock tcpc_class.ko 0xca89d79d",
+   "import tcpm_typec_role_swap crc 0x4af61e5a != stock tcpc_class.ko 0xef44dfd1",
+   "import unregister_tcp_dev_notifier crc 0xdde5bc5d != stock tcpc_class.ko 0x78a65e31"
+  ],
+  "warn": [],
+  "fidelity": 0.941,
+  "pass": false
+ },
+ {
+  "file": "focaltech_fts.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 0.989,
+  "pass": true
+ },
+ {
+  "file": "aw882xx_dlkm.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 0.976,
+  "pass": true
+ },
+ {
+  "file": "sgm41513_charger.ko",
+  "fail": [
+   "export get_subcharger 0x190f3550 (consumer sgm41543d_charger.ko wants 0x6ac3cccc)",
+   "export sgm41513_disable_charger 0x722cf740 (consumer sgm41543d_charger.ko wants 0x4ceb0f51)",
+   "export sgm41513_dump_register 0x58327b0d (consumer sgm41543d_charger.ko wants 0xfd45dc20)",
+   "export sgm41513_enable_charger 0x16c7a0e9 (consumer sgm41543d_charger.ko wants 0x0bf9170c)",
+   "export sgm41513_get_charger_full_status 0x47cf5483 (consumer sgm41543d_charger.ko wants 0x509d39ba)"
+  ],
+  "warn": [],
+  "fidelity": 0.909,
+  "pass": false
+ },
+ {
+  "file": "sgm41543d_charger.ko",
+  "fail": [
+   "import get_subcharger crc 0x190f3550 != stock sgm41513_charger.ko 0x6ac3cccc",
+   "import sgm41513_disable_charger crc 0x722cf740 != stock sgm41513_charger.ko 0x4ceb0f51",
+   "import sgm41513_dump_register crc 0x58327b0d != stock sgm41513_charger.ko 0xfd45dc20",
+   "import sgm41513_enable_charger crc 0x16c7a0e9 != stock sgm41513_charger.ko 0x0bf9170c",
+   "import sgm41513_get_charger_full_status crc 0x47cf5483 != stock sgm41513_charger.ko 0x509d39ba",
+   "import tcpc_dev_get_by_name crc 0xf6bc50f9 != stock tcpc_class.ko 0xe3e7dc37",
+   "import tcpm_inquire_cc_polarity crc 0x7858a1c4 != stock tcpc_class.ko 0xda0318bf"
+  ],
+  "warn": [],
+  "fidelity": 0.976,
+  "pass": false
+ },
+ {
+  "file": "usb_otp.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "boe_backlight.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "boe_bias_driver.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 1.0,
+  "pass": true
+ },
+ {
+  "file": "cw2218_fuel_gauge.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 0.6,
+  "pass": true
+ },
+ {
+  "file": "awinic_sar.ko",
+  "fail": [],
+  "warn": [],
+  "fidelity": 0.767,
+  "pass": true
+ }
+]

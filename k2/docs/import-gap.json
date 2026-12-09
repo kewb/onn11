@@ -19,6 +19,20 @@
   "kernel": [],
   "vendor": {}
  },
+ "aw882xx_dlkm": {
+  "kernel": [
+   "snd_pcm_format_width"
+  ],
+  "vendor": {}
+ },
+ "awinic_sar": {
+  "kernel": [
+   "devm_input_allocate_device",
+   "disable_irq_nosync",
+   "kstrtouint"
+  ],
+  "vendor": {}
+ },
  "bam_dma": {
   "kernel": [],
   "vendor": {}
@@ -136,6 +150,10 @@
   "vendor": {}
  },
  "f_fs_ipc_log": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "focaltech_fts": {
   "kernel": [],
   "vendor": {}
  },
