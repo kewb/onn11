@@ -116,3 +116,41 @@ zram_recompress() {
   late_tune
   zram_recompress
 ) &
+
+# Touch: the FocalTech FT8206 (fts_ts) drops to a ~30 Hz monitor scan when no finger is on the
+# screen: reg 0x86=01 (monitor mode on), 0x87=05 (after 5 s), 0x89=0x21 (~33 ms idle period);
+# active scan is 0x88=06 (6 ms, measured 167 Hz while swiping). The first touch after a pause
+# can wait up to ~33 ms just to be seen. 0x86=00 keeps the IC in active scan while the screen
+# is on (it still sleeps with the panel). The driver re-initialises the IC on resume and on
+# ESD recovery, which restores 01, so check every few seconds while the backlight is on.
+# Applied without a before/after measurement. Cost: touch IC idle power with the screen on.
+# fts_rw_reg (FocalTech V4.1 driver): "86" selects a register to read ("Read 86: xx"),
+# "8600" writes 00 to 0x86. Not "86 00": 5+ characters go to the driver's multi-byte
+# command parser, which does not write 0x86.
+touch_active() {
+  R=/sys/bus/spi/devices/spi0.0/fts_rw_reg
+  B=/sys/class/backlight/panel0-backlight/brightness
+  [ -w $R ] || return
+  fails=0
+  while :; do
+    if [ "$(cat $B 2>/dev/null)" != 0 ]; then
+      echo 86 > $R 2>/dev/null
+      if ! grep -q '86: 00' $R 2>/dev/null; then
+        echo 8600 > $R 2>/dev/null
+        echo 86 > $R 2>/dev/null
+        if grep -q '86: 00' $R 2>/dev/null; then
+          fails=0
+        else
+          fails=$((fails + 1))
+          [ $fails = 3 ] && log -t onn11 "touch_active: fts reg 0x86 does not stay at 00; giving up"
+          [ $fails -ge 3 ] && return
+        fi
+      fi
+    fi
+    sleep 5
+  done
+}
+(
+  until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done
+  touch_active
+) &
