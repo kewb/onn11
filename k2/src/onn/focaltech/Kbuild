@@ -1,0 +1,3 @@
+ccflags-y += -I$(src) -Wno-unused-variable -Wno-unused-function -Wno-unused-but-set-variable
+obj-m += focaltech_fts.o
+focaltech_fts-objs := focaltech_core.o focaltech_ex_fun.o focaltech_ex_mode.o focaltech_gesture.o focaltech_esdcheck.o focaltech_point_report_check.o focaltech_proximity.o focaltech_flash_spi.o focaltech_spi_v2.o focaltech_test.o focaltech_test_ini.o focaltech_test_ft8206.o
