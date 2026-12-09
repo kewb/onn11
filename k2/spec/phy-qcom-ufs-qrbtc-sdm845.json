@@ -1,0 +1,49 @@
+{
+ "name": "phy_qcom_ufs_qrbtc_sdm845",
+ "file": "phy-qcom-ufs-qrbtc-sdm845.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,ufs-phy-qrbtc-sdm845",
+  "of:N*T*Cqcom,ufs-phy-qrbtc-sdm845C*"
+ ],
+ "parms": [],
+ "depends": [
+  "phy-qcom-ufs"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "devm_kmalloc": "0x8dbcad91",
+  "get_ufs_qcom_phy": "0x334c753d",
+  "ktime_get": "0xb43f9365",
+  "log_post_read_mmio": "0x461806e7",
+  "log_post_write_mmio": "0x82bdaa44",
+  "log_read_mmio": "0x630c7ed8",
+  "log_write_mmio": "0xb03b751c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "strscpy": "0xdd64e639",
+  "ufs_qcom_phy_calibrate": "0x0a3702bb",
+  "ufs_qcom_phy_generic_probe": "0x8e377e75",
+  "ufs_qcom_phy_get_reset": "0x9cd685a0",
+  "usleep_range_state": "0xc3055d20"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "readl",
+  "readl_relaxed",
+  "ufs_qcom_phy_qrbtc_sdm845_exit",
+  "ufs_qcom_phy_qrbtc_sdm845_init",
+  "ufs_qcom_phy_qrbtc_sdm845_is_pcs_ready",
+  "ufs_qcom_phy_qrbtc_sdm845_phy_calibrate",
+  "ufs_qcom_phy_qrbtc_sdm845_probe",
+  "ufs_qcom_phy_qrbtc_sdm845_set_mode",
+  "ufs_qcom_phy_qrbtc_sdm845_start_serdes",
+  "writel_relaxed"
+ ]
+}

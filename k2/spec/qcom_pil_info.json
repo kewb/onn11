@@ -1,0 +1,42 @@
+{
+ "name": "qcom_pil_info",
+ "file": "qcom_pil_info.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {
+  "qcom_pil_info_store": "0x30e58241",
+  "qcom_pil_timeouts_disabled": "0xef11b635"
+ },
+ "imports": {
+  "__ioremap": "0x6b4b2933",
+  "__memcpy_fromio": "0x5d112304",
+  "__memcpy_toio": "0xf77555cd",
+  "__memset_io": "0x18b48e28",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_printk": "0x92997ed8",
+  "arm64_use_ng_mappings": "0xaf56600a",
+  "iounmap": "0xedc03953",
+  "log_post_write_mmio": "0x82bdaa44",
+  "log_write_mmio": "0xb03b751c",
+  "mutex_lock": "0xd5977bfb",
+  "mutex_unlock": "0xed55cabd",
+  "of_address_to_resource": "0x761b06be",
+  "of_find_compatible_node": "0x3ab39c72",
+  "register_syscore_ops": "0xb9c425de",
+  "strlen": "0x98cf60b3",
+  "strncmp": "0x5a921311"
+ },
+ "defined": [
+  "cleanup_module",
+  "pil_reloc_restore_syscore_resume",
+  "qcom_pil_info_store",
+  "qcom_pil_timeouts_disabled",
+  "writel"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "name": "stub_dlkm",
+ "file": "stub_dlkm.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-dirty SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "platform_driver_unregister": "0xb68b66dd",
+  "snd_soc_register_component": "0x61bd6f6b",
+  "snd_soc_unregister_component": "0x7f38e916"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "msm_stub_dev_probe",
+  "msm_stub_dev_remove"
+ ]
+}

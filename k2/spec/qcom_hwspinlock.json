@@ -1,0 +1,42 @@
+{
+ "name": "qcom_hwspinlock",
+ "file": "qcom_hwspinlock.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,sfpb-mutex",
+  "of:N*T*Cqcom,sfpb-mutexC*",
+  "of:N*T*Cqcom,tcsr-mutex",
+  "of:N*T*Cqcom,tcsr-mutexC*"
+ ],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__devm_regmap_init_mmio_clk": "0xbb01e074",
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_printk": "0x92997ed8",
+  "devm_hwspin_lock_register": "0x36334b85",
+  "devm_kmalloc": "0x8dbcad91",
+  "devm_platform_ioremap_resource": "0x25a0672a",
+  "devm_regmap_field_alloc": "0x563fe77c",
+  "of_parse_phandle": "0x59c4f9e1",
+  "of_property_read_u32_index": "0x13b3fcf3",
+  "platform_driver_unregister": "0xb68b66dd",
+  "regmap_field_read": "0x9e54468c",
+  "regmap_field_update_bits_base": "0xf36fb827",
+  "syscon_node_to_regmap": "0xc685e4a0"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "qcom_hwspinlock_probe",
+  "qcom_hwspinlock_trylock",
+  "qcom_hwspinlock_unlock"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "name": "adsp_loader_dlkm",
+ "file": "adsp_loader_dlkm.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-dirty SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,adsp-loader",
+  "of:N*T*Cqcom,adsp-loaderC*"
+ ],
+ "parms": [],
+ "depends": [
+  "spf_core_dlkm"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_printk": "0x92997ed8",
+  "devm_kfree": "0x53cc1237",
+  "devm_kmalloc": "0x8dbcad91",
+  "kernel_kobj": "0x38995cd2",
+  "kfree": "0x037a0cba",
+  "kobject_create_and_add": "0xe2f2ac01",
+  "kobject_del": "0xdcd7f2d3",
+  "kstrtoint": "0x8c8569cb",
+  "memcpy": "0x4829a47e",
+  "nvmem_cell_get": "0x2c7aca28",
+  "nvmem_cell_put": "0x85540ebc",
+  "nvmem_cell_read": "0x99f018c4",
+  "of_find_property": "0xba82ac8f",
+  "of_property_read_string": "0x87326190",
+  "of_property_read_string_helper": "0xb97233e8",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "queue_work_on": "0x732ac580",
+  "rproc_boot": "0xe4a5b329",
+  "rproc_get_by_phandle": "0xf668cd44",
+  "rproc_put": "0x6c23696b",
+  "rproc_shutdown": "0x1231e951",
+  "spf_core_is_apm_ready": "0x7e8184fc",
+  "sscanf": "0xbcab6ee6",
+  "strlcpy": "0x5792f848",
+  "strlen": "0x98cf60b3",
+  "sysfs_create_group": "0x1da5bdd1",
+  "sysfs_remove_group": "0x08c05688",
+  "system_wq": "0x2d3385d3"
+ },
+ "defined": [
+  "adsp_boot_store",
+  "adsp_load_fw",
+  "adsp_loader_probe",
+  "adsp_loader_remove",
+  "adsp_ssr_store",
+  "cleanup_module",
+  "init_module"
+ ]
+}

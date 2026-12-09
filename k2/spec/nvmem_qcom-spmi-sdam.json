@@ -1,0 +1,36 @@
+{
+ "name": "nvmem_qcom_spmi_sdam",
+ "file": "nvmem_qcom-spmi-sdam.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,spmi-sdam",
+  "of:N*T*Cqcom,spmi-sdamC*"
+ ],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "dev_get_regmap": "0xeed7d9a5",
+  "devm_kmalloc": "0x8dbcad91",
+  "devm_nvmem_register": "0x146a70ae",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "regmap_bulk_read": "0xcf01e6f2",
+  "regmap_bulk_write": "0x77a2f325",
+  "regmap_read": "0xd58b01d7"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "sdam_probe",
+  "sdam_read",
+  "sdam_write"
+ ]
+}

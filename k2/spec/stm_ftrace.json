@@ -1,0 +1,33 @@
+{
+ "name": "stm_ftrace",
+ "file": "stm_ftrace.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "stm_core"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__cpu_possible_mask": "0xde7ece30",
+  "__sw_hweight64": "0x9f46ced8",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_printk": "0x92997ed8",
+  "cpu_number": "0x7a2af7b4",
+  "register_ftrace_export": "0x9593ef31",
+  "stm_source_register_device": "0x31fec22f",
+  "stm_source_unregister_device": "0xd3adaf7f",
+  "stm_source_write": "0xf6a67c59",
+  "unregister_ftrace_export": "0x81f372a2"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "stm_ftrace_link",
+  "stm_ftrace_unlink",
+  "stm_ftrace_write"
+ ]
+}

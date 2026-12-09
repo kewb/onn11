@@ -1,0 +1,35 @@
+{
+ "name": "icc_test",
+ "file": "icc-test.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_printk": "0x92997ed8",
+  "debugfs_create_dir": "0xeebe12e4",
+  "debugfs_create_file": "0xd2ca564a",
+  "debugfs_create_u32": "0xc4c3eec2",
+  "debugfs_remove": "0x402e076a",
+  "icc_get": "0x8cd820ea",
+  "icc_put": "0x6906f34d",
+  "icc_set_bw": "0xba911ac2",
+  "kstrtoul_from_user": "0xf7d31de9",
+  "platform_device_add": "0x53024ebd",
+  "platform_device_alloc": "0xa85dce9c",
+  "platform_device_del": "0xb7bb6ea0",
+  "platform_device_put": "0x2cffad1f"
+ },
+ "defined": [
+  "cleanup_module",
+  "commit_write_op",
+  "get_write_op",
+  "init_module"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "name": "heap_mem_ext_v01",
+ "file": "heap_mem_ext_v01.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "qmi_helpers"
+ ],
+ "softdeps": [],
+ "exports": {
+  "dhms_mem_alloc_addr_info_type_v01_ei": "0x5d3d0a3f",
+  "mem_alloc_generic_req_msg_data_v01_ei": "0xaae7d1de",
+  "mem_alloc_generic_resp_msg_data_v01_ei": "0x3f44a368",
+  "mem_free_generic_req_msg_data_v01_ei": "0x7977203c",
+  "mem_free_generic_resp_msg_data_v01_ei": "0x7193b0cd",
+  "mem_query_size_req_msg_data_v01_ei": "0xfc09fc89",
+  "mem_query_size_resp_msg_data_v01_ei": "0xca1d8912"
+ },
+ "imports": {
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "qmi_response_type_v01_ei": "0x21ce5888"
+ },
+ "defined": []
+}

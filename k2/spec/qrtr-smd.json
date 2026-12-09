@@ -1,0 +1,49 @@
+{
+ "name": "qrtr_smd",
+ "file": "qrtr-smd.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "rpmsg:IPCRTR"
+ ],
+ "parms": [],
+ "depends": [
+  "qcom_glink",
+  "qrtr"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "___ratelimit": "0x1d24c881",
+  "__kmalloc": "0xeb233a45",
+  "__pskb_pull_tail": "0xa76ece10",
+  "__register_rpmsg_driver": "0x3f639c10",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_printk": "0x92997ed8",
+  "consume_skb": "0x58d56222",
+  "devm_kmalloc": "0x8dbcad91",
+  "kfree": "0x037a0cba",
+  "kfree_skb": "0x3387eaf7",
+  "of_find_property": "0xba82ac8f",
+  "of_property_count_elems_of_size": "0x1ff61c30",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "qcom_glink_is_wakeup": "0x943635f9",
+  "qrtr_endpoint_post": "0xfa4bc742",
+  "qrtr_endpoint_register": "0x2c320ee8",
+  "qrtr_endpoint_unregister": "0x1f142134",
+  "qrtr_print_wakeup_reason": "0x3fbd4070",
+  "rpmsg_send": "0x0cc4c51d",
+  "unregister_rpmsg_driver": "0xca9e8c86"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "qcom_smd_qrtr_callback",
+  "qcom_smd_qrtr_probe",
+  "qcom_smd_qrtr_remove",
+  "qcom_smd_qrtr_send"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "name": "q6_dlkm",
+ "file": "q6_dlkm.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-dirty SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {
+  "msm_aud_evt_blocking_notifier_call_chain": "0x47870e4e",
+  "msm_aud_evt_blocking_register_client": "0x71882f83",
+  "msm_aud_evt_blocking_unregister_client": "0xd89f59a4",
+  "msm_aud_evt_notifier_call_chain": "0x7d9f6197",
+  "msm_aud_evt_register_client": "0x60da26db",
+  "msm_aud_evt_unregister_client": "0xd321270e"
+ },
+ "imports": {
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "atomic_notifier_call_chain": "0xd3752c27",
+  "atomic_notifier_chain_register": "0x2b9997fb",
+  "atomic_notifier_chain_unregister": "0x7181db30",
+  "blocking_notifier_call_chain": "0x8317ad7c",
+  "blocking_notifier_chain_register": "0xbb0c86a5",
+  "blocking_notifier_chain_unregister": "0x963aa2a9"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "msm_aud_evt_blocking_notifier_call_chain",
+  "msm_aud_evt_blocking_register_client",
+  "msm_aud_evt_blocking_unregister_client",
+  "msm_aud_evt_notifier_call_chain",
+  "msm_aud_evt_register_client",
+  "msm_aud_evt_unregister_client"
+ ]
+}

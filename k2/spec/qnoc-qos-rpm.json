@@ -1,0 +1,25 @@
+{
+ "name": "qnoc_qos_rpm",
+ "file": "qnoc-qos-rpm.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {
+  "icc_bimc_qos_regs": "0x87fda50b",
+  "icc_qnoc_qos_regs": "0xc893232c",
+  "qcom_bimc_ops": "0xf4242968",
+  "qcom_qnoc4_ops": "0x1894e241"
+ },
+ "imports": {
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "regmap_update_bits_base": "0x7725a34d"
+ },
+ "defined": [
+  "qcom_icc_set_bimc_qos",
+  "qcom_icc_set_qos"
+ ]
+}

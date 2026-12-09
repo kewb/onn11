@@ -1,0 +1,27 @@
+{
+ "name": "stm_p_basic",
+ "file": "stm_p_basic.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "stm_core"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__cfi_slowpath_diag": "0x4411a445",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "stm_data_write": "0x68d92c47",
+  "stm_register_protocol": "0x445cf98d",
+  "stm_unregister_protocol": "0x73435891"
+ },
+ "defined": [
+  "basic_write",
+  "cleanup_module",
+  "init_module"
+ ]
+}

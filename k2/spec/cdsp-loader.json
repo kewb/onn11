@@ -1,0 +1,44 @@
+{
+ "name": "cdsp_loader",
+ "file": "cdsp-loader.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,cdsp-loader",
+  "of:N*T*Cqcom,cdsp-loaderC*"
+ ],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_printk": "0x92997ed8",
+  "devm_kmalloc": "0x8dbcad91",
+  "kernel_kobj": "0x38995cd2",
+  "kobject_create_and_add": "0xe2f2ac01",
+  "kobject_del": "0xdcd7f2d3",
+  "kstrtouint": "0x3b6c41ea",
+  "of_find_property": "0xba82ac8f",
+  "of_property_read_string": "0x87326190",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "rproc_boot": "0xe4a5b329",
+  "rproc_get_by_phandle": "0xf668cd44",
+  "rproc_shutdown": "0x1231e951",
+  "strcmp": "0xe2d5255a",
+  "sysfs_create_group": "0x1da5bdd1",
+  "sysfs_remove_group": "0x08c05688"
+ },
+ "defined": [
+  "cdsp_boot_store",
+  "cdsp_loader_probe",
+  "cdsp_loader_remove",
+  "cleanup_module",
+  "init_module"
+ ]
+}

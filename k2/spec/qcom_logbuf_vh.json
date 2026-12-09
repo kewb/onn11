@@ -1,0 +1,52 @@
+{
+ "name": "qcom_logbuf_vh",
+ "file": "qcom_logbuf_vh.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,logbuf-vendor-hooks",
+  "of:N*T*Cqcom,logbuf-vendor-hooksC*"
+ ],
+ "parms": [],
+ "depends": [
+  "minidump"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__tracepoint_android_vh_logbuf": "0x00d97de0",
+  "__tracepoint_android_vh_logbuf_pr_cont": "0x0d281fc1",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_printk": "0x92997ed8",
+  "kfree": "0x037a0cba",
+  "kimage_voffset": "0xe4bbc1dd",
+  "kmalloc_order_trace": "0xb8b9f817",
+  "memchr": "0xa07a37f0",
+  "memcpy": "0x4829a47e",
+  "memmove": "0x5a9f1d63",
+  "memstart_addr": "0x9688de8b",
+  "msm_minidump_add_region": "0xbc932109",
+  "platform_driver_unregister": "0xb68b66dd",
+  "scnprintf": "0x96848186",
+  "snprintf": "0x656e4a6e",
+  "strscpy": "0xdd64e639",
+  "tracepoint_probe_register": "0x95e102ab",
+  "tracepoint_probe_unregister": "0xdbeeece6"
+ },
+ "defined": [
+  "boot_log_register",
+  "boot_log_unregister",
+  "cleanup_module",
+  "copy_boot_log",
+  "copy_boot_log_pr_cont",
+  "init_module",
+  "logbuf_vh_driver_probe",
+  "logbuf_vh_driver_remove",
+  "record_print_text",
+  "register_log_minidump"
+ ]
+}

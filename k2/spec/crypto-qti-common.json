@@ -1,0 +1,57 @@
+{
+ "name": "crypto_qti_common",
+ "file": "crypto-qti-common.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,ice",
+  "of:N*T*Cqcom,iceC*"
+ ],
+ "parms": [],
+ "depends": [
+  "crypto-qti-tz"
+ ],
+ "softdeps": [],
+ "exports": {
+  "crypto_qti_debug": "0x4872bead",
+  "crypto_qti_derive_raw_secret": "0xa703a889",
+  "crypto_qti_disable": "0x2c12aa48",
+  "crypto_qti_enable": "0x3a4e3abc",
+  "crypto_qti_init_crypto": "0x11770baf",
+  "crypto_qti_keyslot_evict": "0x1e53e3a0",
+  "crypto_qti_keyslot_program": "0x2a6bd1f7",
+  "crypto_qti_resume": "0x63a21204"
+ },
+ "imports": {
+  "__const_udelay": "0xeae3dfd6",
+  "__platform_driver_register": "0xfc45e713",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_info": "0x6aefebc3",
+  "_printk": "0x92997ed8",
+  "crypto_qti_derive_raw_secret_platform": "0xfb12b622",
+  "crypto_qti_invalidate_key": "0x9539e982",
+  "crypto_qti_program_key": "0xf2601aa3",
+  "log_post_read_mmio": "0x461806e7",
+  "log_post_write_mmio": "0x82bdaa44",
+  "log_read_mmio": "0x630c7ed8",
+  "log_write_mmio": "0xb03b751c",
+  "platform_driver_unregister": "0xb68b66dd"
+ },
+ "defined": [
+  "cleanup_module",
+  "crypto_qti_debug",
+  "crypto_qti_derive_raw_secret",
+  "crypto_qti_disable",
+  "crypto_qti_enable",
+  "crypto_qti_ice_probe",
+  "crypto_qti_ice_remove",
+  "crypto_qti_init_crypto",
+  "crypto_qti_keyslot_evict",
+  "crypto_qti_keyslot_program",
+  "crypto_qti_resume",
+  "init_module",
+  "readl_relaxed",
+  "writel_relaxed"
+ ]
+}

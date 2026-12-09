@@ -1,0 +1,43 @@
+{
+ "name": "coresight_tgu",
+ "file": "coresight-tgu.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "coresight"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__pm_runtime_idle": "0xfaeb4169",
+  "__pm_runtime_resume": "0x61dd786a",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_raw_spin_lock": "0xba8fbd64",
+  "_raw_spin_unlock": "0xb5b54b34",
+  "amba_driver_register": "0xc9612a27",
+  "coresight_alloc_device_name": "0x164d3ef5",
+  "coresight_get_platform_data": "0x05a4f2dc",
+  "coresight_register": "0xe46a69e7",
+  "devm_ioremap_resource": "0x30516c87",
+  "devm_kmalloc": "0x8dbcad91",
+  "kstrtoull": "0x5c3c7387",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "sscanf": "0xbcab6ee6"
+ },
+ "defined": [
+  "enable_tgu_store",
+  "init_module",
+  "reset_tgu_store",
+  "set_condition_store",
+  "set_counter_store",
+  "set_group_store",
+  "set_select_store",
+  "set_timer_store",
+  "tgu_probe"
+ ]
+}

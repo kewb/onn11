@@ -1,0 +1,51 @@
+{
+ "name": "snd_event_dlkm",
+ "file": "snd_event_dlkm.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-dirty SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {
+  "snd_event_client_deregister": "0x0096bc03",
+  "snd_event_client_register": "0xb3c80c3e",
+  "snd_event_client_register_v2": "0x4d740857",
+  "snd_event_master_deregister": "0x55673a04",
+  "snd_event_master_register": "0xe78cdfa3",
+  "snd_event_master_register_v2": "0xab45fa3f",
+  "snd_event_mstr_add_client": "0x13f90cdb",
+  "snd_event_notify": "0x36796d69",
+  "snd_event_notify_v2": "0x3ac4fa12"
+ },
+ "imports": {
+  "___ratelimit": "0x1d24c881",
+  "__cfi_slowpath_diag": "0x4411a445",
+  "__list_add_valid": "0x68f31cbd",
+  "__list_del_entry_valid": "0xe1537255",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_printk": "0x92997ed8",
+  "kfree": "0x037a0cba",
+  "kmalloc_caches": "0xea0fd5fe",
+  "kmem_cache_alloc_trace": "0x5239aaef",
+  "krealloc": "0xc8dcc62a",
+  "mutex_lock": "0xd5977bfb",
+  "mutex_unlock": "0xed55cabd"
+ },
+ "defined": [
+  "check_and_update_fwk_state",
+  "snd_event_client_deregister",
+  "snd_event_client_register",
+  "snd_event_client_register_v2",
+  "snd_event_find_clients",
+  "snd_event_master_deregister",
+  "snd_event_master_register",
+  "snd_event_master_register_internal",
+  "snd_event_master_register_v2",
+  "snd_event_mstr_add_client",
+  "snd_event_notify",
+  "snd_event_notify_v2"
+ ]
+}

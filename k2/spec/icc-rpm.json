@@ -1,0 +1,37 @@
+{
+ "name": "icc_rpm",
+ "file": "icc-rpm.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "rpm-smd"
+ ],
+ "softdeps": [],
+ "exports": {
+  "qcom_icc_get_bw_stub": "0x76c9c6f8",
+  "qcom_icc_rpm_aggregate": "0xfa4922a2",
+  "qcom_icc_rpm_pre_aggregate": "0xb08cfa7b",
+  "qcom_icc_rpm_set": "0x3ce75a8b"
+ },
+ "imports": {
+  "__cfi_slowpath_diag": "0x4411a445",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_printk": "0x92997ed8",
+  "clk_bulk_disable": "0x479f7d4b",
+  "clk_bulk_enable": "0xc7a7e770",
+  "clk_bulk_prepare": "0xead5c8e5",
+  "clk_bulk_unprepare": "0x63c08029",
+  "clk_set_rate": "0x76d9b876",
+  "msm_rpm_send_message": "0xb50f371d"
+ },
+ "defined": [
+  "qcom_icc_get_bw_stub",
+  "qcom_icc_rpm_aggregate",
+  "qcom_icc_rpm_pre_aggregate",
+  "qcom_icc_rpm_set"
+ ]
+}

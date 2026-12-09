@@ -1,0 +1,71 @@
+{
+ "name": "audio_prm_dlkm",
+ "file": "audio_prm_dlkm.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-dirty SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,audio_prm",
+  "of:N*T*Cqcom,audio_prmC*"
+ ],
+ "parms": [],
+ "depends": [
+  "gpr_dlkm",
+  "q6_notifier_dlkm",
+  "spf_core_dlkm"
+ ],
+ "softdeps": [],
+ "exports": {
+  "audio_prm_set_cdc_earpa_duty_cycling_req": "0xe22d993f",
+  "audio_prm_set_lpass_clk_cfg": "0x0df30c99",
+  "audio_prm_set_lpass_core_clk_req": "0x656f4e5e",
+  "audio_prm_set_lpass_hw_core_req": "0x8e0a0301",
+  "audio_prm_set_lpi_logging_status": "0xa8ec15e6",
+  "audio_prm_set_rsc_hw_csr_update": "0x553a42a8",
+  "audio_prm_set_slimbus_clock_src": "0x28942cc6",
+  "audio_prm_set_vote_against_sleep": "0x83b5b487"
+ },
+ "imports": {
+  "__gpr_driver_register": "0x7113bd0c",
+  "__init_waitqueue_head": "0xd9a5ea54",
+  "__mutex_init": "0xa571f6b0",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "__wake_up": "0x3eeb2322",
+  "_printk": "0x92997ed8",
+  "audio_notifier_deregister": "0xc5656b4d",
+  "audio_notifier_probe_status": "0x4717c148",
+  "audio_notifier_register": "0xa7fe7810",
+  "finish_wait": "0x92540fbf",
+  "gpr_driver_unregister": "0xad7a0177",
+  "gpr_get_q6_state": "0x66e00834",
+  "gpr_send_pkt": "0x1dfcfa64",
+  "init_wait_entry": "0xfe487975",
+  "kfree": "0x037a0cba",
+  "kmalloc_caches": "0xea0fd5fe",
+  "kmem_cache_alloc_trace": "0x5239aaef",
+  "msleep": "0xf9a482f9",
+  "mutex_lock": "0xd5977bfb",
+  "mutex_unlock": "0xed55cabd",
+  "prepare_to_wait_event": "0x8c26d495",
+  "schedule_timeout": "0x8ddd8aad",
+  "spf_core_is_apm_ready": "0x7e8184fc"
+ },
+ "defined": [
+  "audio_prm_callback",
+  "audio_prm_probe",
+  "audio_prm_remove",
+  "audio_prm_service_cb",
+  "audio_prm_set_cdc_earpa_duty_cycling_req",
+  "audio_prm_set_lpass_clk_cfg",
+  "audio_prm_set_lpass_core_clk_req",
+  "audio_prm_set_lpass_hw_core_req",
+  "audio_prm_set_lpi_logging_status",
+  "audio_prm_set_rsc_hw_csr_update",
+  "audio_prm_set_slimbus_clock_src",
+  "audio_prm_set_vote_against_sleep",
+  "cleanup_module",
+  "init_module",
+  "prm_gpr_send_pkt"
+ ]
+}

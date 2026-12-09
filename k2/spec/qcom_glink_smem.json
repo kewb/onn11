@@ -1,0 +1,56 @@
+{
+ "name": "qcom_glink_smem",
+ "file": "qcom_glink_smem.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [
+  "qcom_glink",
+  "qcom_ipc_logging",
+  "smem"
+ ],
+ "softdeps": [],
+ "exports": {
+  "qcom_glink_smem_register": "0xd88c7f8c",
+  "qcom_glink_smem_start": "0x0173aa48",
+  "qcom_glink_smem_unregister": "0x72dd75d9"
+ },
+ "imports": {
+  "__memcpy_fromio": "0x5d112304",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_printk": "0x92997ed8",
+  "dev_set_name": "0xd75566fd",
+  "device_register": "0x80f2140f",
+  "device_unregister": "0xff2c916f",
+  "devm_kmalloc": "0x8dbcad91",
+  "ipc_log_context_create": "0x6fdbaa2a",
+  "ipc_log_string": "0x8b83a1e8",
+  "kfree": "0x037a0cba",
+  "kmalloc_caches": "0xea0fd5fe",
+  "kmem_cache_alloc_trace": "0x5239aaef",
+  "memcpy": "0x4829a47e",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "put_device": "0x313a6dce",
+  "qcom_glink_native_probe": "0x0a5c0e2b",
+  "qcom_glink_native_remove": "0x149236da",
+  "qcom_glink_native_start": "0x44a1e069",
+  "qcom_glink_native_unregister": "0xfd2d5a1d",
+  "qcom_smem_alloc": "0x34b57571",
+  "qcom_smem_get": "0x5899664c"
+ },
+ "defined": [
+  "glink_smem_rx_advance",
+  "glink_smem_rx_avail",
+  "glink_smem_rx_peak",
+  "glink_smem_tx_avail",
+  "glink_smem_tx_write",
+  "qcom_glink_smem_register",
+  "qcom_glink_smem_release",
+  "qcom_glink_smem_start",
+  "qcom_glink_smem_unregister"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "name": "cpufreq_userspace",
+ "file": "cpufreq_userspace.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__cpufreq_driver_target": "0xe43e2cff",
+  "__per_cpu_offset": "0x280f9f14",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "cpufreq_register_governor": "0xbd5db9fc",
+  "cpufreq_unregister_governor": "0x3d527b39",
+  "kfree": "0x037a0cba",
+  "kmalloc_caches": "0xea0fd5fe",
+  "kmem_cache_alloc_trace": "0x5239aaef",
+  "mutex_lock": "0xd5977bfb",
+  "mutex_unlock": "0xed55cabd",
+  "sprintf": "0x3c3ff9fd"
+ },
+ "defined": [
+  "cleanup_module",
+  "cpufreq_set",
+  "cpufreq_userspace_policy_exit",
+  "cpufreq_userspace_policy_init",
+  "cpufreq_userspace_policy_limits",
+  "cpufreq_userspace_policy_start",
+  "cpufreq_userspace_policy_stop",
+  "init_module",
+  "show_speed"
+ ]
+}

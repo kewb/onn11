@@ -1,0 +1,58 @@
+{
+ "name": "qcom_spmi_adc_tm5",
+ "file": "qcom-spmi-adc-tm5.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,spmi-adc-tm5",
+  "of:N*T*Cqcom,spmi-adc-tm5-iio",
+  "of:N*T*Cqcom,spmi-adc-tm5-iioC*",
+  "of:N*T*Cqcom,spmi-adc-tm5C*"
+ ],
+ "parms": [],
+ "depends": [
+  "qcom-vadc-common"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__stack_chk_fail": "0xc2c193d2",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "_dev_warn": "0xf4cff926",
+  "dev_get_regmap": "0xeed7d9a5",
+  "devm_kmalloc": "0x8dbcad91",
+  "devm_of_iio_channel_get_by_name": "0xc63a2463",
+  "devm_request_threaded_irq": "0x694339ce",
+  "devm_thermal_zone_of_sensor_register": "0x2175282e",
+  "iio_read_channel_processed": "0x2435705d",
+  "of_device_get_match_data": "0x14d7a873",
+  "of_device_is_compatible": "0xb953c4ef",
+  "of_find_property": "0xba82ac8f",
+  "of_get_next_available_child": "0x31a7e68c",
+  "of_parse_phandle_with_fixed_args": "0x89104b27",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "platform_get_irq": "0x26642b9c",
+  "qcom_adc5_avg_samples_from_dt": "0x53546ecd",
+  "qcom_adc5_decimation_from_dt": "0x47f699dd",
+  "qcom_adc5_hw_settle_time_from_dt": "0x4e64cdb9",
+  "qcom_adc5_prescaling_from_dt": "0xc61e7a34",
+  "qcom_adc_tm5_temp_volt_scale": "0x39885d6b",
+  "regmap_bulk_read": "0xcf01e6f2",
+  "regmap_bulk_write": "0x77a2f325",
+  "regmap_update_bits_base": "0x7725a34d",
+  "thermal_zone_device_update": "0x45c436a9"
+ },
+ "defined": [
+  "adc_tm5_get_temp",
+  "adc_tm5_isr",
+  "adc_tm5_probe",
+  "adc_tm5_register_tzd",
+  "adc_tm5_set_trips",
+  "cleanup_module",
+  "init_module"
+ ]
+}

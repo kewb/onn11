@@ -1,0 +1,48 @@
+{
+ "name": "cnss_prealloc",
+ "file": "cnss_prealloc.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-dirty SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [],
+ "parms": [],
+ "depends": [],
+ "softdeps": [],
+ "exports": {
+  "cnss_deinitialize_prealloc_pool": "0x9935df72",
+  "cnss_initialize_prealloc_pool": "0x6e55144e",
+  "wcnss_pre_alloc_reset": "0x82956cff",
+  "wcnss_prealloc_check_memory_leak": "0x64bee726",
+  "wcnss_prealloc_get": "0xdff15e8a",
+  "wcnss_prealloc_put": "0x0521fc53"
+ },
+ "imports": {
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_printk": "0x92997ed8",
+  "kmem_cache_create_usercopy": "0xef61a739",
+  "kmem_cache_destroy": "0xe348b38a",
+  "mempool_alloc": "0xc3762aec",
+  "mempool_alloc_slab": "0xc972449f",
+  "mempool_create": "0x1953c958",
+  "mempool_destroy": "0x9034a696",
+  "mempool_free": "0xa897e3e7",
+  "mempool_free_slab": "0x8a99a016",
+  "memstart_addr": "0x9688de8b",
+  "of_device_is_available": "0x695f563a",
+  "of_find_node_with_property": "0x99a55dda",
+  "pfn_is_map_memory": "0x6da467cb"
+ },
+ "defined": [
+  "cleanup_module",
+  "cnss_assign_prealloc_pool",
+  "cnss_deinitialize_prealloc_pool",
+  "cnss_initialize_prealloc_pool",
+  "init_module",
+  "mempool_alloc_slab",
+  "mempool_free_slab",
+  "wcnss_pre_alloc_reset",
+  "wcnss_prealloc_check_memory_leak",
+  "wcnss_prealloc_get",
+  "wcnss_prealloc_put"
+ ]
+}

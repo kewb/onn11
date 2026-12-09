@@ -1,0 +1,40 @@
+{
+ "name": "qcom_pon",
+ "file": "qcom-pon.ko",
+ "vermagic_tail": "SMP preempt mod_unload modversions aarch64",
+ "vermagic": "5.15.148-ab05202015 SMP preempt mod_unload modversions aarch64",
+ "license": "GPL v2",
+ "aliases": [
+  "of:N*T*Cqcom,pm8916-pon",
+  "of:N*T*Cqcom,pm8916-ponC*",
+  "of:N*T*Cqcom,pm8998-pon",
+  "of:N*T*Cqcom,pm8998-ponC*",
+  "of:N*T*Cqcom,pms405-pon",
+  "of:N*T*Cqcom,pms405-ponC*"
+ ],
+ "parms": [],
+ "depends": [
+  "reboot-mode"
+ ],
+ "softdeps": [],
+ "exports": {},
+ "imports": {
+  "__platform_driver_register": "0xfc45e713",
+  "__ubsan_handle_cfi_check_fail_abort": "0xdf7a4c69",
+  "_dev_err": "0xfb83a2a6",
+  "dev_get_regmap": "0xeed7d9a5",
+  "devm_kmalloc": "0x8dbcad91",
+  "devm_of_platform_populate": "0xe74e115b",
+  "devm_reboot_mode_register": "0xf49059ac",
+  "of_device_get_match_data": "0x14d7a873",
+  "of_property_read_variable_u32_array": "0xa3a83f8c",
+  "platform_driver_unregister": "0xb68b66dd",
+  "regmap_update_bits_base": "0x7725a34d"
+ },
+ "defined": [
+  "cleanup_module",
+  "init_module",
+  "pm8916_pon_probe",
+  "pm8916_reboot_mode_write"
+ ]
+}
