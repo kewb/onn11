@@ -50,7 +50,8 @@ mm_tune
 # while it holds almost nothing. Keeps their size and priority.
 zram_lz4() {
   z=/sys/block/zram0
-  grep -q '\[lz4\]' $z/comp_algorithm && return
+  grep -q '\[lz4\]' $z/comp_algorithm &&
+    { [ ! -e $z/recomp_algorithm ] || grep -q '\[zstd\]' $z/recomp_algorithm; } && return
   grep -q zram0 /proc/swaps || return
   size=$(cat $z/disksize)
   # Magisk runs this under BusyBox ash, whose swapon applet does not take -p after the
@@ -58,6 +59,9 @@ zram_lz4() {
   /system/bin/swapoff /dev/block/zram0 || return
   echo 1 > $z/reset
   echo lz4 > $z/comp_algorithm || echo lzo-rle > $z/comp_algorithm
+  # K1.2+ kernels: zstd as the secondary algorithm for recompressing idle pages
+  # (zram_recompress below). Must be set before disksize.
+  [ -e $z/recomp_algorithm ] && echo "algo=zstd priority=1" > $z/recomp_algorithm
   echo "$size" > $z/disksize
   /system/bin/mkswap /dev/block/zram0 > /dev/null
   /system/bin/swapon -p 32758 /dev/block/zram0
@@ -86,6 +90,21 @@ late_tune() {
     echo 128 > $b/queue/read_ahead_kb
   done
 }
+# Idle-page recompression (K1.2+ kernels): every 30 minutes, recompress with zstd the zram
+# pages nobody touched since the previous pass, then mark everything idle again. Hot pages
+# stay lz4 (fast swap-in); cold ones shrink. Each page is recompressed at most once; the
+# kernel keeps the lz4 copy when zstd does not save a size class.
+zram_recompress() {
+  z=/sys/block/zram0
+  [ -e $z/recompress ] && grep -q '\[zstd\]' $z/recomp_algorithm || return
+  echo all > $z/idle
+  while sleep 1800; do
+    # the kernel does the work in the writing task, so write from a low-priority one
+    nice -n 19 /system/bin/sh -c "echo type=idle > $z/recompress"
+    echo all > $z/idle
+  done
+}
+
 (
   until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done
   # the script's boot_completed stage (zram setup) runs after this; re-apply once it ends
@@ -95,4 +114,5 @@ late_tune() {
   mm_tune
   zram_lz4
   late_tune
+  zram_recompress
 ) &
