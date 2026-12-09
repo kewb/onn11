@@ -398,8 +398,12 @@ static int cw_battery_get_property(struct power_supply *psy,
 
 	switch (psp) {
 	case POWER_SUPPLY_PROP_STATUS:
-		if (!cw->main_psy)
-			return -EINVAL;
+		if (!cw->main_psy) {
+			/* stock: no charger psy yet, so derive it from the current */
+			val->intval = cw->cw_current < 1 ? POWER_SUPPLY_STATUS_DISCHARGING :
+							   POWER_SUPPLY_STATUS_CHARGING;
+			break;
+		}
 		return power_supply_get_property(cw->main_psy, POWER_SUPPLY_PROP_STATUS, val);
 	case POWER_SUPPLY_PROP_CAPACITY:
 		val->intval = cw->capacity;
@@ -414,7 +418,7 @@ static int cw_battery_get_property(struct power_supply *psy,
 		val->intval = cw->voltage * 1000;
 		break;
 	case POWER_SUPPLY_PROP_CURRENT_NOW:
-		val->intval = cw->cw_current * 1000;
+		val->intval = cw->cw_current;	/* stock reports mA, unscaled */
 		break;
 	case POWER_SUPPLY_PROP_TECHNOLOGY:
 		val->intval = POWER_SUPPLY_TECHNOLOGY_LIPO;
@@ -433,7 +437,7 @@ static int cw_battery_get_property(struct power_supply *psy,
 		cw_get_prop_system_temp_level_max(cw, &val->intval);
 		break;
 	case POWER_SUPPLY_PROP_CHARGE_COUNTER:
-		val->intval = cw->design_capacity * cw->capacity * 10;
+		val->intval = cw->design_capacity * cw->capacity * 1000;	/* as stock */
 		break;
 	default:
 		return -EINVAL;
