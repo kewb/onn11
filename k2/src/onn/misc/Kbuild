@@ -1,1 +1,1 @@
-obj-m += usb_otp.o boe_bias_driver.o boe_backlight.o
+obj-m += usb_otp.o boe_bias_driver.o boe_backlight.o cw2218_fuel_gauge.o
