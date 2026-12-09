@@ -45,7 +45,7 @@ for f in sorted(glob.glob(os.path.join(K2, "docs", "group-*.json"))):
         groups[m] = (gname, g["pass"])
 
 rows = []
-counts = {"PASS": 0, "PASS (CRC-pinned)": 0, "GROUP-PASS": 0, "FAIL": 0, "not built": 0}
+counts = {"PASS": 0, "PASS (CRC-pinned)": 0, "PASS (functional gap)": 0, "GROUP-PASS": 0, "FAIL": 0, "not built": 0}
 for f in sorted(glob.glob(os.path.join(K2, "spec", "*.json"))):
     s = json.load(open(f))
     ko, name = s["file"], s["name"]
@@ -73,8 +73,10 @@ for f in sorted(glob.glob(os.path.join(K2, "spec", "*.json"))):
         else:
             state = "FAIL"
             why = "; ".join(g.get("fail", [])[:2])
-    counts[state] += 1
     gap = gaps.get(name, {}).get("vendor", {})
+    if state == "PASS" and gap:
+        state = "PASS (functional gap)"
+    counts[state] += 1
     gapcol = ", ".join(sorted(gap)) if gap else "-"
     note = notes.get(name, "")
     txt = (note + (" — " if note and why else "") + why).replace("|", "/")[:300]
@@ -88,6 +90,8 @@ print("  the rebuilt module can replace its stock binary alone, with every other
 print("- **PASS (CRC-pinned)** (swap unit *single*): passes the single-swap gate only because")
 print("  some export CRCs are set to the stock values (`k2/docs/crc-pins.json`, with the reason")
 print("  each pin is safe). Counted apart from PASS.")
+print("- **PASS (functional gap)**: passes the gate but lacks vendor hooks stock calls (see")
+print("  *functional gap*); do not swap it. Counted apart from PASS.")
 print("- **GROUP-PASS** (swap unit *group X*): fails alone only on CRCs shared with other modules;")
 print("  the group gate (`k2/tools/groupgate.py`) passes for the closed set X, which must be")
 print("  swapped together. Never counted as a single-swap PASS.")
@@ -96,8 +100,8 @@ print("  (`k2/tools/importgap.py`). The module links, but does not behave like s
 print("  until the gap is closed.")
 print("- Modules reconstructed from the stock binaries are interface-equivalent and need a device")
 print("  test (see notes).\n")
-print("PASS %d · PASS (CRC-pinned) %d · GROUP-PASS %d · FAIL %d · not built %d · of %d stock vendor modules\n" %
-      (counts["PASS"], counts["PASS (CRC-pinned)"], counts["GROUP-PASS"], counts["FAIL"],
+print("PASS %d · PASS (CRC-pinned) %d · PASS (functional gap) %d · GROUP-PASS %d · FAIL %d · not built %d · of %d stock vendor modules\n" %
+      (counts["PASS"], counts["PASS (CRC-pinned)"], counts["PASS (functional gap)"], counts["GROUP-PASS"], counts["FAIL"],
        counts["not built"], len(rows)))
 print("| module | source (tree, dir) | gate | swap unit | fidelity | functional gap | notes |")
 print("|---|---|---|---|---|---|---|")

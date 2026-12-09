@@ -73,6 +73,10 @@ dataipa's Kbuild includes `$(srctree)/../../vendor/...`.
 ```
 tools/build-msm.sh <kp>/msm-kernel <kp>/out 30      # kernel + in-tree modules
 tools/build-techpacks.sh <kp>                       # all techpacks, dependency order
+tools/fts-stage.sh                                  # vendor/onn/focaltech (+ firmware from the stock .ko)
+tools/aw882xx-stage.sh                              # vendor/onn/aw882xx
+cp -r src/onn/{misc,sgm,tcpc,awinic_sar} <kp>/vendor/onn/   # the rest, as committed
+tools/build-ext.sh <kp> vendor/onn/<dir>            # each vendor/onn dir
 tools/gate-tree.sh gate.json <kp>/out <kp>/vendor   # gate every stock-named .ko
 tools/status.py <kp> gate.json > docs/MODULES.md
 ```
