@@ -37,3 +37,13 @@ persist.sys.saupwk_test=true
 # look up android.hardware.radio.config@1.0::IRadioConfig/default once a second forever (20 lookups/20 s
 # with no, 0 with yes; A/B with a phone process restart each). Nothing lost: there is no radio.
 ro.radio.noril=yes
+
+# SurfaceFlinger vsync timing at 90 Hz (11.1 ms period). The onn. vendor sets late SF -5 ms and
+# late app +1 ms: SF starts each frame 16.1 ms before it is shown and the app 32.3 ms before, about
+# three frames from input to display. Late SF +1 ms / app -4 ms keeps the app's 16.1 ms budget,
+# cuts SF's to 10.1 ms (enough for display-hardware composition) and shortens the pipeline by
+# about 6 ms. Early and GPU-composition offsets keep the vendor -5 ms: when SF composites on the
+# Adreno 610 (launcher swipes, a sixth layer) it needs the longer budget, and SurfaceFlinger
+# switches to those offsets by itself after GPU-composed frames. Not measured before/after.
+debug.sf.high_fps_late_sf_phase_offset_ns=1000000
+debug.sf.high_fps_late_app_phase_offset_ns=-4000000
