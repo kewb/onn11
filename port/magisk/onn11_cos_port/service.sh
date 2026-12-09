@@ -43,10 +43,48 @@ mm_tune() {
   echo 100 > /proc/sys/vm/watermark_scale_factor
 }
 mm_tune
+
+# zram: lz4 instead of lzo-rle. Both reach a similar ratio on app memory (3.7x measured with
+# lzo-rle), lz4 decompresses faster, so swapped-out apps come back sooner. The algorithm can
+# only change on an empty device, so redo the swap right after the boot scripts set it up,
+# while it holds almost nothing. Keeps their size and priority.
+zram_lz4() {
+  z=/sys/block/zram0
+  grep -q '\[lz4\]' $z/comp_algorithm && return
+  grep -q zram0 /proc/swaps || return
+  size=$(cat $z/disksize)
+  # Magisk runs this under BusyBox ash, whose swapon applet does not take -p after the
+  # device; call the system tools, options first.
+  /system/bin/swapoff /dev/block/zram0 || return
+  echo 1 > $z/reset
+  echo lz4 > $z/comp_algorithm || echo lzo-rle > $z/comp_algorithm
+  echo "$size" > $z/disksize
+  /system/bin/mkswap /dev/block/zram0 > /dev/null
+  /system/bin/swapon -p 32758 /dev/block/zram0
+  grep -q zram0 /proc/swaps || log -t onn11 "zram_lz4: swap did not come back on"
+}
+
+# Late tuning, written after the vendor post_boot script, which resets these:
+# - swappiness 100 -> 150: file-cache refaults outnumbered anon ones about 7:1 (555k vs 82k)
+#   while switching 4 apps, so reclaim was dropping page cache apps still needed instead of
+#   compressing idle anon pages into zram.
+# - I/O scheduler bfq -> mq-deadline, read-ahead 512 -> 128 KB on the UFS LUNs. bfq costs CPU
+#   per request on fast flash, and 512 KB read-ahead wastes RAM on a 4 GB device. Background
+#   I/O stays deprioritized: init.rc sets blkio.prio.class, which mq-deadline honors.
+late_tune() {
+  echo 150 > /proc/sys/vm/swappiness
+  for b in /sys/block/sd?; do
+    echo mq-deadline > $b/queue/scheduler
+    echo 128 > $b/queue/read_ahead_kb
+  done
+}
 (
   until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done
   # the script's boot_completed stage (zram setup) runs after this; re-apply once it ends
   sleep 20
   until [ "$(getprop init.svc.init.oplus.nandswap.sh)" != running ]; do sleep 2; done
+  until [ "$(getprop vendor.post_boot.parsed)" = 1 ]; do sleep 2; done
   mm_tune
+  zram_lz4
+  late_tune
 ) &
