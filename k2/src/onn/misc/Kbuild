@@ -1,0 +1,1 @@
+obj-m += usb_otp.o boe_bias_driver.o boe_backlight.o
