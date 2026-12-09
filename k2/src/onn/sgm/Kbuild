@@ -1,0 +1,1 @@
+obj-m += sgm41513_charger.o sgm41543d_charger.o
