@@ -60,6 +60,11 @@ wr(f, t)
 
 f = "aw882xx.c"
 t = rd(f)
+# hw_params logs rate/width at info level in stock (imports snd_pcm_format_width)
+t = sub(t, 'aw_dev_dbg(aw882xx->dev, "stream capture requested rate',
+        'aw_dev_info(aw882xx->dev, "stream capture requested rate', f)
+t = sub(t, 'aw_dev_dbg(aw882xx->dev, "stream playback requested rate',
+        'aw_dev_info(aw882xx->dev, "stream playback requested rate', f)
 # kcontrols by sound-channel
 for c in ("prof", "switch", "monitor"):
     t = sub(t, 'snprintf(kctl_name, AW_NAME_BUF_MAX, "aw_dev_%%d_%s", aw882xx->index);' % c,

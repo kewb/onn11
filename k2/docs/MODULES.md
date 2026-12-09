@@ -26,7 +26,7 @@ PASS 277 · PASS (CRC-pinned) 1 · GROUP-PASS 5 · FAIL 0 · not built 0 · of 2
 | audio_pkt_dlkm | audio-kernel ipc | PASS | single | 1.0 | - | - |
 | audio_prm_dlkm | audio-kernel dsp | PASS | single | 1.0 | - | - |
 | audpkt_ion_dlkm | audio-kernel dsp | PASS | single | 1.0 | - | - |
-| aw882xx_dlkm | onn/aw882xx | PASS | single | 0.976 | - | Motorola Awinic source + onn rename-flag naming (aw882xx_smartpa_<ch>, aw882xx-aif-<ch>) and aw_dev_<ch>_volume control as in stock: interface-equivalent, needs device test |
+| aw882xx_dlkm | onn/aw882xx | PASS | single | 0.976 | - | Motorola Awinic source + onn rename-flag naming (aw882xx_smartpa_<ch>, aw882xx-aif-<ch>) and aw_dev_<ch>_volume control as in stock (its range is not verified against stock; no stock mixer path sets it); imports equal stock: interface-equivalent, needs device test |
 | awinic_sar | onn/awinic_sar | PASS | single | 0.767 | - | Motorola Awinic SAR source, aw963xx only, stock input names; sysfs nodes match stock; no known userspace consumers (SAR registry is on the sensor DSP); needs device test |
 | bam_dma | msm-kernel drivers/dma/qcom | PASS | single | 1.0 | - | - |
 | bcl_pmic5 | msm-kernel drivers/thermal/qcom | PASS | single | 1.0 | - | - |

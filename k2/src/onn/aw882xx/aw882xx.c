@@ -367,12 +367,12 @@ static int aw882xx_hw_params(struct snd_pcm_substream *substream,
 		aw_componet_codec_ops.codec_get_drvdata(codec);
 
 	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
-		aw_dev_dbg(aw882xx->dev, "stream capture requested rate: %d, sample size: %d",
+		aw_dev_info(aw882xx->dev, "stream capture requested rate: %d, sample size: %d",
 				params_rate(params), params_width(params));
 	}
 
 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
-		aw_dev_dbg(aw882xx->dev, "stream playback requested rate: %d, sample size: %d",
+		aw_dev_info(aw882xx->dev, "stream playback requested rate: %d, sample size: %d",
 				params_rate(params), params_width(params));
 	}
 
