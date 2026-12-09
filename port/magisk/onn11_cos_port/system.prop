@@ -39,15 +39,19 @@ persist.sys.saupwk_test=true
 ro.radio.noril=yes
 
 # SurfaceFlinger vsync timing at 90 Hz (11.1 ms period). The onn. vendor sets late SF -5 ms and
-# late app +1 ms: SF starts each frame 16.1 ms before it is shown and the app 32.3 ms before, about
-# three frames from input to display. Late SF +1 ms / app -4 ms keeps the app's 16.1 ms budget,
-# cuts SF's to 10.1 ms (enough for display-hardware composition) and shortens the pipeline by
-# about 6 ms. Early and GPU-composition offsets keep the vendor -5 ms: when SF composites on the
-# Adreno 610 (launcher swipes, a sixth layer) it needs the longer budget, and SurfaceFlinger
-# switches to those offsets by itself after GPU-composed frames. The early and GPU app offsets
-# default to the late app value when unset, so pin them to the vendor's effective +1 ms;
-# otherwise -4 ms carries over and lengthens the pipeline by 5 ms during swipes.
-# Seen on device: late app -4 ms applied; during an injected swipe SF used the early -5 ms.
+# late app +1 ms: SF starts each frame 16.1 ms before it is shown and the app 32.3 ms before.
+# Late SF +1 ms / app -4 ms keeps the app's 16.1 ms budget, cuts SF's to 10.1 ms (enough for
+# display-hardware composition) and takes about 6 ms off input-to-display.
+# - enable_advanced_sf_phase_offset=0: with the vendor's 1, SurfaceFlinger takes its SF offset
+#   from the display HAL (-4999999 ns for every set) and ignores the high_fps_*_sf props; the
+#   app props still applied, which made the pipeline 5 ms longer. With 0 the props are used.
+# - The early and GPU app offsets default to the late app value when unset; pin them to the
+#   vendor's +1 ms. Early and GPU SF offsets keep the vendor -5 ms (high_fps_early_phase_offset_ns,
+#   high_fps_early_gl_phase_offset_ns from vendor build.prop): SF composites on the Adreno 610
+#   during launcher swipes and switches to these by itself.
+# Seen on device (dumpsys SurfaceFlinger): late app -4 / SF +1, early and GL app +1 / SF -5.
+# 20 launcher swipes at ~2 min uptime: 0 new SF missed frames. No vendor-timing A/B yet.
+debug.sf.enable_advanced_sf_phase_offset=0
 debug.sf.high_fps_late_sf_phase_offset_ns=1000000
 debug.sf.high_fps_late_app_phase_offset_ns=-4000000
 debug.sf.high_fps_early_app_phase_offset_ns=1000000
