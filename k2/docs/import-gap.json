@@ -1,0 +1,697 @@
+{
+ "adsp_loader_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "arm_smmu": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "audio_pkt_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "audio_prm_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "audpkt_ion_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "bam_dma": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "bcl_pmic5": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "bcl_soc": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "boe_backlight": {
+  "kernel": [
+   "memset"
+  ],
+  "vendor": {}
+ },
+ "boe_bias_driver": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "bolero_cdc_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "boot_stats": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "bt_fm_slim": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "btpower": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "bwmon": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "camera": {
+  "kernel": [
+   "gpiod_direction_output_raw"
+  ],
+  "vendor": {}
+ },
+ "cdsprm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "cfg80211": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "cnss_nl": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "cnss_prealloc": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "cnss_utils": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "core_hang_detect": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "coresight": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "cpu_hotplug": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "cpufreq_ondemand": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "cpufreq_userspace": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "cqhci": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "cw2218_fuel_gauge": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "cx_ipeak": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "cx_ipeak_cdev": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "dcc_v2": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "ehset": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "eud": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "f_fs_ipc_log": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "glink_pkt": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "glink_probe": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "gpr_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "gsim": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "guestvm_loader": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "hdcp_qseecom_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "heap_mem_ext_v01": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "hung_task_enh": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "icnss2": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "ipa_clientsm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "ipa_fmwk": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "ipam": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "ipanetm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "lmh_cpu_vdd_cdev": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "machine_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "mbhc_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "mdt_loader": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "mem_buf": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "mem_buf_dev": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "memlat": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "memory_dump_v2": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "minidump": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "mmrm_test_module": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "msm_dma_iommu_mapping": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "msm_drm": {
+  "kernel": [],
+  "vendor": {
+   "bias_set_power": "boe_bias_driver",
+   "boe_update_brightness": "boe_backlight",
+   "fts_data": "focaltech_fts",
+   "fts_lcd_read_esd_status": "focaltech_fts",
+   "fts_notifier_callback_init": "focaltech_fts",
+   "lcd_need_reset": "focaltech_fts",
+   "singal_wake_flags": "focaltech_fts",
+   "tp_reset_gpio_symbol": "focaltech_fts"
+  }
+ },
+ "msm_geni_serial": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "msm_gpi": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "msm_kgsl": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "msm_lmh_dcvs": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "msm_memshare": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "msm_performance": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "msm_qmp": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "msm_sharedmem": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "msm_sysstats": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "msm_video": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "nvmem_qfprom": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "panel_event_notifier": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "pdr_interface": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "pinctrl_lpi_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "pmic_glink": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "q6_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "q6_notifier_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "q6_pdr_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qce50_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_cpu_vendor_hooks": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_dma_heaps": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_glink": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_glink_rpm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_glink_smem": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_glink_spss": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_hwspinlock": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_iommu_debug": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_iommu_util": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_ipc_logging": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_logbuf_vh": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_lpm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_pil_info": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_q6v5": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_q6v5_pas": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_ramdump": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_smd": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_soc_wdt": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_spss": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_sysmon": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_tsens": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qcom_wdt_core": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qmi_helpers": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qrng_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qrtr": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qseecom_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qti_battery_charger": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qti_battery_debug": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qti_cpufreq_cdev": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qti_devfreq_cdev": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qti_qmi_cdev": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qti_qmi_sensor": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "qti_userspace_cdev": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "rdbg": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "refgen": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "regulator_cdev": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "rmnet_core": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "rmnet_ctl": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "rmnet_wlan": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "rndisipam": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "rpm_master_stat": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "rpm_smd_cooling_device": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "rproc_qcom_common": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "rq_stats": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "rt_pd_manager": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "rx_macro_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "secure_buffer": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "sg": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "sgm41513_charger": {
+  "kernel": [
+   "power_supply_unregister"
+  ],
+  "vendor": {}
+ },
+ "sgm41543d_charger": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "slimbus": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "smcinvoke_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "smem": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "smp2p": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "smp2p_sleepstate": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "snd_event_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "soc_sleep_stats": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "socinfo": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "spf_core_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "sps_drv": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "stm_console": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "stm_core": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "stm_ftrace": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "stm_p_basic": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "stm_p_ost": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "stub_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "swr_ctrl_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "swr_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "tcpc_class": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "tcpc_rt1711h": {
+  "kernel": [
+   "_printk",
+   "complete",
+   "completion_done",
+   "device_init_wakeup",
+   "devm_kasprintf",
+   "of_find_node_by_name",
+   "pm_wakeup_dev_event"
+  ],
+  "vendor": {}
+ },
+ "thermal_pause": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "tx_macro_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "tz_log_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "ucsi_glink": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "ufs_qcom": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "usb_bam": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "usb_f_ccid": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "usb_f_cdev": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "usb_f_diag": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "usb_f_gsi": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "usb_f_qdss": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "usb_otp": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "usbpd": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "va_macro_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "wcd937x_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "wcd937x_slave_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "wcd9xxx_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "wcd_core_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "wlan_firmware_service": {
+  "kernel": [],
+  "vendor": {}
+ },
+ "wsa881x_analog_dlkm": {
+  "kernel": [],
+  "vendor": {}
+ }
+}
