@@ -6,6 +6,24 @@ MODDIR=${0%/*}
   CLASSPATH=$MODDIR/onn11compat.jar exec app_process /system/bin onn11.Compat
 ) > /dev/onn11compat.log 2>&1 &
 
+# OPLUS kernel modules built from OPPO's SM6225 source against our kernel (port/oplus-kmod).
+# ColorOS's framework hooks into /proc/oplus_scheduler when system_server starts, so they load
+# here, before zygote. Loaded only on the exact kernel they were built for. Boot guard: the
+# marker is cleared by service.sh at boot_completed; if a boot with the modules never got
+# there, the next boot skips them (delete the marker to retry).
+KMOD=$MODDIR/kmod
+GUARD=/data/adb/onn11_kmod_booting
+if [ -d $KMOD ] && [ -f $KMOD/release ] && [ "$(cat $KMOD/release)" = "$(uname -r)" ]; then
+  if [ -f $GUARD ]; then
+    log -t onn11 "kmod: previous boot with OPLUS modules did not complete; skipping them"
+  else
+    touch $GUARD
+    for m in $(cat $KMOD/load); do
+      insmod $KMOD/$m.ko || log -t onn11 "kmod: insmod $m failed"
+    done
+  fi
+fi
+
 # Hardware features the onn. tablet does not have. ColorOS reads /my_stock permissions after
 # AOSP applies <unavailable-feature>, so mask them in the OPLUS file itself (before zygote).
 # android.hardware.biometrics.face: no face HAL; FaceService would wait forever for the

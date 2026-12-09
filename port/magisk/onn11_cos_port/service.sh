@@ -107,6 +107,8 @@ zram_recompress() {
 
 (
   until [ "$(getprop sys.boot_completed)" = 1 ]; do sleep 2; done
+  # boot completed with the OPLUS modules loaded (post-fs-data.sh): clear the boot guard
+  rm -f /data/adb/onn11_kmod_booting
   # the script's boot_completed stage (zram setup) runs after this; re-apply once it ends
   sleep 20
   until [ "$(getprop init.svc.init.oplus.nandswap.sh)" != running ]; do sleep 2; done

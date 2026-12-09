@@ -19,3 +19,14 @@ allow mediaserver default_android_service service_manager find
 # wakelocks held from boot, which blocks suspend. With find allowed the lookup returns null and the
 # stack initialises normally.
 allow radio default_android_service service_manager find
+# OPLUS sched_assist (port/oplus-kmod, loaded by post-fs-data.sh) creates /proc/oplus_scheduler.
+# ColorOS tags UX threads through it from system_server, SurfaceFlinger, audio and every app
+# (libgui / libandroid_runtime write im_flag_app / ux_task_app), as on stock ColorOS. The onn.
+# policy has no label for it, so give it its own type instead of opening up generic proc.
+# mlstrustedobject: apps run with MLS categories and write it from every app (one statement:
+# separate typeattribute lines for mlstrustedobject were dropped at boot).
+type onn11_oplus_sched_proc { fs_type proc_type mlstrustedobject }
+genfscon proc /oplus_scheduler u:object_r:onn11_oplus_sched_proc:s0
+allow { appdomain system_server surfaceflinger audioserver mediaserver bootanim radio } onn11_oplus_sched_proc dir { search getattr }
+allow { appdomain system_server surfaceflinger audioserver mediaserver bootanim radio } onn11_oplus_sched_proc file { open read write append getattr ioctl }
+# system_server sets UX flags through ioctls on ux_task (sched_assist magic 0x27)

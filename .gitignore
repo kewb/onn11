@@ -18,3 +18,4 @@ __pycache__/
 # kbuild-generated module glue and extracted vendor touch firmware (rebuilt by k2/tools/fts-stage.sh)
 k2/src/**/*.mod.c
 k2/src/onn/focaltech/fw_onn_*.i
+*.ko
