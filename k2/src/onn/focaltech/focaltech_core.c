@@ -58,8 +58,26 @@
 /*****************************************************************************
 * Global variable or extern global variabls/functions
 *****************************************************************************/
+/*
+ * onn ABI pin. Stock msm_drm imports fts_data and fts_notifier_callback_init
+ * with CRCs computed over onn's private struct fts_ts_data, whose member names
+ * are not recoverable from the binaries. msm_drm never dereferences the
+ * struct: its only use (dsi_panel_get, msm_drm.ko 0x11cb9c) loads fts_data and
+ * passes it to fts_notifier_callback_init(struct fts_ts_data *), which returns
+ * int; that prototype is the same on both sides. The layout difference is
+ * therefore invisible to the consumer, so these two exports are hidden from
+ * genksyms and carry the stock CRCs instead.
+ */
+#ifdef __GENKSYMS__
+#define FTS_EXPORT_PINNED(sym)
+#else
+#define FTS_EXPORT_PINNED(sym) EXPORT_SYMBOL(sym)
+/* EXPORT_SYMBOL declares __crc_<sym> weak; give it the stock value */
+asm(".set __crc_fts_data, 0x5b4686de\n"
+    ".set __crc_fts_notifier_callback_init, 0x355b2682\n");
+#endif
 struct fts_ts_data *fts_data;
-EXPORT_SYMBOL(fts_data);
+FTS_EXPORT_PINNED(fts_data);
 
 u32 tp_reset_gpio_symbol;
 EXPORT_SYMBOL(tp_reset_gpio_symbol);
@@ -1972,7 +1990,7 @@ int fts_notifier_callback_init(struct fts_ts_data *ts_data)
     notifier_inited = true;
     return 0;
 }
-EXPORT_SYMBOL(fts_notifier_callback_init);
+FTS_EXPORT_PINNED(fts_notifier_callback_init);
 
 static int fts_notifier_callback_exit(struct fts_ts_data *ts_data)
 {
