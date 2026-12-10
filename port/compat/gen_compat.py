@@ -134,6 +134,8 @@ public final class Compat {{
     public static void main(String[] args) throws Exception {{
         android.os.Looper.prepareMainLooper();
 {registrations}
+        new Thread(new TouchScan(), "onn11-touch").start();
+        new Thread(new Defaults(), "onn11-defaults").start();
         android.os.Looper.loop();
     }}
 }}

@@ -422,6 +422,8 @@ public final class Compat {
         add("vendor.oplus.hardware.urcc.IUrcc/default", new Urcc());
         add("vendor.oplus.hardware.charger.ICharger/default", new Charger());
         add("vendor.qti.qspmhal.IQspmhal/default", new Qspmhal());
+        new Thread(new TouchScan(), "onn11-touch").start();
+        new Thread(new Defaults(), "onn11-defaults").start();
         android.os.Looper.loop();
     }
 }
