@@ -1,0 +1,61 @@
+# onn. 11 Tablet Pro: ColorOS 17 port glue, baked into system_ext.
+# Replaces the Magisk module onn11_cos_port (post-fs-data.sh, service.sh); see port/release/README.md.
+
+# OPLUS AIDL stand-ins, touch active scan and settings defaults (port/compat). Started at
+# post-fs-data as the module did: SurfaceFlinger, mediaserver and system_server look the
+# services up as they start.
+service onn11_compat /system_ext/bin/onn11_compat
+    user root
+    group system
+    disabled
+    stdio_to_kmsg
+
+on post-fs-data
+    start onn11_compat
+
+# Memory and I/O tuning, written once the vendor post_boot script and ColorOS's
+# init.oplus.nandswap.sh (boot_completed stage) have both run, since both reset these.
+# A vendor rc cannot trigger on init.svc.* (unexported property), so this lives here.
+#
+# - Multi-gen LRU on (nandswap writes 0: OPLUS kernels reclaim through hybridswap, which
+#   GKI lacks). Core only; this arm64 kernel has no mm-walk. Halved direct reclaim in the
+#   first minutes after boot (first launcher run at ~7 min uptime: jank 11.5% -> 8.4%,
+#   99th pct 300 -> 69 ms; one run each). min_ttl_ms stays 0: lmkd decides kills.
+# - watermark_scale_factor 32 -> 100: kswapd starts earlier (not measured alone).
+# - swappiness 100 -> 150: file-cache refaults outnumbered anon ones about 7:1 (555k vs 82k)
+#   while switching 4 apps, so reclaim dropped page cache apps still needed instead of
+#   compressing idle anon pages into zram.
+# - uclamp latency_sensitive for top-app, foreground and systemui: the AOSP/Pixel hint that
+#   makes the scheduler prefer an idle CPU over packing. ColorOS gets this from OPLUS kernel
+#   UX hooks that GKI does not have. Launcher swipes: janky frames 11.0/10.9% -> 9.3/9.9%.
+# - mq-deadline instead of bfq and read-ahead 512 -> 128 KB on the UFS LUNs: bfq costs CPU
+#   per request on fast flash, 512 KB read-ahead wastes RAM on a 4 GB device. Background
+#   I/O stays deprioritized (init.rc sets blkio.prio.class, which mq-deadline honours).
+on property:vendor.post_boot.parsed=1 && property:init.svc.init.oplus.nandswap.sh=stopped
+    write /sys/kernel/mm/lru_gen/enabled y
+    write /proc/sys/vm/watermark_scale_factor 100
+    write /proc/sys/vm/swappiness 150
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/systemui/cpu.uclamp.latency_sensitive 1
+    write /sys/block/sda/queue/scheduler mq-deadline
+    write /sys/block/sdb/queue/scheduler mq-deadline
+    write /sys/block/sdc/queue/scheduler mq-deadline
+    write /sys/block/sdd/queue/scheduler mq-deadline
+    write /sys/block/sde/queue/scheduler mq-deadline
+    write /sys/block/sdf/queue/scheduler mq-deadline
+    write /sys/block/sda/queue/read_ahead_kb 128
+    write /sys/block/sdb/queue/read_ahead_kb 128
+    write /sys/block/sdc/queue/read_ahead_kb 128
+    write /sys/block/sdd/queue/read_ahead_kb 128
+    write /sys/block/sde/queue/read_ahead_kb 128
+    write /sys/block/sdf/queue/read_ahead_kb 128
+    start onn11_zram
+
+# zram lz4 + zstd idle recompression (onn11_zram.sh). Labelled nandswap_exec, so it runs in
+# ColorOS's own nandswap domain, which may already reset zram and swap.
+service onn11_zram /system_ext/bin/onn11_zram.sh
+    user root
+    group system
+    disabled
+    oneshot

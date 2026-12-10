@@ -1,0 +1,100 @@
+; onn11: ColorOS 17 port policy for the onn. 11 Tablet Pro, appended to system_ext_sepolicy.cil
+; (and system_ext_sepolicy_debug.cil). Replaces the Magisk module's sepolicy.rule.
+; init compiles the policy on the device (the plat hash never matches the onn. vendor's
+; precompiled policy), so these statements take effect without touching the vendor.
+
+; --- onn11_compat: OPLUS AIDL stand-ins (IPerformance, IUrcc, ICharger, IQspmhal), touch
+; active scan and settings defaults; Java on app_process, started by init (onn11.rc). ---
+(type onn11_compat)
+(roletype object_r onn11_compat)
+(typeattributeset domain (onn11_compat))
+(typeattributeset coredomain (onn11_compat))
+(type onn11_compat_exec)
+(roletype object_r onn11_compat_exec)
+(typeattributeset exec_type (onn11_compat_exec))
+(typeattributeset file_type (onn11_compat_exec))
+(typeattributeset system_file_type (onn11_compat_exec))
+
+; init_daemon_domain(onn11_compat), as the donor declares horae
+(typetransition init onn11_compat_exec process onn11_compat)
+(allow init onn11_compat_exec (file (read getattr map execute open)))
+(allow init onn11_compat (process (transition siginh rlimitinh)))
+(dontaudit init onn11_compat (process (noatsecure)))
+(allow onn11_compat onn11_compat_exec (file (read getattr map execute open entrypoint)))
+
+; launcher script (sh) -> app_process; getprop (toolbox) and cmd (system_file) for Defaults
+(allow onn11_compat shell_exec (file (read getattr map execute open)))
+(allow onn11_compat zygote_exec (file (read getattr map execute open execute_no_trans)))
+(allow onn11_compat toolbox_exec (file (read getattr map execute open execute_no_trans)))
+(allow onn11_compat system_file (file (read getattr map execute open execute_no_trans)))
+
+; binder_use(onn11_compat)
+(allow onn11_compat binder_device (chr_file (ioctl read write getattr map open)))
+(allow onn11_compat servicemanager (binder (call transfer)))
+(allow servicemanager onn11_compat (binder (transfer)))
+(allow onn11_compat servicemanager (fd (use)))
+(allow servicemanager onn11_compat (dir (search)))
+(allow servicemanager onn11_compat (file (read open)))
+(allow servicemanager onn11_compat (process (getattr)))
+
+; self: ART userfaultfd GC, logd socket, thread priorities, /proc/self
+(allow onn11_compat onn11_compat (anon_inode (create ioctl read map)))
+(allow onn11_compat onn11_compat (unix_dgram_socket (create connect read write)))
+(allow onn11_compat onn11_compat (process (getsched setsched)))
+(allow onn11_compat onn11_compat (dir (search getattr read open)))
+(allow onn11_compat onn11_compat (file (read open getattr)))
+(allow onn11_compat onn11_compat (lnk_file (read)))
+; stdio_to_kmsg (onn11.rc): the daemon's System.out goes to the kernel log
+(allow onn11_compat kmsg_device (chr_file (write append getattr open)))
+
+; the services it registers, and who may use them (the module's sepolicy.rule list)
+(type onn11_compat_service)
+(roletype object_r onn11_compat_service)
+(typeattributeset service_manager_type (onn11_compat_service))
+(allow onn11_compat onn11_compat_service (service_manager (add find)))
+(typeattribute onn11_compat_client)
+(typeattributeset onn11_compat_client (system_server surfaceflinger system_app platform_app priv_app horae oiface mediaserver audioserver cameraserver))
+(allow onn11_compat_client onn11_compat_service (service_manager (find)))
+(allow onn11_compat_client onn11_compat (binder (call transfer)))
+(allow onn11_compat onn11_compat_client (binder (transfer)))
+(allow onn11_compat_client onn11_compat (fd (use)))
+
+; Defaults: cmd settings (binder to system_server, which uses the command's pipes)
+(allow onn11_compat settings_service (service_manager (find)))
+(allow onn11_compat system_server (binder (call transfer)))
+(allow onn11_compat system_server (fd (use)))
+(allow system_server onn11_compat (fifo_file (read write getattr)))
+
+; ICharger reads the onn. power_supply nodes; TouchScan reads the backlight
+(allow onn11_compat vendor_sysfs_battery_supply (dir (search read open)))
+(allow onn11_compat vendor_sysfs_battery_supply (file (read open getattr)))
+(allow onn11_compat vendor_sysfs_graphics (dir (search)))
+(allow onn11_compat vendor_sysfs_graphics (file (read open getattr)))
+
+; TouchScan: the FocalTech register node only (otherwise plain sysfs)
+(type onn11_touch_sysfs)
+(roletype object_r onn11_touch_sysfs)
+(typeattributeset fs_type (onn11_touch_sysfs))
+(typeattributeset sysfs_type (onn11_touch_sysfs))
+(genfscon sysfs "/devices/platform/soc/4ac0000.qcom,qupv3_0_geni_se/4a80000.spi/spi_master/spi0/spi0.0/fts_rw_reg" (u object_r onn11_touch_sysfs ((s0) (s0))))
+(allow onn11_compat onn11_touch_sysfs (file (read write open getattr)))
+
+; --- AIDL names that do not exist on the onn. but must answer "not found", not a denial ---
+; OPLUS telephony (OplusTelephonyController.initRILExt) looks up IRadioStable/OplusRadio0. Android 17
+; turns a find denial into a SecurityException; OplusTelephonyFactoryImpl then fails and the SMS
+; handlers hold 4 partial wakelocks from boot, which blocks suspend. With find allowed the lookup
+; returns null and the stack initialises normally.
+(type onn11_absent_service)
+(roletype object_r onn11_absent_service)
+(typeattributeset service_manager_type (onn11_absent_service))
+(allow radio onn11_absent_service (service_manager (find)))
+
+; --- debug build only (removed for release once the first boot's log is read) ---
+; The module let these domains find any unlabelled name. Kept, with auditallow, so the first
+; boot logs every name that is still used through it; each then gets a label like the above.
+(typeattribute onn11_legacy_find)
+(typeattributeset onn11_legacy_find (system_server surfaceflinger system_app platform_app priv_app horae oiface mediaserver radio))
+(allow onn11_legacy_find default_android_service (service_manager (find)))
+(auditallow onn11_legacy_find default_android_service (service_manager (find)))
+; onn11_compat permissive: its first boot logs every rule it still lacks without losing the services.
+(typepermissive onn11_compat)

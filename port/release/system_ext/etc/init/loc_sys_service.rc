@@ -1,0 +1,14 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# All rights reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+
+service loc_sys_service /system_ext/bin/loc_sys_service
+    class main
+    user system
+    group system
+    oneshot
+
+# onn11: not started. loc_sys_service waitForService()s vendor.qti.gnss.ILocAidlGnss/default,
+# which the onn. vendor does not serve, so it would poll servicemanager forever. Standard GNSS
+# (android.hardware.gnss AIDL) is unaffected. Lost: QTI location extensions (izat).
+# (Donor: "on early-boot / start loc_sys_service".)

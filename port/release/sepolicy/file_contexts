@@ -1,0 +1,3 @@
+# onn11 (appended to system_ext_file_contexts)
+/(system_ext|system/system_ext)/bin/onn11_compat    u:object_r:onn11_compat_exec:s0
+/(system_ext|system/system_ext)/bin/onn11_zram\.sh  u:object_r:nandswap_exec:s0

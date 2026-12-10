@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- onn11 port: features the donor (OnePlus Pad 4) declares that the onn. 11 Tablet Pro does not have.
+     With android.hardware.biometrics.face declared, FaceService registers and AOSP appends the
+     "virtual" face instance; with no real instance and no virtual face APEX in the donor, its
+     registry thread waits for IVirtualHal/virtual forever (servicemanager + init churn). -->
+<permissions>
+    <unavailable-feature name="android.hardware.biometrics.face" />
+</permissions>
