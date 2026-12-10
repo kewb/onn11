@@ -34,6 +34,11 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 FUSE = ROOT / 'tools/erofsfuse-deb/root'
+# Ubuntu's mkfs.erofs 1.7.1 wrote a corrupt my_product (fsck: unknown lcluster type); use the
+# erofs-utils the Lineage tree builds (MKFS_EROFS/FSCK_EROFS override).
+LINEAGE_BIN = Path.home() / 'android/lineage/out/host/linux-x86/bin'
+MKFS = os.environ.get('MKFS_EROFS', str(LINEAGE_BIN / 'mkfs.erofs'))
+FSCK = os.environ.get('FSCK_EROFS', str(LINEAGE_BIN / 'fsck.erofs'))
 
 
 class Mount:
@@ -237,11 +242,12 @@ def main(argv=None):
         tar_path = args.output.with_suffix('.tar')
         with tarfile.open(tar_path, 'w', format=tarfile.PAX_FORMAT) as tar:
             write_tar(tar, top, replacements, additions)
-    subprocess.run(['mkfs.erofs', '--quiet', f'-z{args.compress}', f'-C{args.pcluster}', f'-U{uuid}',
+    subprocess.run([MKFS, '--quiet', f'-z{args.compress}', f'-C{args.pcluster}', f'-U{uuid}',
                     '--tar=f', str(args.output), str(tar_path)], check=True)
     tar_path.unlink()
     print(f'source entries {len(before)}, added {len(additions)}, replaced {len(replacements)}')
 
+    subprocess.run([FSCK, '--extract', str(args.output)], check=True, stdout=subprocess.DEVNULL)
     with Mount(args.output) as top:
         after = manifest(top)
     diff = sorted(k for k in set(expected) | set(after) if expected.get(k) != after.get(k))
