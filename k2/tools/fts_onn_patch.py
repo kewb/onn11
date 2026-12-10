@@ -98,6 +98,9 @@ wr(f, t)
 # ---------------------------------------------------------------- core.c
 f = "focaltech_core.c"
 t = rd(f)
+# stock names the pen device "fts_ts,pen" (input device names select IDC files)
+t = sub(t, '#define FTS_DRIVER_PEN_NAME                 "fts_ts,pen-modules"',
+        '#define FTS_DRIVER_PEN_NAME                 "fts_ts,pen"', f=f)
 t = resub(t, r"#if IS_ENABLED\(CONFIG_DRM\)\n#if IS_ENABLED\(CONFIG_DRM_PANEL\)\n.*?#endif //CONFIG_DRM\n",
           "#include <drm/drm_panel.h>\n#include <linux/soc/qcom/panel_event_notifier.h>\n", f)
 PIN = r'''/*
@@ -421,6 +424,14 @@ t = sub(t, """    if (FTS_GET_MODULE_NUM > 1) {
     if (FTS_GET_MODULE_NUM > 1) {
         FTS_INFO("module id:%04x", upg->module_id);""", f=f)
 t = sub(t, "    status = get_black_screentest_status();\n", "    status = 0;\n", f=f)
+# upgrade_setting_list as stock (16 rows). The onn FT8206 firmware is 125944 bytes and
+# fts_dpram_write refuses anything longer than app2_offset, so stock has 128K for 0x8206.
+# realme has 120K, which rejects the onn image and leaves the touch IC without firmware
+# (no touches at all). Stock has no 0x80C7 row.
+t = sub(t, """    {0x82, 0x06, 0, (120 * 1024), (128 * 1024), 0xA5, 0x01, 8,  0, 2, 0, 0, 0},
+    {0x80, 0xC7, 0, (84 * 1024),  (128 * 1024), 0xA5, 0x01, 8,  0, 2, 0, 1, 0},
+""", """    {0x82, 0x06, 0, (128 * 1024), (128 * 1024), 0xA5, 0x01, 8,  0, 2, 0, 0, 0},
+""", f=f)
 wr(f, t)
 
 # ---------------------------------------------------------------- spi: onn names, no bootargs gate

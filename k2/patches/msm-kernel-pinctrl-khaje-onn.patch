@@ -1,0 +1,20 @@
+diff --git a/drivers/pinctrl/qcom/pinctrl-khaje.c b/drivers/pinctrl/qcom/pinctrl-khaje.c
+index 5bb37e325..9b4b66574 100644
+--- a/drivers/pinctrl/qcom/pinctrl-khaje.c
++++ b/drivers/pinctrl/qcom/pinctrl-khaje.c
+@@ -1537,8 +1537,14 @@ static const struct msm_pingroup khaje_groups[] = {
+ 	[120] = SDC_QDSD_PINGROUP(sdc2_data, 0x573000, 9, 0),
+ };
+ 
++/*
++ * onn. 11 Tablet Pro: no GPIO is reserved. CLO reserves 0-3 and 14-17 for the
++ * TZ-owned QUPs of the Qualcomm IDP, but on onn. those pins are the FocalTech
++ * touch SPI (4a80000.spi, GPIO 0-3) and the 4a94000 I2C bus (GPIO 14/15), which
++ * Android drives. The stock onn. 049 pinctrl-khaje.ko has { -1 } here.
++ */
+ static const int khaje_reserved_gpios[] = {
+-	0, 1, 2, 3, 14, 15, 16, 17, -1
++	-1
+ };
+ 
+ static const struct msm_gpio_wakeirq_map khaje_mpm_map[] = {

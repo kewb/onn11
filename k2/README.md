@@ -71,6 +71,7 @@ Layout mirrors Qualcomm's (`kernel_platform/msm-kernel` next to `vendor/...`), b
 dataipa's Kbuild includes `$(srctree)/../../vendor/...`.
 
 ```
+git -C <kp>/msm-kernel apply $PWD/patches/*.patch    # onn changes to CLO: fsa4480, pinctrl-khaje
 tools/build-msm.sh <kp>/msm-kernel <kp>/out 30      # kernel + in-tree modules
 tools/build-techpacks.sh <kp>                       # all techpacks, dependency order
 tools/fts-stage.sh                                  # vendor/onn/focaltech (+ firmware from the stock .ko)

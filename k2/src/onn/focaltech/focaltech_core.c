@@ -44,7 +44,7 @@
 /*****************************************************************************
 * Private constant and macro definitions using #define
 *****************************************************************************/
-#define FTS_DRIVER_PEN_NAME                 "fts_ts,pen-modules"
+#define FTS_DRIVER_PEN_NAME                 "fts_ts,pen"
 #define INTERVAL_READ_REG                   200  /* unit:ms */
 #define INTERVAL_READ_REG_RESUME            50  /* unit:ms */
 #define TIMEOUT_READ_REG                    1000 /* unit:ms */
