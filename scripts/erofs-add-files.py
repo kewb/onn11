@@ -7,8 +7,8 @@
 No root needed:
 1. SOURCE is mounted read-only with erofsfuse (tools/erofsfuse-deb, Ubuntu's package
    unpacked locally) which exposes uid, gid, mode, mtime and security.* xattrs.
-2. A PAX tar is streamed from the mount straight into mkfs.erofs --tar=f (LZ4HC, the
-   source UUID); no temporary tar is written.  Numeric owners, modes, mtimes, symlinks and
+2. A PAX tar is written next to OUTPUT from the mount, then mkfs.erofs --tar=f builds OUTPUT
+   (LZ4HC, the source UUID) and the tar is removed.  Numeric owners, modes, mtimes, symlinks and
    every xattr travel as SCHILY.xattr.*.
    --add       a new file, root:root, MODE (default 0644), LABEL (default: the parent
                directory's security.selinux).  The parent must exist (in SOURCE or added).
@@ -232,13 +232,14 @@ def main(argv=None):
                               src.stat().st_size, old[6], sha256(src), tuple(sorted(attrs.items())))
 
         args.output.unlink(missing_ok=True)
-        mkfs = subprocess.Popen(['mkfs.erofs', '--quiet', f'-z{args.compress}', f'-C{args.pcluster}', f'-U{uuid}',
-                                 '--tar=f', str(args.output)], stdin=subprocess.PIPE)
-        with tarfile.open(fileobj=mkfs.stdin, mode='w|', format=tarfile.PAX_FORMAT) as tar:
+        # The tar goes to a file first: mkfs.erofs 1.7.1 reading a large tar from stdin
+        # produced an image that failed the read-back below (EUCLEAN), so stdin is not used.
+        tar_path = args.output.with_suffix('.tar')
+        with tarfile.open(tar_path, 'w', format=tarfile.PAX_FORMAT) as tar:
             write_tar(tar, top, replacements, additions)
-        mkfs.stdin.close()
-        if mkfs.wait() != 0:
-            raise SystemExit(f'mkfs.erofs failed ({mkfs.returncode})')
+    subprocess.run(['mkfs.erofs', '--quiet', f'-z{args.compress}', f'-C{args.pcluster}', f'-U{uuid}',
+                    '--tar=f', str(args.output), str(tar_path)], check=True)
+    tar_path.unlink()
     print(f'source entries {len(before)}, added {len(additions)}, replaced {len(replacements)}')
 
     with Mount(args.output) as top:

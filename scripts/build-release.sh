@@ -7,7 +7,8 @@
 # The list has one input per line: "flash <partition> <path> <sha256>" for a physical
 # partition image, "super <partition> <path> <sha256>" for a logical partition inside super,
 # "require <partition> - <sha256>" for a physical partition the package does not write but
-# depends on (checked after boot). Paths are relative to the repo or absolute; $LINEAGE_OUT
+# depends on (checked after boot), "note <text>" for a step the owner must confirm in
+# flash.ps1 before anything is flashed. Paths are relative to the repo or absolute; $LINEAGE_OUT
 # expands. Every input is hash-checked before use. super is built with plan-lp-metadata.py,
 # the same builder as the super images flashed in v2-device-test attempts 5 and 6
 # (10 GiB, slot _b, separate layout).
@@ -50,8 +51,15 @@ rm -f "$WORK/inputs.txt"
 declare -a FLASH_PART FLASH_PATH FLASH_SHA SUPER_ARGS REQ_PART REQ_SHA
 declare -A SUPER_SHA
 echo "== checking inputs ($LIST)"
-while read -r kind part path sha; do
+declare -a NOTES
+while IFS= read -r line; do
+  read -r kind part path sha <<< "$line"
   [[ -z "$kind" || "$kind" == \#* ]] && continue
+  if [ "$kind" = note ]; then
+    NOTES+=("${line#note }")
+    echo "note $(sed 's/^ *//' <<< "${line#note }")" >> "$WORK/inputs.txt"
+    continue
+  fi
   if [ "$kind" = require ]; then
     REQ_PART+=("$part"); REQ_SHA+=("$sha")
     printf '  req %-6s %-15s %s (not written; checked after boot)\n' "" "$part" "${sha:0:16}"
@@ -164,6 +172,15 @@ if ($snap -ne 'none') { throw "a snapshot update is pending ($snap); do not flas
 if ([Convert]::ToUInt64(($sz -replace '^0x',''), 16) -ne 10737418240) { throw 'super is not 10 GiB (needs the expanded GPT)' }
 
 EOF
+if [ ${#NOTES[@]} -gt 0 ]; then
+  echo "Write-Host ''"
+  echo "Write-Host '== before flashing, this package needs:'"
+  for n in "${NOTES[@]}"; do
+    n=$(sed "s/^ *//; s/'/''/g" <<< "$n")
+    echo "Write-Host '  - $n'"
+  done
+  echo "if ((Read-Host 'Done? Type yes to flash') -ne 'yes') { throw 'stopped before flashing' }"
+fi
 for i in "${!FLASH_PART[@]}"; do
   echo "Invoke-Fb @('flash', '${FLASH_PART[$i]}', '${FLASH_PART[$i]}.img')"
 done
