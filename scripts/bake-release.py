@@ -205,6 +205,13 @@ def main():
         print(f'== {name}: {len(extra) // 2} changes', flush=True)
         subprocess.run([sys.executable, 'scripts/erofs-add-files.py', SRC[name][0], str(dst)] + extra, check=True)
         results[name] = sha256(dst)
+        if name == 'system_ext':
+            with Mount(dst) as m:
+                for rel, want in (('bin/onn11_compat', b'u:object_r:onn11_compat_exec:s0'),
+                                  ('bin/onn11_zram.sh', b'u:object_r:nandswap_exec:s0')):
+                    got = os.getxattr(m / rel, 'security.selinux').rstrip(b'\0')
+                    if got != want:
+                        raise SystemExit(f'{rel} is labelled {got}, want {want}')
     shutil.rmtree(work)
 
     snap = (ROOT / 'config/release/snapshot.list').read_text().splitlines()

@@ -199,13 +199,13 @@ def main(argv=None):
         for spec in args.add:
             dest, parts = split_spec(spec)
             mode = int(parts[1], 8) if len(parts) > 1 and parts[1] else 0o644
-            label = parts[2].encode() if len(parts) > 2 else None
+            label = ':'.join(parts[2:]).encode() if len(parts) > 2 else None  # labels contain ':'
             add_file(dest, Path(parts[0]), mode, label)
 
         for spec in args.add_tree:
             dest, parts = split_spec(spec)
             src_root = Path(parts[0])
-            label = parts[1].encode() if len(parts) > 1 else parent_label(dest)
+            label = ':'.join(parts[1:]).encode() if len(parts) > 1 else parent_label(dest)
             for rel, full in walk(src_root):
                 d = dest if not rel else f'{dest}/{rel}'
                 p = Path(full)
@@ -227,7 +227,7 @@ def main(argv=None):
                 raise SystemExit(f'--replace needs an existing regular file: {dest}')
             src = Path(parts[0])
             mode = int(parts[1], 8) if len(parts) > 1 and parts[1] else None
-            label = parts[2].encode() if len(parts) > 2 else None
+            label = ':'.join(parts[2:]).encode() if len(parts) > 2 else None  # labels contain ':'
             replacements[dest] = (str(src), mode, label)
             old = before[dest]
             attrs = dict(old[8])
