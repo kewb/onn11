@@ -5,10 +5,16 @@
 #   scripts/build-release.sh config/release/snapshot.list <package-name> [dest-dir]
 #
 # The list has one input per line: "flash <partition> <path> <sha256>" for a physical
-# partition image, "super <partition> <path> <sha256>" for a logical partition inside super.
-# Paths are relative to the repo or absolute; $LINEAGE_OUT expands. Every input is
-# hash-checked before use. super is built with plan-lp-metadata.py, the same builder as the
-# super images flashed in v2-device-test attempts 5 and 6 (10 GiB, slot _b, separate layout).
+# partition image, "super <partition> <path> <sha256>" for a logical partition inside super,
+# "require <partition> - <sha256>" for a physical partition the package does not write but
+# depends on (checked after boot). Paths are relative to the repo or absolute; $LINEAGE_OUT
+# expands. Every input is hash-checked before use. super is built with plan-lp-metadata.py,
+# the same builder as the super images flashed in v2-device-test attempts 5 and 6
+# (10 GiB, slot _b, separate layout).
+#
+# Environment: WORK=<dir> for the raw super (default out/release/<name>);
+# REUSE_SUPER=1 rewrites the text files of an existing package and keeps its super.sparse.img
+# (its hash is checked against the old SHA256SUMS); ALLOW_DIRTY=1 builds from a dirty tree.
 #
 # Output (dest-dir, default /mnt/i/WSL/cos-release/<package-name>):
 #   *.img, super.sparse.img   the images to flash
@@ -24,15 +30,34 @@ LIST=${1:?usage: $0 <list> <package-name> [dest-dir]}
 NAME=${2:?usage: $0 <list> <package-name> [dest-dir]}
 DEST=${3:-/mnt/i/WSL/cos-release/$NAME}
 LINEAGE_OUT=${LINEAGE_OUT:-$HOME/android/lineage/out/target/product/onn11TabletPro}
-WORK=out/release/$NAME
-[ -e "$DEST" ] && { echo "error: $DEST exists; remove it or pick another name" >&2; exit 1; }
+WORK=${WORK:-out/release/$NAME}
+if [ -z "${ALLOW_DIRTY:-}" ] && [ -n "$(git status --porcelain)" ]; then
+  echo "error: the tree has uncommitted changes; commit first so MANIFEST names the real source (or ALLOW_DIRTY=1)" >&2; exit 1
+fi
+if [ -n "${REUSE_SUPER:-}" ]; then
+  [ -f "$DEST/super.sparse.img" ] && [ -f "$DEST/SHA256SUMS" ] && [ -f "$DEST/MANIFEST.txt" ] ||
+    { echo "error: REUSE_SUPER needs an existing package in $DEST" >&2; exit 1; }
+  old_super=$(awk '$2 == "super.sparse.img" {print $1}' "$DEST/SHA256SUMS")
+  [ "$(sha256sum "$DEST/super.sparse.img" | cut -d' ' -f1)" = "$old_super" ] ||
+    { echo "error: $DEST/super.sparse.img does not match its SHA256SUMS" >&2; exit 1; }
+  raw_sha=$(sed -n 's/.*raw sha256 \([0-9a-f]*\).*/\1/p' "$DEST/MANIFEST.txt")
+elif [ -e "$DEST" ]; then
+  echo "error: $DEST exists; remove it or pick another name" >&2; exit 1
+fi
 mkdir -p "$WORK" "$DEST"
+rm -f "$WORK/inputs.txt"
 
-declare -a FLASH_PART FLASH_PATH FLASH_SHA SUPER_ARGS
+declare -a FLASH_PART FLASH_PATH FLASH_SHA SUPER_ARGS REQ_PART REQ_SHA
 declare -A SUPER_SHA
 echo "== checking inputs ($LIST)"
 while read -r kind part path sha; do
   [[ -z "$kind" || "$kind" == \#* ]] && continue
+  if [ "$kind" = require ]; then
+    REQ_PART+=("$part"); REQ_SHA+=("$sha")
+    printf '  req %-6s %-15s %s (not written; checked after boot)\n' "" "$part" "${sha:0:16}"
+    echo "require $part $sha (on the device, not written)" >> "$WORK/inputs.txt"
+    continue
+  fi
   path=${path/\$LINEAGE_OUT/$LINEAGE_OUT}
   path=${path/#\~/$HOME}
   [ -f "$path" ] || { echo "error: $part: $path is missing" >&2; exit 1; }
@@ -47,28 +72,42 @@ while read -r kind part path sha; do
   echo "$kind $part $sha $path" >> "$WORK/inputs.txt"
 done < "$LIST"
 
-echo "== building super (10 GiB, slot _b)"
-raw=$WORK/super.img
-rm -f "$raw" "$WORK/super.json"
-python3 scripts/plan-lp-metadata.py reports/physical-super-live-2/lpdump-all.txt reports/cos17-userspace-audit.json \
-  --layout separate --size-gib 10 "${SUPER_ARGS[@]}" --build "$raw" --output "$WORK/super.json"
-python3 - "$WORK/super.json" "${#SUPER_SHA[@]}" <<'EOF'
+if [ -n "${REUSE_SUPER:-}" ]; then
+  echo "== keeping the existing super.sparse.img (raw sha256 ${raw_sha:0:16})"
+  python3 - "$DEST/super-layout.json" "${SUPER_ARGS[@]}" <<'EOF'
+import json, sys
+# the kept super must hold exactly the partitions this list pins
+r = json.load(open(sys.argv[1]))['build']['verified']
+want = {a.split('=', 1)[0] for a in sys.argv[2:] if a != '--image'}
+have = set(r)
+if want != have:
+    sys.exit(f'error: the kept super holds {sorted(have)}, the list pins {sorted(want)}')
+EOF
+else
+  echo "== building super (10 GiB, slot _b)"
+  raw=$WORK/super.img
+  rm -f "$raw" "$WORK/super.json"
+  python3 scripts/plan-lp-metadata.py reports/physical-super-live-2/lpdump-all.txt reports/cos17-userspace-audit.json \
+    --layout separate --size-gib 10 "${SUPER_ARGS[@]}" --build "$raw" --output "$WORK/super.json"
+  python3 - "$WORK/super.json" "${#SUPER_SHA[@]}" <<'EOF'
 import json, sys
 r = json.load(open(sys.argv[1]))['build']
 n = len(r['verified'])
 print('partitions verified byte-for-byte in super:', n, 'metadata copies checked:', r['copies_checked'])
 sys.exit(0 if n == int(sys.argv[2]) else 1)
 EOF
-raw_sha=$(sha256sum "$raw" | cut -d' ' -f1)
-echo "== writing package to $DEST"
-img2simg "$raw" "$DEST/super.sparse.img"
-rm -f "$raw"
+  raw_sha=$(sha256sum "$raw" | cut -d' ' -f1)
+  echo "== writing package to $DEST"
+  img2simg "$raw" "$DEST/super.sparse.img"
+  rm -f "$raw"
+  cp "$WORK/super.json" "$DEST/super-layout.json"
+fi
 for i in "${!FLASH_PART[@]}"; do cp "${FLASH_PATH[$i]}" "$DEST/${FLASH_PART[$i]}.img"; done
-cp "$WORK/super.json" "$DEST/super-layout.json"
 
 {
   for i in "${!FLASH_PART[@]}"; do echo "${FLASH_SHA[$i]}  ${FLASH_PART[$i]}"; done
   for p in "${!SUPER_SHA[@]}"; do echo "${SUPER_SHA[$p]}  ${p}_b"; done
+  for i in "${!REQ_PART[@]}"; do echo "${REQ_SHA[$i]}  ${REQ_PART[$i]}"; done
 } | sort -k2 > "$DEST/expected-device.sha256"
 
 {
@@ -91,10 +130,13 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $fb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\fastboot.exe"
 if (-not (Test-Path $fb)) { $fb = (Get-Command fastboot.exe).Source }
-function Get-Var($name) {
+function Get-Var($name, $missing) {
   $out = cmd /c "`"$fb`" getvar $name 2>&1"
   $line = $out | Where-Object { $_ -match "^${name}:" } | Select-Object -First 1
-  if (-not $line) { throw "fastboot getvar $name returned nothing: $out" }
+  if (-not $line) {
+    if ($null -ne $missing) { return $missing }
+    throw "fastboot getvar $name returned nothing: $out"
+  }
   return ($line -replace "^${name}:\s*", '').Trim()
 }
 function Invoke-Fb([string[]]$fbArgs) {
@@ -112,9 +154,13 @@ foreach ($l in Get-Content SHA256SUMS) {
 
 Write-Host '== checking the tablet'
 $slot = Get-Var 'current-slot'; $unl = Get-Var 'unlocked'; $sz = Get-Var 'partition-size:super'
-Write-Host "  current-slot=$slot unlocked=$unl partition-size:super=$sz"
+# fastbootd always answers is-userspace=yes; the bootloader may not know the variable
+$usr = Get-Var 'is-userspace' 'no'; $snap = Get-Var 'snapshot-update-status'
+Write-Host "  current-slot=$slot unlocked=$unl partition-size:super=$sz is-userspace=$usr snapshot-update-status=$snap"
 if ($slot -ne 'b') { throw 'current slot is not b; this package is for slot b only' }
 if ($unl -ne 'yes') { throw 'bootloader is not unlocked' }
+if ($usr -ne 'no') { throw 'this is fastbootd; reboot to the bootloader (fastboot reboot bootloader) and run again' }
+if ($snap -ne 'none') { throw "a snapshot update is pending ($snap); do not flash super over it" }
 if ([Convert]::ToUInt64(($sz -replace '^0x',''), 16) -ne 10737418240) { throw 'super is not 10 GiB (needs the expanded GPT)' }
 
 EOF
@@ -134,7 +180,8 @@ EOF
 
 cat > "$DEST/check-device.sh" <<'EOF'
 #!/system/bin/sh
-# Read-only: compare every partition this package wrote with expected-device.sha256.
+# Read-only: compare every partition this package wrote, and every partition it depends on
+# without writing (vbmeta, dtbo), with expected-device.sha256.
 D=$(dirname "$0"); fail=0
 while read -r want part; do
   dev=/dev/block/mapper/$part; [ -e "$dev" ] || dev=/dev/block/by-name/$part

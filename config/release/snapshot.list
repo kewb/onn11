@@ -21,3 +21,6 @@ super    vendor         $LINEAGE_OUT/vendor.img                                 
 super    odm            $LINEAGE_OUT/odm.img                                            e32de4253b12d1d75e49a04e41d213376fcb711ae0d9aaa343f26fd464645ecb
 super    vendor_dlkm    /mnt/i/WSL/k2-test/all/vendor_dlkm_k2-all-fix.img               141e2782a4e9399c75036645a1ad1324a2ad5daa16ab3539384f10fea6d9eb08
 super    system_dlkm    /mnt/i/WSL/k12-test/system_dlkm_k12.img                         6b57d4f0a495e31afe92f8773b3e951e3ecb0fbbbe9be11e1de306db14579fa6
+# Not written by this package; the package depends on them (checked after boot).
+require  vbmeta_b       -                                                               15810d491262406dcded9e9d0d2090391f595ab5d0a189e2a1b2e469d4f7b2c6
+require  dtbo_b         -                                                               50bda79b850bf8fe6e69cd9db86572eb087d35dac686c115c411623886fc04ca
