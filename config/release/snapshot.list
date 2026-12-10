@@ -1,0 +1,23 @@
+# Package A: the stack running on the tablet on 2026-12-10, as one fastboot package.
+# Every live partition was hashed on the device and matches the input below
+# (I:\WSL\cos-release\baseline\live-dynamic.sha256 and the boot partition hashes).
+#
+# kind   partition      path (relative to the repo, or absolute)                        sha256
+flash    boot_b         /mnt/i/WSL/k12-test/boot_k12.img                                dc5e63ed9b19d688c641c759bb320dde0fed261c06d39206901579127b79cb02
+flash    init_boot_b    out/init-boot-diag4/init_boot_b-diag4.img                       e0f52fad2686cc3af82dcf0520274505660b8ee13346e88aa0ae2151d2099b2e
+flash    vendor_boot_b  /mnt/i/WSL/k2-test/all/vendor_boot_k2-all-fix.img               02d1b0c0abbd99c4e30c7293d8e2323b5bb29aab499e72a7523c849ceabda2d9
+super    system         out/cos17-vndk/unpacked/system_b.img                            85e3911ca689fcdcce43e3d274de0a3632b95dc896642a3effba0b4928e6768d
+super    system_ext     out/cos17-vndk/system_ext.img                                   07b1e2a9aba526d0916fad508247b31aa1d583ce955d6fc63594437fec24c7a8
+super    product        out/cos17-vndk/unpacked/product_b.img                           295637e50c29e1fd8ead09980ac1235b98f1daa26285db0c437dffe0d98bf4c5
+super    my_product     out/cos17-vndk/unpacked/my_product_b.img                        1d9b9f6de971332d2f9e85d1285098c19e28e8469d1c1edeeff349045304d148
+super    my_stock       out/cos17-vndk/unpacked/my_stock_b.img                          67dda911fdf60e5a21fd37568ab06b73c47d129268b548564a473f8606fc240b
+super    my_region      out/cos17-vndk/unpacked/my_region_b.img                         2210c595f3660f8b9c8cf4f084c486783f71ac1b816da47d60542e08d6a9344d
+super    my_manifest    out/cos17-vndk/unpacked/my_manifest_b.img                       11045d5e13fa9e2fa1ce8f8ec445e9a7b8318ece813a6982c4946ad7236cbcc3
+super    my_engineering out/cos17-vndk/unpacked/my_engineering_b.img                    402b5fb1c8e8fc72783b8d3133e4bf9422d4105d8a0ea08b969ffef309b607ae
+super    my_heytap      out/cos17-vndk/unpacked/my_heytap_b.img                         083e1ebbbdb9866bd562a7f3b44e439d91c340231f32bc2f13e1308ff8e4ef2d
+super    my_carrier     out/cos17-vndk/unpacked/my_carrier_b.img                        73aaaefc645ca8f4dcf4517cee6fce2c912e781a7d2384fc6accf1267faaf8be
+super    my_bigball     out/cos17-vndk/unpacked/my_bigball_b.img                        d5fc02100b528046eaf468f6b605a560f909be8a7c14a44a2c6301ad7413869f
+super    vendor         $LINEAGE_OUT/vendor.img                                         4f90adfbf03ab0383df0ca45535106ca1e2411e2c9edb45d701475506f881804
+super    odm            $LINEAGE_OUT/odm.img                                            e32de4253b12d1d75e49a04e41d213376fcb711ae0d9aaa343f26fd464645ecb
+super    vendor_dlkm    /mnt/i/WSL/k2-test/all/vendor_dlkm_k2-all-fix.img               141e2782a4e9399c75036645a1ad1324a2ad5daa16ab3539384f10fea6d9eb08
+super    system_dlkm    /mnt/i/WSL/k12-test/system_dlkm_k12.img                         6b57d4f0a495e31afe92f8773b3e951e3ecb0fbbbe9be11e1de306db14579fa6
