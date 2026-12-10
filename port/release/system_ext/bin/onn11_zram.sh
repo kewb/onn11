@@ -11,9 +11,9 @@ z=/sys/block/zram0
 setup() {
   grep -q '\[lz4\]' $z/comp_algorithm &&
     { [ ! -e $z/recomp_algorithm ] || grep -q '\[zstd\]' $z/recomp_algorithm; } && return 0
-  grep -q zram0 /proc/swaps || return 1
+  grep -q zram0 /proc/swaps || { log -t onn11 "zram: no zram0 in /proc/swaps"; return 1; }
   size=$(cat $z/disksize)
-  /system/bin/swapoff /dev/block/zram0 || return 1
+  /system/bin/swapoff /dev/block/zram0 || { log -t onn11 "zram: swapoff failed"; return 1; }
   echo 1 > $z/reset
   echo lz4 > $z/comp_algorithm || echo lzo-rle > $z/comp_algorithm
   # zstd as the secondary algorithm for recompressing idle pages; set before disksize
@@ -25,6 +25,7 @@ setup() {
 }
 
 setup || exit 0
+log -t onn11 "zram: $(cat $z/comp_algorithm), recomp: $(cat $z/recomp_algorithm 2>/dev/null)"
 
 # Every 30 minutes, recompress with zstd the zram pages nobody touched since the previous
 # pass, then mark everything idle again. Hot pages stay lz4 (fast swap-in); cold ones shrink.

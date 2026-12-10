@@ -1,5 +1,7 @@
 #!/system/bin/sh
 # onn11_compat launcher (init service, onn11.rc). Its own exec label (onn11_compat_exec) is the
-# domain entrypoint, so app_process itself needs no entrypoint rule.
+# domain entrypoint, so app_process itself needs no entrypoint rule. Output goes to the kernel
+# log directly: stdio_to_kmsg in init needs /dev/kmsg_debug, which this build does not create
+# (the first B-debug boot had stdout on /dev/null).
 export CLASSPATH=/system_ext/framework/onn11compat.jar
-exec /system/bin/app_process /system/bin onn11.Compat
+exec /system/bin/app_process /system/bin onn11.Compat >/dev/kmsg 2>&1

@@ -8,7 +8,6 @@ service onn11_compat /system_ext/bin/onn11_compat
     user root
     group system
     disabled
-    stdio_to_kmsg
 
 on post-fs-data
     start onn11_compat

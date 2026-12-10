@@ -53,7 +53,8 @@
 (typeattributeset service_manager_type (onn11_compat_service))
 (allow onn11_compat onn11_compat_service (service_manager (add find)))
 (typeattribute onn11_compat_client)
-(typeattributeset onn11_compat_client (system_server surfaceflinger system_app platform_app priv_app horae oiface mediaserver audioserver cameraserver))
+; bluetooth (ICharger) and radio (IUrcc) were denied on the first B-debug boot.
+(typeattributeset onn11_compat_client (system_server surfaceflinger system_app platform_app priv_app horae oiface mediaserver audioserver cameraserver bluetooth radio))
 (allow onn11_compat_client onn11_compat_service (service_manager (find)))
 (allow onn11_compat_client onn11_compat (binder (call transfer)))
 (allow onn11_compat onn11_compat_client (binder (transfer)))
@@ -88,6 +89,33 @@
 (roletype object_r onn11_absent_service)
 (typeattributeset service_manager_type (onn11_absent_service))
 (allow radio onn11_absent_service (service_manager (find)))
+; system_server looks it up too (denied on the first B-debug boot).
+(allow system_server onn11_absent_service (service_manager (find)))
+
+; --- memory and I/O tuning (onn11.rc, written by init) ---
+; On the first B-debug boot init could not write these: watermark_scale_factor has its own
+; type, read_ahead_kb is labelled vendor_sysfs_sd by the vendor, and queue/scheduler is plain
+; sysfs (init may not write that). The six scheduler nodes get a type of our own instead of
+; giving init write on all of sysfs. vendor_sysfs_sd is a V2 vendor type: this file only
+; compiles against a vendor that defines it (scripts/check-release-sepolicy.sh).
+(allow init proc_watermark_scale_factor (file (write open getattr)))
+(allow init vendor_sysfs_sd (file (write open getattr)))
+(type onn11_block_queue_sysfs)
+(roletype object_r onn11_block_queue_sysfs)
+(typeattributeset fs_type (onn11_block_queue_sysfs))
+(typeattributeset sysfs_type (onn11_block_queue_sysfs))
+(genfscon sysfs "/devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:0/block/sda/queue/scheduler" (u object_r onn11_block_queue_sysfs ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:1/block/sdb/queue/scheduler" (u object_r onn11_block_queue_sysfs ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:2/block/sdc/queue/scheduler" (u object_r onn11_block_queue_sysfs ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:3/block/sdd/queue/scheduler" (u object_r onn11_block_queue_sysfs ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:4/block/sde/queue/scheduler" (u object_r onn11_block_queue_sysfs ((s0) (s0))))
+(genfscon sysfs "/devices/platform/soc/4804000.ufshc/host0/target0:0:0/0:0:0:5/block/sdf/queue/scheduler" (u object_r onn11_block_queue_sysfs ((s0) (s0))))
+(allow init onn11_block_queue_sysfs (file (write open getattr)))
+
+; --- zram (onn11_zram.sh, labelled nandswap_exec) ---
+; nandswap may not read /proc/swaps, so the script stopped at its first check on the first
+; B-debug boot and zstd recompression was never set up.
+(allow nandswap proc_swaps (file (read open getattr)))
 
 ; --- debug build only (removed for release once the first boot's log is read) ---
 ; The module let these domains find any unlabelled name. Kept, with auditallow, so the first
