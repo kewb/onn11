@@ -67,3 +67,17 @@ over to the other.
 
 That manifest declares the same XiaomiCreek projects as `onn11.xml`, which
 `scripts/v2-lineage-sync.sh` installs. Use one of the two in `.repo/local_manifests`, not both.
+
+## License
+
+Apache License 2.0 (`LICENSE`): the scripts, tools, tests, device tree, docs and the ColorOS
+port code. Exceptions:
+
+- `k2/src`: kernel module sources, GPL-2.0 like the kernel they build against (see the file
+  headers where present).
+- `k2/patches` and `kernel/k1-patches`: patches to the GPL-2.0 kernel, GPL-2.0.
+- Imported work keeps its original authors and license.
+
+No firmware, images or vendor binaries are in this repository; see
+[android_vendor_boe_onn11tabletpro](https://github.com/kewb/android_vendor_boe_onn11tabletpro)
+for the vendor files and their terms.
